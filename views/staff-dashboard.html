@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Nhân Viên | Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/chat.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
+      <ul class="nav-links">
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/products">Sản phẩm</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions" id="auth-section"></div>
+    </div>
+  </header>
+
+  <!-- Staff Dashboard -->
+  <main id="staff-dashboard-page">
+    <div class="container">
+      <div class="dashboard-wrapper">
+        
+        <!-- Left: Menu tabs -->
+        <aside class="dashboard-sidebar">
+          <div class="dashboard-user-info">
+            <h3>Nhân Viên Tư Vấn</h3>
+            <p>Hệ thống Lá Xanh</p>
+          </div>
+          
+          <ul class="dashboard-menu">
+            <li class="dashboard-menu-item">
+              <button class="active" data-tab="overview">📊 Tổng quan hệ thống</button>
+            </li>
+            <li class="dashboard-menu-item">
+              <button data-tab="orders">📦 Quản lý đơn hàng</button>
+            </li>
+            <li class="dashboard-menu-item">
+              <button data-tab="feedbacks">⭐ Quản lý đánh giá</button>
+            </li>
+            <li class="dashboard-menu-item">
+              <button data-tab="chat">💬 Chat hỗ trợ khách</button>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Right: Tab contents -->
+        <section class="dashboard-content">
+          
+          <!-- Tab 1: Overview -->
+          <div class="dashboard-tab-panel active" id="overview-panel">
+            <h2 class="dashboard-section-title">Tổng Quan Hôm Nay</h2>
+            
+            <div class="stats-grid">
+              <div class="stat-card">
+                <h4>Đơn hàng chờ xác nhận</h4>
+                <p id="stat-pending-orders">0</p>
+              </div>
+              <div class="stat-card">
+                <h4>Đánh giá chưa duyệt</h4>
+                <p id="stat-pending-reviews">0</p>
+              </div>
+              <div class="stat-card">
+                <h4>Cuộc hội thoại chưa đọc</h4>
+                <p id="stat-unread-chats">0</p>
+              </div>
+            </div>
+            
+            <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); padding: 20px; border-radius: var(--radius-sm); margin-top: 30px;">
+              <h3 style="font-size: 16px; margin-bottom: 10px; color: var(--primary-color);">Lưu ý công việc:</h3>
+              <ul style="margin-left: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px;">
+                <li>Kiểm tra và xác nhận đơn hàng của khách sớm để chuẩn bị hàng.</li>
+                <li>Xem xét các đánh giá và phản hồi của khách hàng nhanh chóng trước khi phê duyệt.</li>
+                <li>Phản hồi các câu hỏi của khách hàng trên kênh chat hỗ trợ định kỳ để giữ tương tác tốt.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Tab 2: Orders -->
+          <div class="dashboard-tab-panel" id="orders-panel">
+            <h2 class="dashboard-section-title">Danh Sách Đơn Hàng</h2>
+            
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Khách hàng</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Chi tiết</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-orders-table-body">
+                  <tr>
+                    <td colspan="6" style="text-align: center;">Đang tải danh sách đơn hàng...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Feedbacks -->
+          <div class="dashboard-tab-panel" id="feedbacks-panel">
+            <h2 class="dashboard-section-title">Kiểm Duyệt Đánh Giá Sản Phẩm</h2>
+            
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th>Khách hàng</th>
+                    <th>Đánh giá</th>
+                    <th>Nội dung</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                  </tr>
+                </thead>
+                <tbody id="staff-feedbacks-table-body">
+                  <tr>
+                    <td colspan="6" style="text-align: center;">Đang tải danh sách đánh giá...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 4: Chat support Console -->
+          <div class="dashboard-tab-panel" id="chat-panel">
+            <h2 class="dashboard-section-title">Hỗ Trợ Khách Hàng Trực Tuyến</h2>
+            
+            <div class="chat-dashboard-wrapper">
+              <!-- Sidebar: conversations thread queue -->
+              <aside class="chat-conversation-sidebar">
+                <div class="chat-conversation-header">Danh sách cuộc gọi</div>
+                <ul class="conversation-list" id="chat-conversations-list">
+                  <li style="text-align: center; padding: 20px; color: var(--text-muted);">Đang tải cuộc gọi...</li>
+                </ul>
+              </aside>
+
+              <!-- Main chat screen -->
+              <section class="chat-dashboard-main">
+                <div class="chat-no-selection" id="chat-no-selection-box">
+                  Nhấp vào một cuộc hội thoại ở cột bên trái để bắt đầu chat hỗ trợ.
+                </div>
+                
+                <div id="chat-dashboard-chat-box" style="display: none; flex-direction: column; height: 100%;">
+                  <div class="chat-dashboard-header" id="chat-dashboard-customer-name">Khách hàng: ...</div>
+                  <div class="chat-dashboard-body" id="chat-dashboard-messages-container">
+                    <!-- Filled dynamically by staff-dashboard.js -->
+                  </div>
+                  <form class="chat-dashboard-footer" id="staff-chat-form">
+                    <input type="text" id="staff-chat-input-text" placeholder="Nhập tin nhắn hỗ trợ khách hàng..." autocomplete="off">
+                    <button type="submit" class="chat-dashboard-send-btn">Gửi</button>
+                  </form>
+                </div>
+              </section>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="padding: 20px 0; background-color: #1a202c; color: #a0aec0; text-align: center; font-size: 14px;">
+    <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/staff-dashboard.js"></script>
+  
+  <!-- Add View details order modal helper (shared with user-dashboard) -->
+  <script>
+    async function viewUserOrderDetails(orderId) {
+      try {
+        const res = await fetch(`/api/orders/${orderId}`);
+        const order = await res.json();
+
+        if (res.ok) {
+          const itemsHtml = order.items.map(item => `
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px;">
+              <span>${item.name} x ${item.quantity}</span>
+              <strong>${formatPrice(item.subtotal)}</strong>
+            </div>
+          `).join('');
+
+          let cancelReasonHtml = '';
+          if (order.status === 'cancelled') {
+            cancelReasonHtml = `<p style="margin-top: 10px; color: var(--danger-color); font-size: 13px;"><strong>Lý do hủy:</strong> ${order.cancelReason || 'Không rõ lý do'}</p>`;
+          }
+
+          showModal(
+            `Chi tiết Đơn hàng: ${order.orderCode}`,
+            `<div style="max-height: 400px; overflow-y: auto;">
+              <p style="font-size: 13px; margin-bottom: 8px;"><strong>Người nhận:</strong> ${order.fullname}</p>
+              <p style="font-size: 13px; margin-bottom: 8px;"><strong>SĐT:</strong> ${order.phone}</p>
+              <p style="font-size: 13px; margin-bottom: 15px;"><strong>Địa chỉ:</strong> ${order.address}</p>
+              <p style="font-size: 13px; margin-bottom: 15px; color: var(--text-muted);"><strong>Ghi chú:</strong> ${order.note || 'Không có ghi chú'}</p>
+              <h4 style="font-size: 14px; margin-bottom: 10px; border-top: 1px solid var(--border-color); padding-top: 10px;">Sản phẩm:</h4>
+              ${itemsHtml}
+              <div style="border-top: 1px solid var(--border-color); padding-top: 10px; margin-top: 15px; font-size: 13px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span>Tạm tính:</span>
+                  <span>${formatPrice(order.subtotal)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px; color: var(--danger-color);">
+                  <span>Giảm giá:</span>
+                  <span>-${formatPrice(order.discountAmount)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                  <span>Phí giao hàng:</span>
+                  <span>${formatPrice(order.shippingFee)}</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; margin-top: 5px;">
+                  <span>Tổng tiền:</span>
+                  <span>${formatPrice(order.totalAmount)}</span>
+                </div>
+              </div>
+              ${cancelReasonHtml}
+            </div>`
+          );
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>

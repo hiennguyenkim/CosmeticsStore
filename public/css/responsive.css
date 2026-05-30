@@ -1,0 +1,64 @@
+@media (max-width: 992px) {
+  .catalog-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-wrapper {
+    grid-template-columns: 1fr;
+  }
+  
+  .footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* In a real app we might toggle a mobile menu, we will keep it simple or implement toggle in main.js */
+  }
+  
+  .nav-actions {
+    gap: 12px;
+  }
+  
+  .reviews-summary {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  
+  .chat-dashboard-wrapper {
+    grid-template-columns: 1fr;
+    height: 500px;
+  }
+  
+  .chat-conversation-sidebar.mobile-hide {
+    display: none;
+  }
+  
+  .chat-dashboard-main.mobile-hide {
+    display: none;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .chat-popup {
+    width: calc(100vw - 40px);
+    right: -10px;
+  }
+  
+  .detail-actions {
+    flex-direction: column;
+  }
+}

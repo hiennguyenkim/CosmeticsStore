@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng Điều Khiển Khách Hàng | Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
+      <ul class="nav-links">
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/products">Sản phẩm</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/cart" class="nav-btn">🛒<span class="cart-badge" style="display: none;">0</span></a>
+        <div id="auth-section"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- User Dashboard Section -->
+  <main id="user-dashboard-page">
+    <div class="container">
+      <div class="dashboard-wrapper">
+        
+        <!-- Left: Sidebar menu -->
+        <aside class="dashboard-sidebar">
+          <div class="dashboard-user-info">
+            <h3 id="profile-name">Họ và Tên</h3>
+            <p id="profile-email">email@example.com</p>
+          </div>
+          
+          <ul class="dashboard-menu">
+            <li class="dashboard-menu-item">
+              <button class="active" data-tab="profile">⚙️ Thông tin tài khoản</button>
+            </li>
+            <li class="dashboard-menu-item">
+              <button data-tab="orders">📦 Lịch sử đơn hàng</button>
+            </li>
+            <li class="dashboard-menu-item">
+              <button data-tab="feedbacks">⭐ Đánh giá của tôi</button>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- Right: Content area -->
+        <section class="dashboard-content">
+          
+          <!-- Tab 1: Profile -->
+          <div class="dashboard-tab-panel active" id="profile-panel">
+            <h2 class="dashboard-section-title">Thông Tin Tài Khoản</h2>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px;">
+              <!-- Details info -->
+              <div style="font-size: 14px; display: flex; flex-direction: column; gap: 12px;">
+                <p><strong>Số điện thoại:</strong> <span id="profile-phone"></span></p>
+                <p><strong>Địa chỉ nhận hàng mặc định:</strong> <span id="profile-address"></span></p>
+                <p style="color: var(--text-muted); font-size: 13px; margin-top: 15px;">Để thay đổi thông tin liên lạc mặc định của bạn, vui lòng liên hệ nhân viên qua chat hỗ trợ trực tiếp.</p>
+              </div>
+
+              <!-- Change password form -->
+              <div style="border-left: 1px solid var(--border-color); padding-left: 40px;">
+                <h3 style="font-size: 16px; margin-bottom: 15px; color: var(--primary-color);">Đổi mật khẩu</h3>
+                <form id="change-password-form" style="display: flex; flex-direction: column; gap: 12px;">
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label for="old-password">Mật khẩu hiện tại</label>
+                    <input type="password" id="old-password" required placeholder="••••••••" style="width: 100%;">
+                  </div>
+                  <div class="form-group" style="margin-bottom: 0;">
+                    <label for="new-password">Mật khẩu mới</label>
+                    <input type="password" id="new-password" required placeholder="Tối thiểu 6 ký tự" style="width: 100%;">
+                  </div>
+                  <button type="submit" class="btn btn-primary" style="padding: 10px; font-weight: bold; width: 100%; margin-top: 10px;">Cập nhật mật khẩu</button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Orders -->
+          <div class="dashboard-tab-panel" id="orders-panel">
+            <h2 class="dashboard-section-title">Lịch Sử Đơn Hàng</h2>
+            
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Mã đơn</th>
+                    <th>Ngày đặt</th>
+                    <th>Tổng tiền</th>
+                    <th>Trạng thái</th>
+                    <th>Hành động</th>
+                  </tr>
+                </thead>
+                <tbody id="orders-table-body">
+                  <tr>
+                    <td colspan="5" style="text-align: center;">Đang tải danh sách đơn hàng...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 3: Feedbacks -->
+          <div class="dashboard-tab-panel" id="feedbacks-panel">
+            <h2 class="dashboard-section-title">Đánh Giá Của Tôi</h2>
+            
+            <div class="table-wrapper">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Sản phẩm</th>
+                    <th>Số sao</th>
+                    <th>Nội dung bình luận</th>
+                    <th>Ngày đánh giá</th>
+                    <th>Trạng thái duyệt</th>
+                  </tr>
+                </thead>
+                <tbody id="feedbacks-table-body">
+                  <tr>
+                    <td colspan="5" style="text-align: center;">Đang tải danh sách đánh giá...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>🍃 Lá Xanh Cosmetics</h4>
+        <p>Mỹ phẩm Việt thuần thiên nhiên chăm sóc làn da an toàn, dịu nhẹ.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul>
+          <li><a href="/products?category=skincare">Chăm sóc da</a></li>
+          <li><a href="/products?category=haircare">Chăm sóc tóc</a></li>
+          <li><a href="/products?category=bodycare">Chăm sóc cơ thể</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Kết</h4>
+        <ul>
+          <li><a href="/about">Giới thiệu</a></li>
+          <li><a href="/contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Hệ</h4>
+        <p>📍 123 Đường Xanh, Quận 1, TP. HCM</p>
+        <p>📞 0987 654 321</p>
+        <p>✉️ support@laxanh.vn</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/user-dashboard.js"></script>
+</body>
+</html>

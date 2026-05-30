@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tất Cả Sản Phẩm | Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/products.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
+      <ul class="nav-links">
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/products" class="active">Sản phẩm</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/cart" class="nav-btn">🛒<span class="cart-badge" style="display: none;">0</span></a>
+        <div id="auth-section"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Catalog -->
+  <main id="product-catalog">
+    <div class="container">
+      <div class="catalog-wrapper">
+        
+        <!-- Sidebar Filters -->
+        <aside class="filter-sidebar">
+          <div class="filter-section">
+            <h4>Danh Mục Sản Phẩm</h4>
+            <ul class="filter-list">
+              <li>
+                <label class="filter-item">
+                  <input type="checkbox" class="category-filter" value="skincare">
+                  Chăm Sóc Da (Skincare)
+                </label>
+              </li>
+              <li>
+                <label class="filter-item">
+                  <input type="checkbox" class="category-filter" value="sunscreen">
+                  Chống Nắng (Sunscreen)
+                </label>
+              </li>
+              <li>
+                <label class="filter-item">
+                  <input type="checkbox" class="category-filter" value="makeup">
+                  Trang Điểm (Makeup)
+                </label>
+              </li>
+              <li>
+                <label class="filter-item">
+                  <input type="checkbox" class="category-filter" value="haircare">
+                  Chăm Sóc Tóc (Haircare)
+                </label>
+              </li>
+              <li>
+                <label class="filter-item">
+                  <input type="checkbox" class="category-filter" value="bodycare">
+                  Chăm Sóc Cơ Thể (Bodycare)
+                </label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="filter-section">
+            <h4>Khoảng Giá (VND)</h4>
+            <div class="price-range-inputs">
+              <input type="number" id="min-price" placeholder="Từ..." min="0">
+              <span>-</span>
+              <input type="number" id="max-price" placeholder="Đến..." min="0">
+            </div>
+            <button class="btn btn-outline" id="apply-price-btn" style="width: 100%; margin-top: 15px; padding: 6px;">Lọc giá</button>
+          </div>
+        </aside>
+
+        <!-- Main Products Grid Area -->
+        <section>
+          <div class="catalog-header">
+            <!-- Search bar -->
+            <div class="catalog-search">
+              <input type="text" id="search-input" placeholder="Tìm tên sản phẩm, thương hiệu...">
+              <button id="search-btn">Tìm</button>
+            </div>
+            
+            <!-- Sort dropdown -->
+            <div class="catalog-sort">
+              <label for="sort-select">Sắp xếp:</label>
+              <select id="sort-select">
+                <option value="newest">Mới nhất</option>
+                <option value="price_asc">Giá tăng dần</option>
+                <option value="price_desc">Giá giảm dần</option>
+                <option value="bestseller">Đánh giá tốt nhất</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Grid of items -->
+          <div class="product-grid" id="product-grid">
+            <!-- Filled dynamically by products.js -->
+            <div style="grid-column: 1/-1; text-align: center; padding: 40px;">Đang tải danh sách sản phẩm...</div>
+          </div>
+
+          <!-- Pagination -->
+          <div class="pagination" id="pagination-container">
+            <!-- Filled dynamically by products.js -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>🍃 Lá Xanh Cosmetics</h4>
+        <p>Mỹ phẩm Việt thuần thiên nhiên chăm sóc làn da an toàn, dịu nhẹ.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul>
+          <li><a href="/products?category=skincare">Chăm sóc da</a></li>
+          <li><a href="/products?category=haircare">Chăm sóc tóc</a></li>
+          <li><a href="/products?category=bodycare">Chăm sóc cơ thể</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Kết</h4>
+        <ul>
+          <li><a href="/about">Giới thiệu</a></li>
+          <li><a href="/contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Thế</h4>
+        <p>📍 123 Đường Xanh, Quận 1, TP. HCM</p>
+        <p>📞 0987 654 321</p>
+        <p>✉️ support@laxanh.vn</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/products.js"></script>
+</body>
+</html>

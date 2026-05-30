@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đặt Hàng Thành Công | Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
+      <ul class="nav-links">
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/products">Sản phẩm</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions" id="auth-section"></div>
+    </div>
+  </header>
+
+  <!-- Success Block -->
+  <main style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 220px); text-align: center;">
+    <div class="container" style="max-width: 600px; background: var(--bg-white); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); animation: slideUp 0.4s ease;">
+      <span style="font-size: 60px; display: block; margin-bottom: 15px;">🎉</span>
+      <h1 style="font-size: 26px; color: var(--success-color); margin-bottom: 12px;">Đặt Hàng Thành Công!</h1>
+      <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">Cảm ơn bạn đã lựa chọn chăm sóc sắc đẹp cùng Lá Xanh. Đơn hàng của bạn đã được tiếp nhận và đang chờ hệ thống xử lý.</p>
+      
+      <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 30px;">
+        <span style="display: block; font-size: 13px; color: var(--text-muted);">Mã đơn hàng của bạn:</span>
+        <strong style="font-size: 20px; color: var(--primary-color);" id="order-code-display">LX-XXXXX</strong>
+      </div>
+
+      <div style="display: flex; gap: 15px; justify-content: center;">
+        <a href="/products" class="btn btn-outline" style="padding: 10px 20px; border-radius: 30px;">Tiếp tục mua sắm</a>
+        <a href="/user-dashboard" class="btn btn-primary" style="padding: 10px 20px; border-radius: 30px;">Xem Đơn Hàng</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer style="padding: 20px 0; background-color: #1a202c; color: #a0aec0; text-align: center; font-size: 14px;">
+    <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get('code');
+      if (code) {
+        document.getElementById('order-code-display').textContent = code;
+      }
+    });
+  </script>
+</body>
+</html>

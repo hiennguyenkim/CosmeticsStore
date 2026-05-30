@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thanh Toán | Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
+      <ul class="nav-links">
+        <li><a href="/">Trang chủ</a></li>
+        <li><a href="/products">Sản phẩm</a></li>
+        <li><a href="/about">Giới thiệu</a></li>
+        <li><a href="/contact">Liên hệ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="/cart" class="nav-btn">🛒<span class="cart-badge" style="display: none;">0</span></a>
+        <div id="auth-section"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Checkout Section -->
+  <main>
+    <div class="container" id="checkout-page" style="animation: fadeIn 0.4s ease;">
+      <h1 style="font-size: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Thanh Toán Đơn Hàng</h1>
+      
+      <div style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 35px; align-items: start;">
+        
+        <!-- Left: Delivery Form -->
+        <section style="background: var(--bg-white); padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--primary-color);">Thông Tin Giao Hàng</h3>
+          
+          <form id="checkout-form" style="display: flex; flex-direction: column; gap: 15px;">
+            <div class="form-group">
+              <label for="fullname">Họ và Tên người nhận</label>
+              <input type="text" id="fullname" required placeholder="Nhập tên người nhận...">
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Số điện thoại liên hệ</label>
+              <input type="text" id="phone" required placeholder="Nhập số điện thoại...">
+            </div>
+
+            <div class="form-group">
+              <label for="address">Địa chỉ nhận hàng</label>
+              <input type="text" id="address" required placeholder="Số nhà, tên đường, phường/xã, quận/huyện...">
+            </div>
+
+            <div class="form-group">
+              <label for="note">Ghi chú giao hàng</label>
+              <textarea id="note" style="width: 100%; height: 80px; resize: none;" placeholder="Thời gian nhận hàng, chỉ dẫn giao hàng..."></textarea>
+            </div>
+
+            <!-- Payment Methods -->
+            <div style="margin-top: 15px;">
+              <h4 style="font-size: 14px; font-weight: 600; margin-bottom: 10px;">Phương Thức Thanh Toán</h4>
+              
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                  <input type="radio" name="paymentMethod" value="cod" checked style="accent-color: var(--primary-color);">
+                  <span>Thanh toán khi nhận hàng (COD)</span>
+                </label>
+                
+                <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
+                  <input type="radio" name="paymentMethod" value="bank_transfer" style="accent-color: var(--primary-color);">
+                  <span>Chuyển khoản ngân hàng (Bank Transfer)</span>
+                </label>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="margin-top: 20px; padding: 12px; font-size: 16px; font-weight: bold; width: 100%;">Đặt Hàng Ngay</button>
+          </form>
+        </section>
+
+        <!-- Right: Summary calculations -->
+        <aside style="background: var(--bg-white); padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
+          <h3 style="font-size: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Đơn hàng của bạn</h3>
+          
+          <div id="checkout-items-list" style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 15px;">
+            <!-- Filled dynamically by checkout.js -->
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px;">
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Tạm tính:</span>
+              <span id="checkout-subtotal">0đ</span>
+            </div>
+            
+            <div id="checkout-discount-row" style="display: none; justify-content: space-between; color: var(--danger-color);">
+              <span>Mã giảm giá:</span>
+              <span id="checkout-discount">0đ</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between;">
+              <span style="color: var(--text-muted);">Phí giao hàng:</span>
+              <span id="checkout-shipping">30.000đ</span>
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: 5px;">
+              <span>Tổng tiền:</span>
+              <span id="checkout-total" style="color: var(--primary-color);">0đ</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h4>🍃 Lá Xanh Cosmetics</h4>
+        <p>Mỹ phẩm Việt thuần thiên nhiên chăm sóc làn da an toàn, dịu nhẹ.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Sản Phẩm</h4>
+        <ul>
+          <li><a href="/products?category=skincare">Chăm sóc da</a></li>
+          <li><a href="/products?category=haircare">Chăm sóc tóc</a></li>
+          <li><a href="/products?category=bodycare">Chăm sóc cơ thể</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Kết</h4>
+        <ul>
+          <li><a href="/about">Giới thiệu</a></li>
+          <li><a href="/contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Liên Hệ</h4>
+        <p>📍 123 Đường Xanh, Quận 1, TP. HCM</p>
+        <p>📞 0987 654 321</p>
+        <p>✉️ support@laxanh.vn</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+    </div>
+  </footer>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script src="/js/chat.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>
