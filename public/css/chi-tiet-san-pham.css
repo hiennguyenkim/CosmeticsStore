@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Chi tiết sản phẩm</title>
+</head>
+<body>
+    <main class="product-detail-container">
+        <div class="product-wrapper">
+            <div class="product-gallery">
+                <img src="img/combomat.jpg" alt="Sản phẩm">
+            </div>
+            <div class="product-info">
+                <h1>Bộ Dưỡng Da Mặt Thiên Nhiên</h1>
+                <div class="price-box">
+                    <span>485.000 đ</span>
+                    <del class="old-price">620.000 đ</del>
+                </div>
+                <div class="description">
+                    <h4>MÔ TẢ</h4>
+                    <p>Bộ dưỡng da giúp cấp ẩm, làm sáng da...</p>
+                </div>
+                <div class="action-box">
+                    <button class="btn-add-to-cart" id="add-to-cart">🛒 Thêm vào giỏ</button>
+                    <button class="btn-buy-now">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/chi-tiet-san-pham.js"></script>
+</body>
+</html>

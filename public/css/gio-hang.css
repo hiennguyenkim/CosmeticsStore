@@ -1,0 +1,25 @@
+ .cart-container { max-width: 800px; margin: 40px auto; padding: 20px; }
+        
+        
+
+        .cart-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .cart-table th, .cart-table td { padding: 15px; border-bottom: 1px solid #ddd; text-align: left; }
+        .cart-total { text-align: right; margin-top: 20px; font-size: 1.2em; font-weight: bold; }
+        .checkout-btn { background: #27ae60; color: white; padding: 10px 20px; border: none; cursor: pointer; float: right; margin-top: 10px; }
+   
+        /* CSS cho nút về trang chủ */
+        .home-btn-wrapper {
+    display: flex;
+    justify-content: center; /* Căn giữa theo chiều ngang */
+    margin: 20px 0;
+}
+        .home-btn { 
+            display: inline-block; 
+            margin-bottom: 20px; 
+            padding: 10px 15px; 
+            background: #eda1e0; 
+            color: rgb(47, 29, 29); 
+            text-decoration: none; 
+            border-radius: 4px; 
+        }
+        .home-btn:hover { background: #3f6c9d; }

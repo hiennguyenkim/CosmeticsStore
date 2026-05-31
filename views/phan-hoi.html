@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ý kiến khách hàng - Lá Xanh Cosmetics</title>
+   <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt</p>
+            </div>
+        </a>
+
+        <form class="search-box">
+            <input type="search" placeholder="Tìm kiếm sản phẩm mỹ phẩm...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="login-header-btn">
+    <a href="login.html" class="signin">Đăng nhập</a>
+    
+    <div class="cart-icon" onclick="window.location.href='gio-hang.html'"> 
+        🛒 <span id="cart-count">0</span>
+    </div>
+    </div>
+
+    </header>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <ul>
+
+            <li class="dropdown">
+                <details class="home-menu">
+                    <summary>Trang chủ ▾</summary>
+
+                    <ul class="dropdown-menu home-dropdown">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
+                        <li><a href="thong-ke-doanh-thu.html">Thống kê doanh thu</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <!-- MENU DANH MỤC -->
+            <li class="dropdown">
+
+                <a href="#products">Danh mục mỹ phẩm ▾</a>
+
+                <ul class="dropdown-menu">
+                    <li><a href="tat-ca.html">🌿 Tất cả sản phẩm</a></li>
+                    <li><a href="duong-da.html">🧴 Dưỡng da mặt</a></li>
+                    <li><a href="cham-soc-toc.html">💆 Chăm sóc tóc</a></li>
+                    <li><a href="duong-the.html">🧼 Dưỡng thể cơ thể</a></li>
+                </ul>
+                </li>
+
+            <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+            <li><a href="don-hang.html">Đơn hàng</a></li>
+            <li><a href="phan-hoi.html" class="active"> Ý kiến phản hồi</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- HERO -->
+    <section class="page-hero intro-hero">
+
+        <p>Lá Xanh Cosmetics</p>
+
+        <h2>Ý kiến khách hàng</h2>
+
+        <span>
+            Chúng tôi luôn lắng nghe mọi đánh giá và góp ý
+            để nâng cao chất lượng sản phẩm và dịch vụ.
+        </span>
+
+    </section>
+
+    <!-- MAIN -->
+    <main style="padding: 30px 22px;">
+
+        <!-- FORM PHẢN HỒI -->
+        <section class="feedback-container">
+
+            <div class="section-title">
+                <span>💌</span>
+                <h2>Gửi phản hồi cho chúng tôi</h2>
+            </div>
+
+            <form class="feedback-form">
+
+                <!-- HỌ TÊN -->
+                <div class="form-field">
+                    <label>Họ và tên</label>
+
+                    <input type="text"
+                           placeholder="Nhập họ và tên">
+                </div>
+
+                <!-- EMAIL -->
+                <div class="form-field">
+                    <label>Email</label>
+
+                    <input type="email"
+                           placeholder="Nhập email của bạn">
+                </div>
+
+                <!-- SĐT -->
+                <div class="form-field">
+                    <label>Số điện thoại</label>
+
+                    <input type="text"
+                           placeholder="Nhập số điện thoại">
+                </div>
+
+                <!-- LOẠI PHẢN HỒI -->
+                <div class="form-field">
+                    <label>Loại phản hồi</label>
+
+                    <select>
+                        <option>Đánh giá sản phẩm</option>
+                        <option>Chất lượng dịch vụ</option>
+                        <option>Giao hàng</option>
+                        <option>Hỗ trợ khách hàng</option>
+                        <option>Khác</option>
+                    </select>
+                </div>
+
+                <!-- ĐÁNH GIÁ -->
+                <div class="form-field full-width">
+
+                    <label>Mức độ hài lòng</label>
+
+                    <div class="rating-group">
+
+                        <label class="rating-item">
+                            <input type="radio" name="rating">
+                            ⭐ 1
+                        </label>
+
+                        <label class="rating-item">
+                            <input type="radio" name="rating">
+                            ⭐⭐ 2
+                        </label>
+
+                        <label class="rating-item">
+                            <input type="radio" name="rating">
+                            ⭐⭐⭐ 3
+                        </label>
+
+                        <label class="rating-item">
+                            <input type="radio" name="rating">
+                            ⭐⭐⭐⭐ 4
+                        </label>
+
+                        <label class="rating-item">
+                            <input type="radio" name="rating">
+                            ⭐⭐⭐⭐⭐ 5
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- NỘI DUNG -->
+                <div class="form-field full-width">
+
+                    <label>Nội dung phản hồi</label>
+
+                    <textarea rows="6"
+                              placeholder="Nhập ý kiến của bạn..."></textarea>
+
+                </div>
+
+                <!-- NÚT GỬI -->
+                <div class="full-width">
+                    <button type="submit"
+                            class="btn-submit-feedback">
+                        Gửi phản hồi
+                    </button>
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- ĐÁNH GIÁ KHÁCH HÀNG -->
+        <section class="intro-section" style="margin-top: 30px;">
+
+            <div class="section-title">
+                <span>🌸</span>
+                <h2>Khách hàng nói gì?</h2>
+            </div>
+
+            <div class="intro-grid">
+
+                <article>
+                    <span class="intro-icon">💖</span>
+
+                    <h3>Nguyễn Thu Hà</h3>
+
+                    <p>
+                        “Serum Vitamin C dùng rất thích,
+                        da sáng hơn sau vài tuần sử dụng.
+                        Đóng gói đẹp và giao hàng nhanh.”
+                    </p>
+                </article>
+
+                <article>
+                    <span class="intro-icon">🌿</span>
+
+                    <h3>Trần Minh Anh</h3>
+
+                    <p>
+                        “Mình rất thích các sản phẩm thiên nhiên ở đây,
+                        mùi hương dễ chịu và phù hợp da nhạy cảm.”
+                    </p>
+                </article>
+
+                <article>
+                    <span class="intro-icon">✨</span>
+
+                    <h3>Phạm Quỳnh Chi</h3>
+
+                    <p>
+                        “Nhân viên tư vấn nhiệt tình,
+                        sản phẩm chính hãng và nhiều ưu đãi hấp dẫn.”
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="shop-info">
+
+        <section>
+            <h3>Thông tin cửa hàng</h3>
+
+            <p>📍 31 Dịch Vọng Hậu, Cầu Giấy, TP. Hà Nội</p>
+            <p>👤 Chủ cửa hàng: Giang Chít</p>
+            <p>✉️ laxanhcosmetics@gmail.com</p>
+            <p>🕘 08:00 - 22:00 mỗi ngày</p>
+        </section>
+
+        <section>
+            <h3>Hotline</h3>
+
+            <p class="hotline">0336 332 232</p>
+            <p>Hỗ trợ khách hàng 24/7</p>
+        </section>
+
+        <section>
+            <h3>Hình thức thanh toán</h3>
+
+            <div class="payments">
+                <span>VISA</span>
+                <span>MasterCard</span>
+                <span>Momo</span>
+                <span>ZaloPay</span>
+                <span>PayPal</span>
+                <span>VNPay</span>
+            </div>
+        </section>
+
+        <section>
+            <h3>Fanpage</h3>
+
+            <div class="fanpage">
+                <strong>Lá Xanh Cosmetics</strong>
+                <p>150K lượt theo dõi</p>
+                <button>Theo dõi ngay</button>
+            </div>
+        </section>
+
+        <section>
+            <h3>Google Map</h3>
+
+            <iframe
+                title="Google Map"
+                src="https://www.google.com/maps?q=Cầu%20Giấy,%20Hà%20Nội&output=embed"
+                loading="lazy">
+            </iframe>
+
+        </section>
+
+    </footer>
+
+    <div class="copyright">
+        Lá Xanh Cosmetics. All rights reserved.
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Sửa đường dẫn stylesheet sang tuyệt đối
+            const linkTag = document.querySelector("link[href='css/style.css']");
+            if (linkTag) linkTag.setAttribute("href", "/css/style.css");
+
+            // Tự động gán value cho các input radio rating
+            const ratingInputs = document.querySelectorAll("input[name='rating']");
+            ratingInputs.forEach((input, index) => {
+                input.value = index + 1;
+                // Mặc định chọn 5 sao
+                if (index === 4) input.checked = true;
+            });
+
+            // Tải phản hồi động từ MongoDB
+            loadDynamicFeedbacks();
+
+            const form = document.querySelector(".feedback-form");
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const name = form.querySelector("input[placeholder='Nhập họ và tên']").value.trim();
+                const email = form.querySelector("input[placeholder='Nhập email của bạn']").value.trim();
+                const content = form.querySelector("textarea").value.trim();
+                
+                // Lấy sao được chọn
+                let rating = 5;
+                ratingInputs.forEach(input => {
+                    if (input.checked) rating = Number(input.value);
+                });
+
+                try {
+                    const res = await fetch('/api/feedbacks', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ name, email, content, rating })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToast("Cảm ơn bạn! Phản hồi của bạn đã được gửi và đang chờ kiểm duyệt.", "success");
+                        form.reset();
+                        ratingInputs[4].checked = true;
+                    } else {
+                        showToast(data.message, "error");
+                    }
+                } catch (err) {
+                    showToast("Lỗi kết nối máy chủ!", "error");
+                }
+            });
+        });
+
+        async function loadDynamicFeedbacks() {
+            try {
+                const res = await fetch('/api/feedbacks');
+                const data = await res.json();
+                if (data.success && data.feedbacks.length > 0) {
+                    const grid = document.querySelector(".intro-grid");
+                    if (grid) {
+                        grid.innerHTML = '';
+                        // Chỉ hiển thị tối đa 3 phản hồi mới nhất ngoài trang chủ phản hồi
+                        data.feedbacks.slice(0, 3).forEach(fb => {
+                            const starsStr = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                            let replyText = '';
+                            if (fb.status === 'replied' && fb.reply) {
+                                replyText = `<br><span style="font-size:11px;color:#27ae60;font-weight:bold;">🌿 Lá Xanh phản hồi:</span> <span style="font-size:11px;color:#666;font-style:italic;">"${fb.reply}"</span>`;
+                            }
+                            grid.innerHTML += `
+                                <article>
+                                    <span class="intro-icon" style="color:#ffd45a;font-size:20px;">${starsStr}</span>
+                                    <h3>${fb.name}</h3>
+                                    <p>
+                                        “${fb.content}”
+                                        ${replyText}
+                                    </p>
+                                </article>
+                            `;
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi tải phản hồi:", err);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lá Xanh Cosmetics - Mỹ phẩm Việt Nam</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js"></script> 
+</head>
+
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt </p>
+            </div>
+        </a>
+
+        <form class="search-box">
+            <input type="search" placeholder="Tìm kiếm mỹ phẩm...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="login-header-btn">
+    <a href="login.html" class="signin">Đăng nhập</a>
+    
+    <div class="cart-icon" onclick="window.location.href='gio-hang.html'"> 
+        🛒 <span id="cart-count">0</span>
+    </div>
+    </div>
+
+        
+    </header>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <ul>
+
+            <!-- MENU TRANG CHỦ -->
+            <li class="dropdown">
+                <details class="home-menu">
+                    <summary class="active">Trang chủ ▾</summary>
+
+                    <ul class="dropdown-menu home-dropdown">
+                        <li><a class="active-child" href="index.html">Trang chủ</a></li>
+                        <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
+                        <li><a href="thong-ke-doanh-thu.html">Thống kê doanh thu</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <!-- MENU DANH MỤC -->
+            <li class="dropdown">
+                <a href="#products">Danh mục mỹ phẩm ▾</a>
+
+                <ul class="dropdown-menu">
+                    <li><a href="tat-ca.html">🌿 Tất cả sản phẩm</a></li>
+                    <li><a href="duong-da.html">🧴 Dưỡng da mặt</a></li>
+                    <li><a href="cham-soc-toc.html">💆 Chăm sóc tóc</a></li>
+                    <li><a href="duong-the.html">🧼 Dưỡng thể cơ thể</a></li>
+                </ul>
+            </li>
+
+            <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+            <li><a href="don-hang.html">Đơn hàng</a></li>
+            <li><a href="phan-hoi.html">Ý kiến khách hàng</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- MAIN -->
+    <main>
+
+        <!-- BANNER -->
+        <section class="banner">
+            <img src="img/banner1.jpg"
+                 alt="Mỹ phẩm thiên nhiên Việt Nam">
+        </section>
+
+        <!-- GIỚI THIỆU -->
+        <section class="intro-section">
+
+            <div class="section-title">
+                <span>🌸</span>
+                <h2>Giới thiệu website</h2>
+            </div>
+
+            <div class="intro-grid">
+
+                <article>
+                    <span class="intro-icon">01</span>
+                    <h3>Mỹ phẩm thiên nhiên</h3>
+
+                    <p>
+                        Lá Xanh Cosmetics chuyên cung cấp các dòng mỹ phẩm
+                        Việt Nam chiết xuất thiên nhiên, an toàn cho làn da
+                        và thân thiện với môi trường.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="intro-icon">02</span>
+                    <h3>Chăm sóc sắc đẹp</h3>
+
+                    <p>
+                        Website hỗ trợ khách hàng dễ dàng lựa chọn sản phẩm
+                        chăm sóc da, dưỡng tóc và dưỡng thể phù hợp với nhu cầu.
+                    </p>
+                </article>
+
+                <article>
+                    <span class="intro-icon">03</span>
+                    <h3>Cam kết chất lượng</h3>
+
+                    <p>
+                        Tất cả sản phẩm đều được kiểm định rõ nguồn gốc,
+                        ưu tiên các thương hiệu mỹ phẩm Việt Nam uy tín.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SẢN PHẨM -->
+        <section class="products-panel" id="products">
+
+            <div class="section-title">
+                <span>✨</span>
+                <h2>Sản phẩm nổi bật</h2>
+            </div>
+
+            <div class="product-list">
+
+                <!-- SẢN PHẨM 1 -->
+                <article class="product-card">
+
+                    <a href="chi-tiet-san-pham.html?id=1">
+                        <img src="img/tinhchatbidao.jpg"
+                             alt="Serum dưỡng da">
+                    </a>
+
+                    <h3>
+                        <a href="chi-tiet-san-pham.html?id=1"
+                           style="text-decoration:none;color:inherit;">
+                            Tinh Chất Bí Đao
+                        </a>
+                    </h3>
+
+                    <p>Giúp sáng da, mờ thâm và cấp ẩm tự nhiên. </p>
+
+                    <div class="price">249.000đ</div>
+
+                    <div class="sale">-15%</div>
+
+                    <div class="stars">
+                        ★★★★★ <span>(120)</span>
+                    </div>
+
+                    <button onclick="addToCart('Tinh Chất Bí Đao', '249.000đ')">
+                    🛒 Mua ngay </button>
+
+                </article>
+
+                <!-- SẢN PHẨM 2 -->
+                <article class="product-card">
+
+                    <a href="chi-tiet-san-pham.html?id=2">
+                        <img src="img/duongammat.jpg"
+                             alt="Kem dưỡng ẩm">
+                    </a>
+
+                    <h3>
+                        <a href="chi-tiet-san-pham.html?id=2"
+                           style="text-decoration:none;color:inherit;">
+                            Kem Dưỡng Ẩm
+                        </a>
+                    </h3>
+
+                    <p> Dưỡng mềm da, khóa ẩm và phục hồi da khô.</p>
+
+                    <div class="price">189.000đ</div>
+
+                    <div class="sale">-10%</div>
+
+                    <div class="stars">
+                        ★★★★★ <span>(98)</span>
+                    </div>
+
+                    <button onclick="addToCart('Kem Dưỡng Ẩm', '189.000đ')">🛒 Mua ngay</button>
+
+                </article>
+
+                <!-- SẢN PHẨM 3 -->
+                <article class="product-card">
+
+                    <a href="chi-tiet-san-pham.html?id=3">
+                        <img src="img/daugoi.jpg"
+                             alt="Dầu gội thảo mộc">
+                    </a>
+
+                    <h3>
+                        <a href="chi-tiet-san-pham.html?id=3"
+                           style="text-decoration:none;color:inherit;">
+                            Dầu Gội Thảo Mộc
+                        </a>
+                    </h3>
+
+                    <p>
+                        Làm sạch tóc, giảm gãy rụng và mềm mượt tự nhiên.
+                    </p>
+
+                    <div class="price">159.000đ</div>
+
+                    <div class="sale">-12%</div>
+
+                    <div class="stars">
+                        ★★★★★ <span>(150)</span>
+                    </div>
+
+                     <button onclick="addToCart('Dầu Gội Thảo Mộc', '159.000đ')">🛒 Mua ngay </button>
+
+                </article>
+                <!-- SẢN PHẨM 4 -->
+                <article class="product-card">
+
+                    <a href="chi-tiet-san-pham.html?id=4">
+                        <img src="img/daugoi.jpg"
+                             alt="Dầu gội thảo mộc">
+                    </a>
+
+                    <h3>
+                        <a href="chi-tiet-san-pham.html?id=4"
+                           style="text-decoration:none;color:inherit;">
+                            Dầu Gội Thảo Mộc
+                        </a>
+                    </h3>
+
+                    <p>
+                        Làm sạch tóc, giảm gãy rụng và mềm mượt tự nhiên.
+                    </p>
+
+                    <div class="price">159.000đ</div>
+
+                    <div class="sale">-12%</div>
+
+                    <div class="stars">
+                        ★★★★★ <span>(150)</span>
+                    </div>
+
+                    <button onclick="addToCart('Dầu Gội Thảo Mộc', '159.000đ')">🛒 Mua ngay </button>
+
+                </article>
+
+                <!-- SẢN PHẨM 5 -->
+                <article class="product-card">
+
+                    <a href="chi-tiet-san-pham.html?id=5">
+                        <img src="img/suatamhoatra.jpg"
+                             alt="Sữa tắm thiên nhiên">
+                    </a>
+
+                    <h3>
+                        <a href="chi-tiet-san-pham.html?id=5"
+                           style="text-decoration:none;color:inherit;">
+                            Sữa Tắm Thiên Nhiên
+                        </a>
+                    </h3>
+
+                    <p>
+                        Làm sạch dịu nhẹ và lưu hương thư giãn.
+                    </p>
+
+                    <div class="price">139.000đ</div>
+
+                    <div class="sale">-8%</div>
+
+                    <div class="stars">
+                        ★★★★☆ <span>(75)</span>
+                    </div>
+
+                    <button onclick="addToCart('Sữa Tắm Thiên Nhiên', '139.000đ')">🛒 Mua ngay </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SẢN PHẨM LIÊN QUAN -->
+        <section class="related">
+
+            <div class="section-title">
+                <span>💖</span>
+                <h2>Gợi ý sản phẩm</h2>
+            </div>
+
+            <div class="related-list">
+
+                <article>
+                    <img src="img/son.jpg" alt="Son môi">
+                    <span>Son môi thiên nhiên</span>
+                </article>
+
+                <article>
+                    <img src="img/matnarauma.jpg" alt="Mặt nạ">
+                    <span>Mặt nạ dưỡng da</span>
+                </article>
+
+                <article>
+                    <img src="img/taytrang.jpg "alt="Tẩy trang">
+                    <span>Nước tẩy trang</span>
+                </article>
+
+                <article>
+                    <img src="img/matnadatset.jpg" alt="Tinh dầu tóc">
+                    <span>Mặt nạ đất sét</span>
+                </article>
+
+                <article>
+                    <img src="img/bangmat.jpg" alt="Body lotion">
+                    <span>Bảng mắt</span>
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <section>
+            <h3>Thông tin cửa hàng</h3>
+
+            <p>📍 31 Dich Vọng Hậu, Cầu Giấy, TP.HN</p>
+            <p>👤 Chủ cửa hàng: Giang Chít</p>
+            <p>✉️ laxanhcosmetics@gmail.com</p>
+            <p>🕘 08:00 - 22:00 mỗi ngày</p>
+        </section>
+
+        <section>
+            <h3>Hotline</h3>
+
+            <p class="hotline">0336 332 232</p>
+            <p>Hỗ trợ khách hàng 24/7</p>
+        </section>
+
+        <section>
+            <h3>Hình thức thanh toán</h3>
+
+            <div class="payments">
+                <span>VISA</span>
+                <span>MasterCard</span>
+                <span>Momo</span>
+                <span>ZaloPay</span>
+                <span>VNPay</span>
+            </div>
+        </section>
+
+        <section>
+            <h3>Fanpage</h3>
+
+            <div class="fanpage">
+                <strong>Lá Xanh Cosmetics</strong>
+                <p>250K lượt thích</p>
+                <button>Thích trang</button>
+            </div>
+        </section>
+
+        <section>
+            <h3>Google Map</h3>
+
+            <iframe
+                title="Google Map"
+                src="https://www.google.com/maps?q=Cầu%20Giấy,%20Hà%20Nội&output=embed"
+                loading="lazy">
+            </iframe>
+
+        </section>
+
+    </footer>
+
+    <div class="copyright">
+        Lá Xanh Cosmetics. All rights reserved.
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Tải danh sách sản phẩm động từ MongoDB
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (data.success && data.products.length > 0) {
+                    const listContainer = document.querySelector('.product-list');
+                    if (listContainer) {
+                        listContainer.innerHTML = '';
+                        // Hiển thị tối đa 5 sản phẩm nổi bật trên trang chủ
+                        data.products.slice(0, 5).forEach(p => {
+                            const discountHtml = p.oldPrice > p.price 
+                                ? `<div class="sale">-${Math.round((p.oldPrice - p.price)/p.oldPrice * 100)}%</div>` 
+                                : '';
+                            const priceStr = p.price.toLocaleString('vi-VN') + 'đ';
+                            const starsStr = '★'.repeat(p.stars) + '☆'.repeat(5 - p.stars);
+                            
+                            listContainer.innerHTML += `
+                                <article class="product-card">
+                                    <a href="/chi-tiet-san-pham.html?id=${p._id}">
+                                        <img src="${p.image}" alt="${p.name}">
+                                    </a>
+                                    <h3>
+                                        <a href="/chi-tiet-san-pham.html?id=${p._id}" style="text-decoration:none;color:inherit;">
+                                            ${p.name}
+                                        </a>
+                                    </h3>
+                                    <p>${p.description || ''}</p>
+                                    <div class="price">${priceStr}</div>
+                                    ${discountHtml}
+                                    <div class="stars">
+                                        ${starsStr} <span>(${p.reviewCount || 0})</span>
+                                    </div>
+                                    <button onclick="addProductToCart('${p._id}', '${p.name}')">
+                                    🛒 Mua ngay </button>
+                                </article>
+                            `;
+                        });
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi nạp sản phẩm động:", err);
+            }
+        });
+    </script>
+</body>
+</html>

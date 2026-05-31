@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - Fast Food</title>
+     <link rel="stylesheet" href="/css/style.css">
+    
+</head>
+<body style="background: #f8f9fa;">
+    <div class="login-container">
+        <h2>Đăng Nhập</h2>
+        <form action="index.html">
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" placeholder="Nhập email của bạn" required>
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" placeholder="Nhập mật khẩu" required>
+            </div>
+            
+            <div class="radio-group-container">
+                <label class="radio-item">
+                    <input type="radio" name="role" value="member" checked>
+                    Thành viên
+                </label>
+                <label class="radio-item">
+                    <input type="radio" name="role" value="partner">
+                    Đối tác
+                </label>
+            </div>
+
+            <div class="options-row">
+                <label class="checkbox-group">
+                    <input type="checkbox">
+                    Lưu mật khẩu
+                </label>
+                <a href="#" style="color: #5c9ee8; text-decoration: none; font-weight: 600;">Quên mật khẩu?</a>
+            </div>
+
+            <button type="submit" class="btn-login">Đăng nhập</button>
+        </form>
+        <a href="/index.html" class="back-home">← Quay lại trang chủ</a>
+    </div>
+
+    <script src="/js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            // Loại bỏ các nút radio lựa chọn vai trò tĩnh ở client để bảo mật hơn
+            const radioGroup = document.querySelector(".radio-group-container");
+            if (radioGroup) radioGroup.remove();
+
+            // Sửa tiêu đề cũ
+            document.title = "Đăng nhập - Lá Xanh Cosmetics";
+
+            const form = document.querySelector("form");
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                const email = form.querySelector("input[type='email']").value;
+                const password = form.querySelector("input[type='password']").value;
+
+                try {
+                    const res = await fetch('/api/auth/login', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email, password })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        showToastOnNextPage("Đăng nhập thành công!", "success");
+                        
+                        // Chuyển hướng thông minh dựa trên quyền tài khoản
+                        if (data.user.role === 'admin') {
+                            window.location.href = '/admin-dashboard.html';
+                        } else if (data.user.role === 'staff') {
+                            window.location.href = '/staff-dashboard.html';
+                        } else {
+                            window.location.href = '/user-dashboard.html';
+                        }
+                    } else {
+                        showToast(data.message, "error");
+                    }
+                } catch (err) {
+                    showToast("Lỗi kết nối máy chủ!", "error");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

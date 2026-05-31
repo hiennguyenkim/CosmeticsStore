@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bàn làm việc Nhân viên - Lá Xanh Cosmetics</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .dashboard-container {
+            max-width: 1300px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 30px;
+        }
+        .sidebar {
+            background: #1e3d2f;
+            color: #fff;
+            padding: 24px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+        .user-info-brief {
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .avatar-placeholder {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #27ae60, #ffd45a);
+            color: #1e3d2f;
+            font-size: 36px;
+            line-height: 85px;
+            margin: 0 auto 12px;
+            font-weight: bold;
+        }
+        .user-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .user-menu li {
+            padding: 12px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .user-menu li.active, .user-menu li:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffd45a;
+        }
+        .main-content {
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            min-height: 550px;
+        }
+        .content-panel {
+            display: none;
+        }
+        .content-panel.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+        th {
+            background: #f4f6f8;
+            font-weight: bold;
+        }
+        .status-badge {
+            padding: 4px 10px;
+            border-radius: 99px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .status-pending { background: #ffe699; color: #8a6d1c; }
+        .status-processing { background: #bdf2ff; color: #1e6d82; }
+        .status-shipping { background: #e3f2fd; color: #0d47a1; }
+        .status-completed { background: #e8f5e9; color: #1b5e20; }
+        .status-cancelled { background: #ffebee; color: #c62828; }
+        
+        .btn-action {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 12px;
+            margin-right: 5px;
+        }
+        .btn-action:hover { background: #219653; }
+        .btn-secondary {
+            background: #7f8c8d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .btn-secondary:hover { background: #95a5a6; }
+
+        /* Chat layout for staff */
+        .chat-console {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            height: 480px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .chat-users-list {
+            background: #f8f9fa;
+            border-right: 1px solid #eee;
+            overflow-y: auto;
+        }
+        .chat-user-item {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+        .chat-user-item:hover, .chat-user-item.active {
+            background: #e8f5e9;
+        }
+        .chat-user-item h4 {
+            margin: 0 0 5px 0;
+            font-size: 14px;
+            color: #333;
+        }
+        .chat-user-item p {
+            margin: 0;
+            font-size: 11px;
+            color: #777;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .unread-badge {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: #e63946;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 99px;
+        }
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: #fff;
+        }
+        .chat-header {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            background: #fbf8f5;
+            font-weight: bold;
+            color: #1e3d2f;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            background: #fafafc;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-msg-item {
+            max-width: 70%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+        .chat-msg-item.outgoing {
+            background: #1e3d2f;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+        .chat-msg-item.incoming {
+            background: #eee;
+            color: #333;
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+        .chat-input-area {
+            display: flex;
+            border-top: 1px solid #eee;
+        }
+        .chat-input-area input {
+            flex-grow: 1;
+            border: none;
+            padding: 15px;
+            outline: none;
+        }
+        .chat-input-area button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="header">
+        <a href="/index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt</p>
+            </div>
+        </a>
+        <div class="login-header-btn">
+            <span id="nav-username" style="font-weight: bold; margin-right: 15px; color: #27ae60;">Nhân viên</span>
+            <button onclick="handleLogout()" style="background: none; border: 1px solid #fff; color: #fff; background-color: #c62828; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Đăng xuất</button>
+        </div>
+    </header>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-info-brief">
+                <div class="avatar-placeholder" id="avatar-char">S</div>
+                <h3 id="sidebar-name">Đang tải...</h3>
+                <p style="color: #ffd45a; font-size: 11px; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;">Nhân viên CSKH</p>
+            </div>
+            <ul class="user-menu">
+                <li class="active" onclick="switchPanel('orders')">📦 Quản lý đơn hàng</li>
+                <li onclick="switchPanel('inventory')">🏺 Quản lý tồn kho</li>
+                <li onclick="switchPanel('feedbacks')">💬 Phản hồi ý kiến</li>
+                <li onclick="switchPanel('chat')">🎧 Hỗ trợ khách hàng</li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- ORDERS PANEL -->
+            <section id="panel-orders" class="content-panel active">
+                <h2>Quản lý đơn hàng toàn hệ thống</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Khách hàng</th>
+                                <th>SĐT / Địa chỉ</th>
+                                <th>Chi tiết sản phẩm</th>
+                                <th>Tổng tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác xử lý</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-list">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: 30px; color: #888;">Đang tải đơn hàng...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- INVENTORY PANEL -->
+            <section id="panel-inventory" class="content-panel">
+                <h2>Quản lý kho tồn sản phẩm</h2>
+                <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Cập nhật nhanh lượng hàng có sẵn để tránh tình trạng quá số lượng đặt hàng cho phép.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Đơn giá</th>
+                                <th>Lượng tồn hiện tại</th>
+                                <th>Cập nhật kho</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- FEEDBACKS PANEL -->
+            <section id="panel-feedbacks" class="content-panel">
+                <h2>Ý kiến & Đánh giá của khách hàng</h2>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Khách hàng</th>
+                                <th>Nội dung</th>
+                                <th>Đánh giá</th>
+                                <th>Trả lời phản hồi</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="feedbacks-list">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- CHAT CSKH PANEL -->
+            <section id="panel-chat" class="content-panel">
+                <h2>Trung tâm Hỗ trợ Khách hàng</h2>
+                <div class="chat-console">
+                    <!-- Customers list -->
+                    <div class="chat-users-list" id="chat-users-container">
+                        <!-- Loaded dynamically -->
+                    </div>
+                    <!-- Chat box -->
+                    <div class="chat-area">
+                        <div class="chat-header" id="active-chat-username">Vui lòng chọn một khách hàng để hỗ trợ</div>
+                        <div class="chat-messages" id="chat-messages-container">
+                            <div style="text-align: center; color: #aaa; margin-top: 150px; font-style: italic;">Chọn hội thoại từ danh sách bên trái</div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input type="text" id="chat-input" placeholder="Nhập tin nhắn hỗ trợ..." disabled onkeydown="if(event.key === 'Enter') sendStaffChatMessage()">
+                            <button id="chat-send-btn" disabled onclick="sendStaffChatMessage()">Gửi hỗ trợ</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 50px;">
+        <div class="copyright">
+            Lá Xanh Cosmetics. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/js/main.js"></script>
+    <script>
+        let currentUser = null;
+        let selectedCustomerId = null;
+        let selectedCustomerName = '';
+        let chatInterval = null;
+        let pollingIntervals = {};
+
+        document.addEventListener("DOMContentLoaded", async () => {
+            // Xác thực nhân viên
+            try {
+                const res = await fetch('/api/auth/me');
+                const data = await res.json();
+                if (data.success && (data.user.role === 'staff' || data.user.role === 'admin')) {
+                    currentUser = data.user;
+                    initDashboard();
+                } else {
+                    window.location.href = '/login.html';
+                }
+            } catch (err) {
+                window.location.href = '/login.html';
+            }
+        });
+
+        function initDashboard() {
+            document.getElementById('sidebar-name').innerText = currentUser.name;
+            document.getElementById('avatar-char').innerText = currentUser.name.charAt(0).toUpperCase();
+            document.getElementById('nav-username').innerText = currentUser.name;
+
+            // Mặc định tải danh sách đơn hàng
+            loadOrders();
+
+            // Set up auto-poll for dashboard items (orders and chat list every 10s)
+            pollingIntervals.dashboard = setInterval(() => {
+                const activePanel = document.querySelector('.content-panel.active').id;
+                if (activePanel === 'panel-orders') loadOrders();
+                else if (activePanel === 'panel-chat') loadActiveChatsList();
+            }, 10000);
+        }
+
+        function switchPanel(panelName) {
+            const menuItems = document.querySelectorAll('.user-menu li');
+            menuItems.forEach(item => item.classList.remove('active'));
+            
+            const tabMap = { orders: 0, inventory: 1, feedbacks: 2, chat: 3 };
+            menuItems[tabMap[panelName]].classList.add('active');
+
+            const panels = document.querySelectorAll('.content-panel');
+            panels.forEach(p => p.classList.remove('active'));
+            document.getElementById(`panel-${panelName}`).classList.add('active');
+
+            // Hủy polling cũ của chat
+            if (chatInterval) clearInterval(chatInterval);
+
+            // Nạp dữ liệu đặc thù
+            if (panelName === 'orders') {
+                loadOrders();
+            } else if (panelName === 'inventory') {
+                loadInventory();
+            } else if (panelName === 'feedbacks') {
+                loadFeedbacks();
+            } else if (panelName === 'chat') {
+                loadActiveChatsList();
+                // Polling danh sách chat
+                chatInterval = setInterval(loadActiveChatsList, 4000);
+            }
+        }
+
+        // --- 1. QUẢN LÝ ĐƠN HÀNG ---
+        async function loadOrders() {
+            const list = document.getElementById('orders-list');
+            try {
+                const res = await fetch('/api/orders/all');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.orders.length === 0) {
+                        list.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;">Chưa có đơn hàng nào trên hệ thống.</td></tr>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.orders.forEach(order => {
+                        const dateStr = new Date(order.createdAt).toLocaleDateString('vi-VN');
+                        const statusTexts = {
+                            pending: 'Chờ xử lý',
+                            processing: 'Đang xử lý',
+                            shipping: 'Đang giao',
+                            completed: 'Đã hoàn thành',
+                            cancelled: 'Đã hủy'
+                        };
+                        const statusText = statusTexts[order.status] || order.status;
+                        const itemsBrief = order.items.map(item => `<b>${item.name}</b> (x${item.quantity})`).join('<br>');
+                        const customerInfo = order.userId ? `${order.userId.name}<br><span style="font-size:11px;color:#777;">${order.userId.email}</span>` : 'Khách lạ';
+
+                        // Nút xử lý đơn hàng tương ứng
+                        let actionButtons = '';
+                        if (order.status === 'pending') {
+                            actionButtons = `
+                                <button class="btn-action" onclick="updateOrder('${order._id}', 'processing')">Duyệt & Xử lý</button>
+                                <button class="btn-secondary" onclick="updateOrder('${order._id}', 'cancelled')">Hủy đơn</button>
+                            `;
+                        } else if (order.status === 'processing') {
+                            actionButtons = `
+                                <button class="btn-action" onclick="updateOrder('${order._id}', 'shipping')" style="background:#1565c0;">Giao hàng</button>
+                                <button class="btn-secondary" onclick="updateOrder('${order._id}', 'cancelled')">Hủy đơn</button>
+                            `;
+                        } else if (order.status === 'shipping') {
+                            actionButtons = `
+                                <button class="btn-action" onclick="updateOrder('${order._id}', 'completed')" style="background:#2e7d32;">Hoàn thành</button>
+                            `;
+                        } else {
+                            actionButtons = '<span style="color:#aaa;font-style:italic;">Đã khép lại</span>';
+                        }
+
+                        list.innerHTML += `
+                            <tr>
+                                <td>${customerInfo}</td>
+                                <td><b>${order.fullname}</b><br>${order.phone}<br><span style="font-size:11px;color:#666;">${order.address}</span></td>
+                                <td>${itemsBrief}</td>
+                                <td style="color:#e63946;font-weight:bold;">${order.totalAmount.toLocaleString('vi-VN')}đ</td>
+                                <td><span class="status-badge status-${order.status}">${statusText}</span></td>
+                                <td>${actionButtons}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) {
+                list.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:red;">Lỗi kết nối API!</td></tr>';
+            }
+        }
+
+        async function updateOrder(orderId, newStatus) {
+            try {
+                const res = await fetch(`/api/orders/${orderId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật trạng thái đơn hàng thành công!", "success");
+                    loadOrders();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi kết nối!", "error");
+            }
+        }
+
+        // --- 2. QUẢN LÝ TỒN KHO ---
+        async function loadInventory() {
+            const list = document.getElementById('inventory-list');
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (data.success) {
+                    list.innerHTML = '';
+                    data.products.forEach(p => {
+                        const alertStockClass = p.stock <= 5 ? 'style="color:red;font-weight:bold;"' : '';
+                        list.innerHTML += `
+                            <tr>
+                                <td><img src="${p.image}" style="width:50px;height:50px;object-fit:cover;border-radius:6px;"></td>
+                                <td><b>${p.name}</b></td>
+                                <td style="text-transform: capitalize;">${p.category}</td>
+                                <td>${p.price.toLocaleString('vi-VN')}đ</td>
+                                <td id="stock-val-${p._id}" ${alertStockClass}>${p.stock} sản phẩm</td>
+                                <td>
+                                    <input type="number" id="stock-input-${p._id}" value="${p.stock}" style="width:70px;padding:5px;border-radius:4px;border:1px solid #ccc;margin-right:8px;">
+                                    <button class="btn-action" onclick="updateStock('${p._id}')">Cập nhật</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) {
+                list.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:red;">Không thể nạp dữ liệu tồn kho!</td></tr>';
+            }
+        }
+
+        async function updateStock(productId) {
+            const input = document.getElementById(`stock-input-${productId}`);
+            const newStock = Number(input.value);
+            if (newStock < 0) {
+                showToast("Số lượng tồn kho không được nhỏ hơn 0!", "warning");
+                return;
+            }
+
+            try {
+                // Sửa đổi tồn kho qua API cập nhật sản phẩm của Admin hoặc API riêng
+                // Vì nhân viên có quyền cập nhật tồn kho, ta sẽ cho phép gửi PUT sửa stock lên API sản phẩm
+                const res = await fetch(`/api/products/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ stock: newStock })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật tồn kho sản phẩm thành công!", "success");
+                    document.getElementById(`stock-val-${productId}`).innerText = `${newStock} sản phẩm`;
+                    if (newStock <= 5) {
+                        document.getElementById(`stock-val-${productId}`).style.color = 'red';
+                        document.getElementById(`stock-val-${productId}`).style.fontWeight = 'bold';
+                    } else {
+                        document.getElementById(`stock-val-${productId}`).style.color = 'inherit';
+                        document.getElementById(`stock-val-${productId}`).style.fontWeight = 'normal';
+                    }
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Cập nhật kho thất bại!", "error");
+            }
+        }
+
+        // --- 3. QUẢN LÝ PHẢN HỒI ---
+        async function loadFeedbacks() {
+            const list = document.getElementById('feedbacks-list');
+            try {
+                const res = await fetch('/api/feedbacks');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.feedbacks.length === 0) {
+                        list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;">Không có ý kiến phản hồi nào.</td></tr>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.feedbacks.forEach(fb => {
+                        const dateStr = new Date(fb.createdAt).toLocaleDateString('vi-VN');
+                        const starsStr = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                        const prodName = fb.productId ? fb.productId.name : 'Phản hồi Website';
+                        
+                        let replyHtml = '';
+                        if (fb.status === 'replied') {
+                            replyHtml = `<span style="color:#27ae60;font-size:12px;">Đã trả lời:</span><br><span style="font-style:italic;color:#666;">${fb.reply}</span>`;
+                        } else {
+                            replyHtml = `<textarea id="reply-input-${fb._id}" placeholder="Nhập nội dung trả lời..." style="width:100%;height:60px;padding:8px;border-radius:4px;border:1px solid #ccc;"></textarea>`;
+                        }
+
+                        let actionHtml = '';
+                        if (fb.status !== 'replied') {
+                            actionHtml = `<button class="btn-action" onclick="submitReply('${fb._id}')">Gửi trả lời</button>`;
+                        } else {
+                            actionHtml = '<span style="color:#999;font-style:italic;">Hoàn thành</span>';
+                        }
+
+                        list.innerHTML += `
+                            <tr>
+                                <td><b>${fb.name}</b><br><span style="font-size:11px;color:#777;">${fb.email}</span><br><span style="font-size:11px;color:#aaa;">${dateStr}</span></td>
+                                <td><b>Sản phẩm:</b> ${prodName}<br><b>Ý kiến:</b> ${fb.content}</td>
+                                <td style="color:#ffd45a;font-size:16px;">${starsStr}</td>
+                                <td>${replyHtml}</td>
+                                <td>${actionHtml}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;color:red;">Lỗi nạp ý kiến!</td></tr>';
+            }
+        }
+
+        async function submitReply(feedbackId) {
+            const textarea = document.getElementById(`reply-input-${feedbackId}`);
+            const reply = textarea.value.trim();
+            if (!reply) {
+                showToast("Vui lòng nhập câu trả lời trước khi gửi!", "warning");
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/feedbacks/${feedbackId}/reply`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reply })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Đã gửi trả lời phản hồi khách hàng thành công!", "success");
+                    loadFeedbacks();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi gửi phản hồi!", "error");
+            }
+        }
+
+        // --- 4. HỆ THỐNG CHAT CSKH ---
+        async function loadActiveChatsList() {
+            const container = document.getElementById('chat-users-container');
+            try {
+                const res = await fetch('/api/chat/active-chats');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.activeChats.length === 0) {
+                        container.innerHTML = '<div style="text-align:center;color:#999;padding:30px;font-style:italic;">Chưa có cuộc chat CSKH nào.</div>';
+                        return;
+                    }
+                    let listHtml = '';
+                    data.activeChats.forEach(chat => {
+                        const isActive = selectedCustomerId === chat.customer.id ? 'active' : '';
+                        const dateObj = new Date(chat.timestamp);
+                        const timeStr = dateObj.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                        const unreadHtml = chat.unreadCount > 0 ? `<span class="unread-badge">${chat.unreadCount}</span>` : '';
+                        
+                        listHtml += `
+                            <div class="chat-user-item ${isActive}" onclick="selectChatCustomer('${chat.customer.id}', '${chat.customer.name}')">
+                                <h4>${chat.customer.name}</h4>
+                                p>${chat.lastMessage}</p>
+                                <span style="position:absolute;right:15px;bottom:10px;font-size:10px;color:#aaa;">${timeStr}</span>
+                                ${unreadHtml}
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = listHtml;
+                }
+            } catch (err) {
+                console.error("Lỗi danh sách chat:", err);
+            }
+        }
+
+        function selectChatCustomer(customerId, customerName) {
+            selectedCustomerId = customerId;
+            selectedCustomerName = customerName;
+            document.getElementById('active-chat-username').innerText = `💬 Đang hỗ trợ: ${customerName}`;
+            
+            // Mở khóa input
+            document.getElementById('chat-input').removeAttribute('disabled');
+            document.getElementById('chat-send-btn').removeAttribute('disabled');
+
+            // Đánh dấu menu item
+            const items = document.querySelectorAll('.chat-user-item');
+            items.forEach(it => it.classList.remove('active'));
+            loadActiveChatsList(); // Load lại để cập nhật badge số lượng tin nhắn chưa đọc
+
+            // Load tin nhắn chi tiết
+            loadActiveChatMessages();
+            if (chatInterval) clearInterval(chatInterval);
+            chatInterval = setInterval(loadActiveChatMessages, 3000);
+        }
+
+        async function loadActiveChatMessages() {
+            if (!selectedCustomerId) return;
+            const container = document.getElementById('chat-messages-container');
+            const atBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
+            try {
+                const res = await fetch(`/api/chat/history/${selectedCustomerId}`);
+                const data = await res.json();
+                if (data.success) {
+                    let chatHtml = '';
+                    if (data.chatHistory.length === 0) {
+                        chatHtml = '<div style="text-align:center;color:#999;padding-top:100px;">Bắt đầu trò chuyện để hỗ trợ khách hàng.</div>';
+                    } else {
+                        data.chatHistory.forEach(msg => {
+                            const isOutgoing = msg.senderId === currentUser.id;
+                            const msgClass = isOutgoing ? 'outgoing' : 'incoming';
+                            chatHtml += `
+                                <div class="chat-msg-item ${msgClass}">
+                                    ${msg.content}
+                                </div>
+                            `;
+                        });
+                    }
+                    container.innerHTML = chatHtml;
+                    if (atBottom || container.scrollTop === 0) {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi tải tin nhắn:", err);
+            }
+        }
+
+        async function sendStaffChatMessage() {
+            const input = document.getElementById('chat-input');
+            const content = input.value.trim();
+            if (!content || !selectedCustomerId) return;
+
+            try {
+                const res = await fetch('/api/chat/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content, receiverId: selectedCustomerId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    input.value = '';
+                    loadActiveChatMessages();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi gửi tin nhắn!", "error");
+            }
+        }
+
+        async function handleLogout() {
+            const res = await fetch('/api/auth/logout', { method: 'POST' });
+            const data = await res.json();
+            if (data.success) {
+                showToastOnNextPage("Đăng xuất thành công!", "success");
+                window.location.href = '/index.html';
+            }
+        }
+    </script>
+</body>
+</html>

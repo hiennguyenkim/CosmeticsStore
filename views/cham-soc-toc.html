@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chăm Sóc Tóc - Lá Xanh Cosmetic</title>
+     <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt</p>
+            </div>
+        </a>
+
+        <form class="search-box">
+            <input type="search" placeholder="Tìm kiếm mỹ phẩm...">
+            <button type="submit">⌕</button>
+        </form>
+
+        
+         <div class="login-header-btn">
+    <a href="login.html" class="signin">Đăng nhập</a>
+    
+    <div class="cart-icon" onclick="window.location.href='gio-hang.html'"> 
+        🛒 <span id="cart-count">0</span>
+    </div>
+    </div>
+    </header>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <ul>
+
+            <li class="dropdown">
+                <details class="home-menu">
+                    <summary>Trang chủ ▾</summary>
+
+                    <ul class="dropdown-menu home-dropdown">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
+                        <li><a href="thong-ke-doanh-thu.html">Thống kê doanh thu</a></li>
+                    </ul>
+                </details>
+            </li>
+
+            <!-- MENU DANH MỤC -->
+             <li class="dropdown">
+                <a href="#products">Danh mục mỹ phẩm ▾</a>
+
+                <ul class="dropdown-menu">
+                    <li><a href="tat-ca.html">🌿 Tất cả sản phẩm</a></li>
+                    <li><a href="duong-da.html">🧴 Dưỡng da mặt</a></li>
+                    <li><a href="cham-soc-toc.html">💆 Chăm sóc tóc</a></li>
+                    <li><a href="duong-the.html">🧼 Dưỡng thể cơ thể</a></li>
+                </ul>
+            </li>
+
+            <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+            <li><a href="don-hang.html">Đơn hàng</a></li>
+            <li><a href="phan-hoi.html">Ý kiến khách hàng</a></li>
+
+        </ul>
+    </nav>
+
+    <!-- MAIN -->
+<main style="padding: 40px var(--side-padding);">
+
+    <article class="category-detail" style="display:block;">
+
+        <!-- CHI TIẾT SẢN PHẨM -->
+        <div id="product-detail"></div>
+
+        <!-- SẢN PHẨM LIÊN QUAN -->
+        <div class="related-section">
+
+            <h4>
+                Sản phẩm <span>cùng loại</span>
+            </h4>
+
+            <p>
+                Khám phá thêm các sản phẩm chăm sóc tóc nổi bật
+                từ Lá Xanh Cosmetic
+            </p>
+
+            <div class="category-related">
+
+                <a href="cham-soc-toc.html?id=2">
+                    <img src="img/daugoi.jpg" alt="">
+                    <span>Dầu Gội Bưởi</span>
+                </a>
+
+                <a href="cham-soc-toc.html?id=3">
+                    <img src="img/utoc.jpg" alt="">
+                    <span>Kem Ủ Phục Hồi</span>
+                </a>
+
+                <a href="cham-soc-toc.html?id=4">
+                    <img src="img/tinhdau.jpg" alt="">
+                    <span>Serum Dưỡng Tóc</span>
+                </a>
+
+                <a href="cham-soc-toc.html?id=5">
+                    <img src="img/xitduongtoc.jpg" alt="">
+                    <span>Tinh Dầu Bưởi Dưỡng Tóc</span>
+                </a>
+
+                <a href="cham-soc-toc.html?id=6">
+                    <img src="img/dauxa.jpg" alt="">
+                    <span>Dầu Xả Hữu Cơ</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </article>
+
+</main>
+
+    <!-- FOOTER -->
+    <footer class="footer" id="shop-info">
+
+        <section>
+            <h3>Thông tin cửa hàng</h3>
+
+            <p>📍 31 Dich Vọng Hậu, Cầu Giấy, TP.HN</p>
+            <p>👤 Chủ cửa hàng: Giang Chít</p>
+            <p>✉️ laxanhcosmetics@gmail.com</p>
+            <p>🕘 08:00 - 22:00 mỗi ngày</p>
+        </section>
+
+        <section>
+            <h3>Hotline</h3>
+
+            <p class="hotline">0336 332 232</p>
+            <p>Hỗ trợ khách hàng 24/7</p>
+        </section>
+
+
+        <section>
+
+            <h3>Hình thức thanh toán</h3>
+
+            <div class="payments">
+
+                <span>VISA</span>
+                <span>MasterCard</span>
+                <span>Momo</span>
+                <span>ZaloPay</span>
+                <span>PayPal</span>
+                <span>VNPay</span>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h3>Fanpage</h3>
+
+            <div class="fanpage">
+
+                <strong>Lá Xanh Cosmetic</strong>
+
+                <p>150K lượt thích</p>
+
+                <button>Thích trang</button>
+
+            </div>
+
+        </section>
+
+        <section>
+
+            <h3>Google Map</h3>
+
+            <iframe
+                title="Google Map Lá Xanh Cosmetic"
+                src="https://www.google.com/maps?q=Cầu%20Giấy,%20Hà%20Nội&output=embed"
+                loading="lazy">
+            </iframe>
+
+        </section>
+
+    </footer>
+
+    <!-- COPYRIGHT -->
+    <div class="copyright">
+        Lá Xanh Cosmetic. All rights reserved.
+    </div>
+
+    
+<script src="js/main.js"></script>
+
+<script src="js/cham-soc-toc-data.js"></script>
+
+<script src="js/cham-soc-toc.js"></script>
+</body>
+</html>

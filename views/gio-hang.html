@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Giỏ hàng - Lá Xanh Cosmetics</title>
+    <link rel="stylesheet" href="css/gio-hang.css">
+</head>
+<body>
+
+<div class="cart-container">
+    <h2>Giỏ hàng của bạn</h2>
+    <table class="cart-table">
+        <thead>
+            <tr>
+                <th>Sản phẩm</th>
+                <th>Đơn giá</th>
+                <th>Số lượng</th>
+                <th>Tổng</th>
+            </tr>
+        </thead>
+        <tbody id="cart-items">
+            </tbody>
+    </table>
+    <div class="cart-total" id="total-price">Tổng cộng: 0đ</div>
+
+   <button class="checkout-btn" onclick="goToCheckout()">  Thanh toán </button>
+</div>
+<div class="home-btn-wrapper">
+    <a href="index.html" class="home-btn">Quay lại trang chủ</a>
+</div>
+<script src="js/main.js"></script> 
+</body>
+</html>
