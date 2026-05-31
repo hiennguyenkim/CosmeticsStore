@@ -1,0 +1,604 @@
+BÁO CÁO HỆ THỐNG WEBSITE BÁN MỸ PHẨM VIỆT – LÁ XANH COSMETICS
+
+
+
+I. Giới thiệu hệ thống
+
+1. Tên hệ thống
+
+Website bán mỹ phẩm Việt – Lá Xanh Cosmetics
+
+
+
+2. Mục tiêu hệ thống
+
+Xây dựng website thương mại điện tử chuyên bán mỹ phẩm Việt Nam với các chức năng:
+
+Quản lý sản phẩm 
+
+Quản lý khách hàng 
+
+Quản lý đơn hàng 
+
+Quản lý phản hồi 
+
+Quản lý khuyến mãi 
+
+Hệ thống chat hỗ trợ 
+
+Quản lý tài khoản và phân quyền 
+
+Thống kê doanh thu 
+
+Hệ thống được xây dựng nhằm:
+
+Hỗ trợ khách hàng tìm kiếm và mua mỹ phẩm trực tuyến 
+
+Hỗ trợ nhân viên xử lý đơn hàng 
+
+Hỗ trợ quản trị viên quản lý toàn bộ hệ thống 
+
+
+
+3. Công nghệ sử dụng
+
+Thành phần
+
+Công nghệ
+
+Frontend
+
+HTML + CSS + JavaScript
+
+Backend
+
+Node.js
+
+Framework
+
+Express.js
+
+Database
+
+MongoDB
+
+ODM
+
+Mongoose
+
+Authentication
+
+JWT
+
+Mã hóa mật khẩu
+
+bcryptjs
+
+Upload ảnh
+
+Multer
+
+IDE
+
+VS Code
+
+Kiến trúc
+
+MVC
+
+
+
+II. Mô hình hệ thống MVC
+
+Website áp dụng mô hình MVC:
+
+1. Model
+
+Chức năng:
+
+Tương tác MongoDB 
+
+Định nghĩa schema 
+
+Xử lý dữ liệu 
+
+Các model:
+
+User 
+
+Product 
+
+Cart 
+
+Order 
+
+Promotion 
+
+Feedback 
+
+Message 
+
+
+
+2. View
+
+Chức năng:
+
+Hiển thị giao diện 
+
+Bao gồm:
+
+Trang chủ 
+
+Trang đăng nhập 
+
+Dashboard 
+
+Trang sản phẩm 
+
+Trang giỏ hàng 
+
+Trang thanh toán 
+
+Trang phản hồi 
+
+
+
+3. Controller
+
+Chức năng:
+
+Xử lý nghiệp vụ 
+
+Bao gồm:
+
+AuthController 
+
+ProductController 
+
+OrderController 
+
+CartController 
+
+PromotionController 
+
+ChatController 
+
+FeedbackController 
+
+
+
+III. Tác nhân hệ thống
+
+Hệ thống có 3 tác nhân:
+
+1. Khách hàng (User)
+
+Chức năng:
+
+Tài khoản
+
+Đăng ký 
+
+Đăng nhập 
+
+Đăng xuất 
+
+Quên mật khẩu 
+
+Xem thông tin cá nhân 
+
+Sản phẩm
+
+Xem danh sách sản phẩm 
+
+Tìm kiếm sản phẩm 
+
+Xem chi tiết sản phẩm 
+
+Giỏ hàng
+
+Thêm sản phẩm 
+
+Xóa sản phẩm 
+
+Cập nhật số lượng 
+
+Đặt hàng
+
+Thanh toán 
+
+Xem lịch sử đơn hàng 
+
+Hủy đơn hàng 
+
+Phản hồi
+
+Gửi phản hồi 
+
+Xem phản hồi 
+
+Chat
+
+Gửi tin nhắn hỗ trợ 
+
+
+
+2. Nhân viên (Staff)
+
+Chức năng:
+
+Đơn hàng
+
+Xem danh sách đơn hàng 
+
+Cập nhật trạng thái đơn hàng 
+
+Trạng thái:
+
+Pending 
+
+Processing 
+
+Shipping 
+
+Completed 
+
+Cancelled 
+
+Hỗ trợ khách hàng
+
+Xem lịch sử chat 
+
+Trả lời khách hàng 
+
+Phản hồi
+
+Xem phản hồi 
+
+Trả lời phản hồi 
+
+
+
+3. Quản trị viên (Admin)
+
+Admin có toàn bộ quyền của Staff và thêm:
+
+Quản lý sản phẩm
+
+Thêm sản phẩm 
+
+Sửa sản phẩm 
+
+Xóa sản phẩm 
+
+Upload ảnh 
+
+Quản lý tài khoản
+
+Xem danh sách tài khoản 
+
+Cập nhật vai trò 
+
+Vai trò:
+
+User 
+
+Staff 
+
+Admin 
+
+Quản lý trạng thái tài khoản
+
+Active 
+
+Blocked 
+
+Quản lý khuyến mãi
+
+Tạo mã giảm giá 
+
+Quản lý mã giảm giá 
+
+Thống kê
+
+Thống kê doanh thu 
+
+Xem số lượng đơn hàng 
+
+
+
+IV. Chức năng hệ thống
+
+1. Quản lý tài khoản
+
+Mô tả:
+
+Cho phép người dùng tạo và đăng nhập tài khoản.
+
+Các chức năng:
+
+Register 
+
+Login 
+
+Logout 
+
+Forgot Password 
+
+Get Current User 
+
+
+
+2. Quản lý sản phẩm
+
+Mô tả:
+
+Cho phép quản lý và hiển thị sản phẩm.
+
+Các chức năng:
+
+Lấy danh sách sản phẩm 
+
+Xem chi tiết 
+
+Thêm 
+
+Sửa 
+
+Xóa 
+
+
+
+3. Quản lý giỏ hàng
+
+Mô tả:
+
+Lưu trữ các sản phẩm khách hàng muốn mua.
+
+Các chức năng:
+
+Thêm vào giỏ hàng 
+
+Cập nhật số lượng 
+
+Xóa sản phẩm 
+
+Xem giỏ hàng 
+
+
+
+4. Quản lý đơn hàng
+
+Mô tả:
+
+Quản lý quá trình mua hàng.
+
+Các chức năng:
+
+Tạo đơn hàng 
+
+Xem đơn hàng 
+
+Hủy đơn hàng 
+
+Cập nhật trạng thái 
+
+
+
+5. Quản lý khuyến mãi
+
+Mô tả:
+
+Quản lý mã giảm giá.
+
+Các chức năng:
+
+Tạo mã 
+
+Xem mã 
+
+Áp dụng mã 
+
+
+
+6. Quản lý phản hồi
+
+Mô tả:
+
+Thu thập ý kiến khách hàng.
+
+Các chức năng:
+
+Gửi phản hồi 
+
+Xem phản hồi 
+
+Trả lời phản hồi 
+
+
+
+7. Chat hỗ trợ
+
+Mô tả:
+
+Cho phép khách hàng liên hệ hỗ trợ.
+
+Các chức năng:
+
+Gửi tin nhắn 
+
+Xem lịch sử 
+
+Danh sách cuộc hội thoại 
+
+
+
+V. Cơ sở dữ liệu MongoDB
+
+User
+
+Thuộc tính:
+
+name 
+
+email 
+
+password 
+
+phone 
+
+address 
+
+role 
+
+status 
+
+
+
+Product
+
+Thuộc tính:
+
+name 
+
+category 
+
+price 
+
+oldPrice 
+
+image 
+
+description 
+
+ingredients 
+
+benefits 
+
+stock 
+
+stars 
+
+reviewCount 
+
+
+
+Cart
+
+Thuộc tính:
+
+userId 
+
+items 
+
+
+
+Order
+
+Thuộc tính:
+
+userId 
+
+fullname 
+
+phone 
+
+address 
+
+items 
+
+totalAmount 
+
+status 
+
+
+
+Promotion
+
+Thuộc tính:
+
+code 
+
+discountPercent 
+
+description 
+
+expiryDate 
+
+
+
+Feedback
+
+Thuộc tính:
+
+name 
+
+email 
+
+content 
+
+rating 
+
+reply 
+
+status 
+
+
+
+Message
+
+Thuộc tính:
+
+senderId 
+
+receiverId 
+
+content 
+
+isRead 
+
+
+
+VI. Cấu trúc thư mục hệ thống
+
+mypham2/│├── config/│   └── db.js│├── controllers/│   ├── authController.js│   ├── cartController.js│   ├── chatController.js│   ├── feedbackController.js│   ├── orderController.js│   ├── productController.js│   └── promotionController.js│├── middlewares/│   ├── authMiddleware.js│   └── roleMiddleware.js│├── models/│   ├── Cart.js│   ├── Feedback.js│   ├── Message.js│   ├── Order.js│   ├── Product.js│   ├── Promotion.js│   └── User.js│├── public/│   ├── css/│   ├── js/│   └── img/│├── routes/│   ├── authRoutes.js│   ├── cartRoutes.js│   ├── chatRoutes.js│   ├── feedbackRoutes.js│   ├── orderRoutes.js│   ├── productRoutes.js│   ├── promotionRoutes.js│   └── viewRoutes.js│├── views/│├── .env├── package.json└── server.js
+
+
+
+VII. Kết luận
+
+Hệ thống Lá Xanh Cosmetics là một website thương mại điện tử theo kiến trúc MVC sử dụng Node.js + Express.js + MongoDB.
+
+Ưu điểm:
+
+Phân quyền rõ ràng 
+
+Bảo mật JWT 
+
+Mã hóa mật khẩu bcrypt 
+
+Kiến trúc MVC dễ mở rộng 
+
+Hỗ trợ chat và phản hồi 
+
+Quản lý đơn hàng và doanh thu 
+
+Responsive trên nhiều thiết bị 
+
+Hệ thống có thể mở rộng thêm:
+
+Thanh toán VNPay/Momo 
+
+Gửi OTP Email thật 
+
+AI chatbot 
+
+Gợi ý sản phẩm thông minh 
+
+Dashboard biểu đồ thống kê nâng cao 
+
+Socket realtime chat 
+
+Wishlist yêu thích sản phẩm 
+
