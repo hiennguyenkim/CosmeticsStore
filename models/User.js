@@ -36,6 +36,12 @@ const userSchema = new mongoose.Schema({
         enum: ['active', 'blocked'],
         default: 'active'
     },
+    wishlist: [
+        {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'Product'
+        }
+    ],
     createdAt: {
         type: Date,
         default: Date.now

@@ -50,9 +50,14 @@ async function loadProductDetail() {
                                 ${benefitsHtml || '<span class="opt">Dưỡng ẩm tự nhiên</span><span class="opt">Lành tính</span>'}
                             </div>
                         </div>
-                        <button class="btn-buy-now" onclick="addProductToCart('${product._id}', '${product.name}')">
-                            🛒 Mua ngay
-                        </button>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px;">
+                            <button class="signin" style="background: white; border: 2px solid var(--primary); color: var(--primary); height: 50px; font-size: 16px; box-shadow: none;" onclick="addToCartDetail('${product._id}', '${product.image}')">
+                                🛒 GIỎ HÀNG
+                            </button>
+                            <button class="signin" style="height: 50px; font-size: 16px;" onclick="buyNowDetail('${product._id}')">
+                                MUA NGAY
+                            </button>
+                        </div>
                     </div>
                 </div>
             `;
@@ -65,6 +70,51 @@ async function loadProductDetail() {
         console.error("Lỗi nạp chi tiết sản phẩm:", err);
         container.innerHTML = `<h2>Không thể tải thông tin chi tiết sản phẩm. Vui lòng thử lại.</h2>`;
     }
+}
+
+async function addToCartDetail(productId, imgSrc) {
+    if (typeof quickAddToCart === 'function') {
+        // Reuse global helper if available
+        quickAddToCart({ target: document.querySelector('.signin') }, productId, imgSrc);
+    } else {
+        // Fallback local logic
+        const userStr = localStorage.getItem('currentUser');
+        if (!userStr) {
+            showToast('Vui lòng đăng nhập để mua hàng.', 'warning');
+            setTimeout(() => { window.location.href = '/login.html'; }, 1000);
+            return;
+        }
+        try {
+            const res = await fetch('/api/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId, quantity: 1 }),
+            });
+            if (res.ok) {
+                showToast('Đã thêm vào giỏ hàng thành công!', 'success');
+                if(typeof syncCartCountWithServer === 'function') syncCartCountWithServer();
+            }
+        } catch (e) { console.error(e); }
+    }
+}
+
+async function buyNowDetail(productId) {
+    const userStr = localStorage.getItem('currentUser');
+    if (!userStr) {
+        showToast('Vui lòng đăng nhập để mua hàng.', 'warning');
+        setTimeout(() => { window.location.href = '/login.html'; }, 1000);
+        return;
+    }
+    try {
+        const res = await fetch('/api/cart/add', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ productId, quantity: 1 }),
+        });
+        if (res.ok) {
+            window.location.href = '/checkout.html';
+        }
+    } catch (e) { console.error(e); }
 }
 
 document.addEventListener("DOMContentLoaded", loadProductDetail);

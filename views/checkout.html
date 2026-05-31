@@ -35,7 +35,7 @@
         
         <!-- Left: Delivery Form -->
         <section style="background: var(--bg-white); padding: 30px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm);">
-          <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--primary-color);">Thông Tin Giao Hàng</h3>
+          <h3 style="font-size: 18px; margin-bottom: 20px; color: var(--primary);">Thông Tin Giao Hàng</h3>
           
           <form id="checkout-form" style="display: flex; flex-direction: column; gap: 15px;">
             <div class="form-group">
@@ -64,12 +64,12 @@
               
               <div style="display: flex; flex-direction: column; gap: 8px;">
                 <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-                  <input type="radio" name="paymentMethod" value="cod" checked style="accent-color: var(--primary-color);">
+                  <input type="radio" name="paymentMethod" value="cod" checked style="accent-color: var(--primary);">
                   <span>Thanh toán khi nhận hàng (COD)</span>
                 </label>
                 
                 <label style="display: flex; align-items: center; gap: 10px; font-size: 14px; cursor: pointer; padding: 10px; border: 1px solid var(--border-color); border-radius: var(--radius-sm);">
-                  <input type="radio" name="paymentMethod" value="bank_transfer" style="accent-color: var(--primary-color);">
+                  <input type="radio" name="paymentMethod" value="bank_transfer" style="accent-color: var(--primary);">
                   <span>Chuyển khoản ngân hàng (Bank Transfer)</span>
                 </label>
               </div>
@@ -105,7 +105,7 @@
             
             <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: 5px;">
               <span>Tổng tiền:</span>
-              <span id="checkout-total" style="color: var(--primary-color);">0đ</span>
+              <span id="checkout-total" style="color: var(--primary);">0đ</span>
             </div>
           </div>
         </aside>
@@ -152,5 +152,17 @@
   <script src="/js/main.js"></script>
   <script src="/js/chat.js"></script>
   <script src="/js/checkout.js"></script>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav">
+        <ul>
+            <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+            <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
+        </ul>
+    </nav>
+
+<script src="/socket.io/socket.io.js"></script>
 </body>
 </html>

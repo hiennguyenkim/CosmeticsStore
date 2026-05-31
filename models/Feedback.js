@@ -1,6 +1,11 @@
 const mongoose = require('mongoose');
 
 const feedbackSchema = new mongoose.Schema({
+    userId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        default: null
+    },
     name: {
         type: String,
         required: [true, 'Họ và tên là bắt buộc']
@@ -32,7 +37,7 @@ const feedbackSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ['pending', 'approved', 'replied'],
+        enum: ['pending', 'approved', 'replied', 'hidden'],
         default: 'pending'
     },
     createdAt: {

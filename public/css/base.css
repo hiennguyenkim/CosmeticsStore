@@ -33,26 +33,26 @@
     height: 52px;
     border-radius: 14px;
     color: #fff;
-    background: linear-gradient(135deg, var(--red), var(--orange));
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     box-shadow: 0 10px 22px rgba(223, 11, 24, 0.28);
     font-size: 31px;
 }
 
 .logo h1 {
     margin: 0;
-    color: var(--red);
+    color: var(--primary);
     font-size: 25px;
     line-height: 1;
     letter-spacing: 0;
 }
 
 .logo h1 span {
-    color: var(--orange);
+    color: var(--accent);
 }
 
 .logo p {
     margin: 4px 0 0;
-    color: var(--dark-red);
+    color: var(--primary-dark);
     font-size: 12px;
     font-weight: 800;
 }
@@ -87,7 +87,7 @@
 .search-box button {
     width: 52px;
     border: 0;
-    color: var(--red);
+    color: var(--primary);
     background: #fff;
     cursor: pointer;
     font-size: 22px;
@@ -129,7 +129,7 @@
 
 .check input,
 .radio input {
-    accent-color: var(--red);
+    accent-color: var(--primary);
 }
 
 .signin,
@@ -137,7 +137,7 @@
 .fanpage button {
     border: 0;
     border-radius: 999px;
-    background: linear-gradient(135deg, var(--red), #ff4b24);
+    background: linear-gradient(135deg, var(--primary), #ff4b24);
     color: #fff;
     font-weight: 800;
     cursor: pointer;
@@ -146,8 +146,12 @@
 }
 
 .signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     height: 38px;
-    padding: 0 16px;
+    padding: 0 20px;
+    line-height: 1;
 }
 
 .signin:hover,
@@ -160,46 +164,40 @@
 
 .login-header-btn {
     display: flex;
-    align-items: center; /* Căn giữa theo chiều dọc */
-    gap: 20px;           /* Khoảng cách giữa nút Đăng nhập và Giỏ hàng */
-    .cart-icon {
+    align-items: center;
+    gap: 20px;
+}
+
+.cart-icon {
     position: relative;
     width: 52px;
     height: 52px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     border-radius: 50%;
-
     background: #fff;
-
     font-size: 26px;
-
     cursor: pointer;
-
     box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-
     transition: 0.3s;
 }
 
 /* Số lượng sản phẩm */
-#cart-count{
-    position:absolute;
-    top:-10px;
-    right:-12px;
-    background:red;
-    color:white;
-    width:22px;
-    height:22px;
-    border-radius:50%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:13px;
-    font-weight:bold;
-}
+#cart-count {
+    position: absolute;
+    top: -10px;
+    right: -12px;
+    background: red;
+    color: white;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
 }
 
 

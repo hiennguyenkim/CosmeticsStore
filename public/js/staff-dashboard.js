@@ -49,9 +49,25 @@ function setupChatTabTrigger() {
   }
 }
 
+let staffChatSocket = null;
+
 function startChatPolling() {
   loadConversations();
-  if (!staffChatPollInterval) {
+  
+  if (!staffChatSocket && typeof io !== 'undefined') {
+    staffChatSocket = io();
+    staffChatSocket.emit('join_staff_room');
+    
+    staffChatSocket.on('receive_message', (msg) => {
+      loadConversations();
+      if (activeChatCustomerId && (msg.senderId === activeChatCustomerId || msg.receiverId === activeChatCustomerId)) {
+        loadStaffChatHistory(activeChatCustomerId);
+        markConversationsAsRead(activeChatCustomerId);
+      } else {
+        loadOverviewStats();
+      }
+    });
+  } else if (typeof io === 'undefined' && !staffChatPollInterval) {
     staffChatPollInterval = setInterval(() => {
       loadConversations();
       if (activeChatCustomerId) {
@@ -332,14 +348,17 @@ function selectCustomerChat(customerId, customerName) {
 
 async function loadStaffChatHistory(customerId) {
   try {
-    const res = await fetch(`/api/chat/messages?with=${customerId}`);
-    const messages = await res.json();
+    const res = await fetch(`/api/chat/history/${customerId}`);
+    const data = await res.json();
+    const messages = data.chatHistory || [];
     
     const container = document.getElementById('chat-dashboard-messages-container');
     if (!container) return;
 
+    const currentUserObj = JSON.parse(localStorage.getItem('currentUser')) || { id: null };
+
     container.innerHTML = messages.map(msg => {
-      const sideClass = msg.senderId === currentUser.id ? 'sent' : 'received';
+      const sideClass = msg.senderId === currentUserObj.id || msg.senderId === currentUserObj._id ? 'sent' : 'received';
       const dateStr = new Date(msg.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
 
       return `

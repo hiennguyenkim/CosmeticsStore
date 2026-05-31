@@ -1,130 +1,250 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Giỏ Hàng | Lá Xanh Cosmetics</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/responsive.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng của bạn | Lá Xanh Cosmetics</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .cart-page-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 22px;
+        }
+        .cart-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        .cart-items-panel {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line);
+        }
+        .cart-item {
+            display: grid;
+            grid-template-columns: 100px 1fr auto;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: center;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid var(--line);
+        }
+        .cart-item-info h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            color: var(--ink);
+        }
+        .cart-item-price {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 16px;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .qty-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: #f9fafb;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+        .qty-btn:hover {
+            background: var(--secondary);
+            border-color: var(--primary);
+        }
+        .cart-summary-panel {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line);
+            position: sticky;
+            top: 100px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        .summary-total {
+            border-top: 1px solid var(--line);
+            padding-top: 15px;
+            margin-top: 15px;
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--primary-dark);
+        }
+        .promo-box {
+            display: flex;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        .promo-box input {
+            flex: 1;
+            padding: 10px 15px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            outline: none;
+        }
+        .remove-item {
+            color: #dc2626;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 700;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .remove-item:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 900px) {
+            .cart-grid {
+                grid-template-columns: 1fr;
+            }
+            .cart-summary-panel {
+                position: static;
+            }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
-      <ul class="nav-links">
-        <li><a href="/">Trang chủ</a></li>
-        <li><a href="/products">Sản phẩm</a></li>
-        <li><a href="/about">Giới thiệu</a></li>
-        <li><a href="/contact">Liên hệ</a></li>
-      </ul>
-      <div class="nav-actions">
-        <a href="/cart" class="nav-btn active">🛒<span class="cart-badge" style="display: none;">0</span></a>
-        <div id="auth-section"></div>
-      </div>
-    </div>
-  </header>
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt </p>
+            </div>
+        </a>
 
-  <!-- Main Cart Section -->
-  <main>
-    <div class="container" id="cart-page" style="animation: fadeIn 0.4s ease;">
-      <h1 style="font-size: 28px; margin-bottom: 30px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Giỏ Hàng Của Bạn</h1>
-      
-      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: start;">
-        
-        <!-- Left: Items list -->
-        <div>
-          <div id="cart-items-container">
-            <div style="text-align: center; padding: 40px;">Đang tải giỏ hàng...</div>
-          </div>
-          
-          <div style="display: flex; justify-content: space-between; margin-top: 20px;">
-            <a href="/products" class="btn btn-outline">← Tiếp tục mua sắm</a>
-            <button class="btn btn-primary" id="clear-cart-btn" style="background-color: var(--danger-color);">Xóa toàn bộ giỏ hàng</button>
-          </div>
+        <form class="search-box">
+            <input type="search" placeholder="Tìm kiếm mỹ phẩm...">
+            <button type="submit">⌕</button>
+        </form>
+
+        <div class="login-header-btn">
+            <!-- Dynamically injected by main.js -->
+        </div>
+    </header>
+
+    <!-- MENU -->
+    <nav class="menu">
+        <ul>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="products.html">Sản phẩm</a></li>
+            <li><a href="about.html">Giới thiệu</a></li>
+            <li><a href="contact.html">Liên hệ</a></li>
+            <li><a href="don-hang.html">Đơn hàng</a></li>
+        </ul>
+    </nav>
+
+    <main class="cart-page-container" id="cart-page">
+        <div class="section-title">
+            <span>🛒</span>
+            <h2>Giỏ hàng của bạn</h2>
         </div>
 
-        <!-- Right: Summary Box -->
-        <aside id="cart-summary" style="background: var(--bg-white); padding: 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); display: none;">
-          <h3 style="font-size: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">Tóm tắt đơn hàng</h3>
-          
-          <!-- Promo Code Box -->
-          <div style="margin-bottom: 20px; border-bottom: 1px solid var(--border-color); padding-bottom: 20px;">
-            <label for="promo-input" style="display: block; font-size: 13px; font-weight: 500; margin-bottom: 8px;">Nhập mã giảm giá (Coupon)</label>
-            <div style="display: flex; gap: 8px;">
-              <input type="text" id="promo-input" placeholder="Mã giảm giá..." style="flex: 1; padding: 8px 12px; font-size: 13px; text-transform: uppercase;">
-              <button class="btn btn-primary" id="apply-promo-btn" style="padding: 8px 14px;">Áp dụng</button>
-            </div>
-          </div>
-
-          <!-- Total Calculation -->
-          <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; margin-bottom: 20px;">
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: var(--text-muted);">Tạm tính:</span>
-              <span id="summary-subtotal">0đ</span>
-            </div>
-            
-            <div id="summary-discount-row" style="display: none; justify-content: space-between; color: var(--danger-color);">
-              <span>Giảm giá:</span>
-              <span id="summary-discount">0đ</span>
+        <div class="cart-grid">
+            <!-- Left Side: List -->
+            <div class="cart-items-panel">
+                <div id="cart-items-container">
+                    <div style="text-align: center; padding: 60px;">
+                        <div style="width: 40px; height: 40px; border: 4px solid var(--secondary); border-top-color: var(--primary); border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                        <p style="margin-top: 15px; color: var(--muted); font-weight: 600;">Đang nạp giỏ hàng...</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; justify-content: space-between; margin-top: 25px; border-top: 1px solid var(--line); padding-top: 20px;">
+                    <a href="products.html" style="color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px;">
+                        ← Tiếp tục mua sắm
+                    </a>
+                    <button class="remove-item" id="clear-cart-btn" style="font-size: 14px;">Xóa tất cả</button>
+                </div>
             </div>
 
-            <div style="display: flex; justify-content: space-between;">
-              <span style="color: var(--text-muted);">Phí giao hàng:</span>
-              <span id="summary-shipping">30.000đ</span>
-            </div>
-            
-            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 16px; border-top: 1px solid var(--border-color); padding-top: 15px; margin-top: 5px;">
-              <span>Tổng thanh toán:</span>
-              <span id="summary-total" style="color: var(--primary-color);">0đ</span>
-            </div>
-          </div>
+            <!-- Right Side: Summary -->
+            <aside class="cart-summary-panel" id="cart-summary" style="display: none;">
+                <h3 style="margin-top: 0; font-size: 18px; border-bottom: 1px solid var(--line); padding-bottom: 12px;">Tóm tắt đơn hàng</h3>
+                
+                <div class="promo-box">
+                    <input type="text" id="promo-input" placeholder="Mã giảm giá (Coupon)" style="text-transform: uppercase;">
+                    <button class="btn btn-primary" id="apply-promo-btn" style="padding: 10px 15px; border: none; border-radius: 8px; background: var(--primary); color: #fff; cursor: pointer; font-weight: 800;">Dùng</button>
+                </div>
 
-          <button class="btn btn-primary" id="checkout-btn" style="width: 100%; padding: 12px; font-size: 16px; font-weight: bold;">Tiến hành thanh toán</button>
-        </aside>
+                <div class="summary-row">
+                    <span style="color: var(--muted);">Tạm tính:</span>
+                    <span id="summary-subtotal" style="font-weight: 700;">0đ</span>
+                </div>
+                <div class="summary-row" id="summary-discount-row" style="display: none; color: #dc2626;">
+                    <span>Giảm giá:</span>
+                    <span id="summary-discount">-0đ</span>
+                </div>
+                <div class="summary-row">
+                    <span style="color: var(--muted);">Phí vận chuyển:</span>
+                    <span id="summary-shipping" style="font-weight: 700;">30.000đ</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Tổng tiền:</span>
+                    <span id="summary-total">0đ</span>
+                </div>
 
-      </div>
-    </div>
-  </main>
+                <button class="signin" id="checkout-btn" style="width: 100%; margin-top: 20px; padding: 16px; font-size: 16px; height: auto;">
+                    TIẾN HÀNH THANH TOÁN
+                </button>
+                <p style="text-align: center; color: var(--muted); font-size: 12px; margin-top: 15px;">
+                    Sản phẩm của Lá Xanh 100% thảo mộc tự nhiên.
+                </p>
+            </aside>
+        </div>
+    </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container footer-grid">
-      <div class="footer-col">
-        <h4>🍃 Lá Xanh Cosmetics</h4>
-        <p>Mỹ phẩm Việt thuần thiên nhiên chăm sóc làn da an toàn, dịu nhẹ.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Sản Phẩm</h4>
+    <script src="js/toast.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+
+    <style>
+        @keyframes spin { to { transform: rotate(360deg); } }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav">
         <ul>
-          <li><a href="/products?category=skincare">Chăm sóc da</a></li>
-          <li><a href="/products?category=haircare">Chăm sóc tóc</a></li>
-          <li><a href="/products?category=bodycare">Chăm sóc cơ thể</a></li>
+            <li><a href="index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+            <li><a href="products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a class="active" href="cart"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+            <li><a href="login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
         </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Liên Kết</h4>
-        <ul>
-          <li><a href="/about">Giới thiệu</a></li>
-          <li><a href="/contact">Liên hệ</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>Liên Hệ</h4>
-        <p>📍 123 Đường Xanh, Quận 1, TP. HCM</p>
-        <p>📞 0987 654 321</p>
-        <p>✉️ support@laxanh.vn</p>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
-    </div>
-  </footer>
+    </nav>
 
-  <script src="/js/toast.js"></script>
-  <script src="/js/main.js"></script>
-  <script src="/js/chat.js"></script>
-  <script src="/js/cart.js"></script>
+<script src="/socket.io/socket.io.js"></script>
 </body>
 </html>

@@ -1,6 +1,12 @@
 const mongoose = require('mongoose');
+const generateOrderCode = require('../utils/generateOrderCode');
 
 const orderSchema = new mongoose.Schema({
+    orderCode: {
+        type: String,
+        unique: true,
+        default: generateOrderCode
+    },
     userId: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
@@ -37,6 +43,10 @@ const orderSchema = new mongoose.Schema({
                 type: Number,
                 required: true,
                 min: 1
+            },
+            subtotal: {
+                type: Number,
+                default: 0
             }
         }
     ],
@@ -44,11 +54,54 @@ const orderSchema = new mongoose.Schema({
         type: Number,
         required: true
     },
+    subtotalAmount: {
+        type: Number,
+        default: 0
+    },
+    shippingFee: {
+        type: Number,
+        default: 30000
+    },
+    discountAmount: {
+        type: Number,
+        default: 0
+    },
+    couponCode: {
+        type: String,
+        default: ''
+    },
+    paymentMethod: {
+        type: String,
+        enum: ['cod', 'bank_transfer'],
+        default: 'cod'
+    },
+    note: {
+        type: String,
+        default: ''
+    },
+    cancelReason: {
+        type: String,
+        default: ''
+    },
     status: {
         type: String,
         enum: ['pending', 'processing', 'shipping', 'completed', 'cancelled'],
         default: 'pending'
     },
+    statusHistory: [
+        {
+            status: String,
+            changedBy: {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: 'User'
+            },
+            note: String,
+            changedAt: {
+                type: Date,
+                default: Date.now
+            }
+        }
+    ],
     createdAt: {
         type: Date,
         default: Date.now

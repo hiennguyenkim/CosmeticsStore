@@ -34,6 +34,14 @@ exports.sendMessage = async (req, res) => {
             content
         });
 
+        // Tích hợp Socket.IO realtime
+        const io = req.app.get('socketio');
+        if (io) {
+            io.to(targetReceiverId.toString()).emit('receive_message', message);
+            io.to(senderId.toString()).emit('receive_message', message);
+            io.to('staff_room').emit('receive_message', message);
+        }
+
         res.status(201).json({
             success: true,
             message: 'Đã gửi tin nhắn thành công',
@@ -88,6 +96,68 @@ exports.getChatHistory = async (req, res) => {
     }
 };
 
+exports.getMessages = async (req, res) => {
+    try {
+        const currentUserId = req.user._id;
+        const counterpartId = req.query.with;
+
+        if (!counterpartId) {
+            return res.status(400).json({ success: false, message: 'Vui lòng cung cấp người cần xem hội thoại' });
+        }
+
+        const messages = await Message.find({
+            $or: [
+                { senderId: currentUserId, receiverId: counterpartId },
+                { senderId: counterpartId, receiverId: currentUserId }
+            ]
+        }).sort({ createdAt: 1 });
+
+        await Message.updateMany(
+            { senderId: counterpartId, receiverId: currentUserId, isRead: false },
+            { isRead: true }
+        );
+
+        return res.status(200).json(messages.map(msg => ({
+            ...msg.toObject(),
+            senderId: msg.senderId.toString(),
+            receiverId: msg.receiverId.toString()
+        })));
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+exports.getStaffList = async (req, res) => {
+    try {
+        const staffList = await User.find({
+            role: { $in: ['staff', 'admin'] },
+            status: 'active'
+        }).select('name email role');
+
+        return res.status(200).json(staffList);
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+exports.markMessagesRead = async (req, res) => {
+    try {
+        const senderId = req.body.senderId || req.body.customerId;
+        if (!senderId) {
+            return res.status(400).json({ success: false, message: 'Vui lòng cung cấp người gửi cần đánh dấu đã đọc' });
+        }
+
+        await Message.updateMany(
+            { senderId, receiverId: req.user._id, isRead: false },
+            { isRead: true }
+        );
+
+        return res.status(200).json({ success: true, message: 'Đã đánh dấu tin nhắn là đã đọc' });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
 // Lấy danh sách các cuộc trò chuyện đang hoạt động (Chỉ dành cho Staff / Admin)
 exports.getActiveChats = async (req, res) => {
     try {
@@ -112,6 +182,7 @@ exports.getActiveChats = async (req, res) => {
             if (customer && !activeChatsMap[customer._id]) {
                 activeChatsMap[customer._id] = {
                     customer: {
+                        _id: customer._id,
                         id: customer._id,
                         name: customer.name,
                         email: customer.email
@@ -142,5 +213,58 @@ exports.getActiveChats = async (req, res) => {
         });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+exports.getConversations = async (req, res) => {
+    try {
+        const messages = await Message.find()
+            .populate('senderId receiverId', 'name email role')
+            .sort({ createdAt: -1 });
+
+        const activeChatsMap = {};
+
+        messages.forEach(msg => {
+            if (!msg.senderId || !msg.receiverId) return;
+
+            let customer = null;
+            if (msg.senderId.role === 'user') {
+                customer = msg.senderId;
+            } else if (msg.receiverId.role === 'user') {
+                customer = msg.receiverId;
+            }
+
+            if (customer && !activeChatsMap[customer._id]) {
+                activeChatsMap[customer._id] = {
+                    customer: {
+                        _id: customer._id,
+                        id: customer._id,
+                        name: customer.name,
+                        email: customer.email
+                    },
+                    lastMessage: {
+                        content: msg.content,
+                        createdAt: msg.createdAt
+                    },
+                    timestamp: msg.createdAt,
+                    unreadCount: 0
+                };
+            }
+        });
+
+        const conversations = Object.values(activeChatsMap);
+        for (const conversation of conversations) {
+            conversation.unreadCount = await Message.countDocuments({
+                senderId: conversation.customer._id,
+                receiverId: req.user._id,
+                isRead: false
+            });
+        }
+
+        conversations.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
+
+        return res.status(200).json(conversations);
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
     }
 };

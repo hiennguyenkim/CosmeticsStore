@@ -13,7 +13,8 @@ async function loadCart() {
   try {
     const res = await fetch('/api/cart');
     if (res.ok) {
-      cartData = await res.json();
+      const data = await res.json();
+      cartData = data.cart || data;
       renderCart();
     } else {
       showToast('Không thể tải giỏ hàng.', 'error');
@@ -47,8 +48,9 @@ function renderCart() {
 
   // Render items list
   container.innerHTML = cartData.items.map(item => {
+    const productId = typeof item.productId === 'object' ? item.productId._id : item.productId;
     const mainImg = item.image || 'https://via.placeholder.com/80';
-    const maxStock = item.productId ? item.productId.stock : 99;
+    const maxStock = item.stock || (item.productId && item.productId.stock) || 99;
     
     return `
       <div class="cart-item" style="display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--border-color);">
@@ -60,16 +62,16 @@ function renderCart() {
         </div>
         
         <div class="qty-input-wrapper" style="margin-right: 30px;">
-          <button class="qty-btn" onclick="adjustQty('${item.productId._id}', ${item.quantity - 1})">-</button>
+          <button class="qty-btn" onclick="adjustQty('${productId}', ${item.quantity - 1})">-</button>
           <input type="text" class="qty-input" value="${item.quantity}" readonly>
-          <button class="qty-btn" onclick="adjustQty('${item.productId._id}', ${item.quantity + 1}, ${maxStock})">+</button>
+          <button class="qty-btn" onclick="adjustQty('${productId}', ${item.quantity + 1}, ${maxStock})">+</button>
         </div>
         
         <div style="width: 120px; font-weight: bold; text-align: right;">
           ${formatPrice(item.subtotal)}
         </div>
         
-        <button onclick="removeCartItem('${item.productId._id}')" style="margin-left: 25px; color: var(--danger-color); font-size: 18px;">
+        <button onclick="removeCartItem('${productId}')" style="margin-left: 25px; color: var(--danger-color); font-size: 18px;">
           🗑️
         </button>
       </div>
@@ -96,9 +98,9 @@ async function adjustQty(productId, newQty, maxStock = 999) {
     const data = await res.json();
     
     if (res.ok) {
-      cartData = data;
+      cartData = data.cart || data;
       renderCart();
-      updateCartCount();
+      syncCartCountWithServer();
     } else {
       showToast(data.message || 'Lỗi cập nhật giỏ hàng.', 'error');
     }
@@ -114,9 +116,9 @@ async function removeCartItem(productId) {
     
     if (res.ok) {
       showToast('Đã xóa sản phẩm khỏi giỏ hàng.', 'info');
-      cartData = data;
+      cartData = data.cart || data;
       renderCart();
-      updateCartCount();
+      syncCartCountWithServer();
       // Recalculate discount if coupon applied
       if (couponCode) applyCouponCode();
     } else {
@@ -158,7 +160,7 @@ function setupCartControls() {
             if (res.ok) {
               showToast('Đã dọn sạch giỏ hàng.', 'info');
               loadCart();
-              updateCartCount();
+              syncCartCountWithServer();
               appliedDiscount = 0;
               couponCode = '';
               sessionStorage.removeItem('appliedCoupon');

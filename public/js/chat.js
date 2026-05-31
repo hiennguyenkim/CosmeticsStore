@@ -1,10 +1,8 @@
-let activeStaffId = null;
 let chatPollInterval = null;
 let isChatOpen = false;
 
 // Initialize the customer-side floating chat widget
 function initChatWidget() {
-  // Create chat widget HTML structure dynamically if it doesn't exist
   if (document.getElementById('chat-widget')) return;
 
   const widget = document.createElement('div');
@@ -23,7 +21,7 @@ function initChatWidget() {
       </div>
       <div class="chat-body" id="chat-body-messages">
         <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px;">
-          Đang kết nối với nhân viên tư vấn...
+          Đang kết nối...
         </div>
       </div>
       <form class="chat-footer" id="chat-form-widget">
@@ -36,7 +34,7 @@ function initChatWidget() {
   document.body.appendChild(widget);
 
   setupChatListeners();
-  fetchStaffAndStart();
+  startChatSession();
 }
 
 function setupChatListeners() {
@@ -50,9 +48,7 @@ function setupChatListeners() {
     popup.classList.toggle('show', isChatOpen);
     if (isChatOpen) {
       document.getElementById('chat-unread-badge').style.display = 'none';
-      markChatMessagesAsRead();
       fetchChatHistory();
-      scrollToBottom();
     }
   });
 
@@ -65,13 +61,13 @@ function setupChatListeners() {
     e.preventDefault();
     const input = document.getElementById('chat-input-text');
     const text = input.value.trim();
-    if (!text || !activeStaffId) return;
+    if (!text) return;
 
     try {
       const res = await fetch('/api/chat/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ receiverId: activeStaffId, content: text }),
+        body: JSON.stringify({ content: text }),
       });
       
       if (res.ok) {
@@ -84,48 +80,47 @@ function setupChatListeners() {
   });
 }
 
-async function fetchStaffAndStart() {
-  try {
-    const res = await fetch('/api/chat/staff-list');
-    const staffList = await res.json();
-    
-    if (res.ok && staffList.length > 0) {
-      // Pick the first available staff or admin
-      const activeStaff = staffList[0];
-      activeStaffId = activeStaff._id;
-      document.getElementById('chat-staff-name').textContent = `Hỗ trợ: ${activeStaff.name}`;
-      
-      // Start 5-second polling loop
-      chatPollInterval = setInterval(() => {
-        if (isChatOpen) {
-          fetchChatHistory();
-        } else {
-          checkUnreadMessages();
-        }
-      }, 5000);
+let chatSocket = null;
 
-      // Initial check
-      checkUnreadMessages();
-    } else {
-      document.getElementById('chat-body-messages').innerHTML = `
-        <div style="text-align: center; padding: 20px; color: var(--text-muted); font-size: 13px;">
-          Hiện tại không có nhân viên trực tuyến. Vui lòng liên hệ lại sau!
-        </div>
-      `;
-    }
-  } catch (error) {
-    console.error('Error fetching staff list:', error);
+function startChatSession() {
+  const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+  if (!currentUserObj) return;
+
+  // Lấy tin nhắn lần đầu
+  checkUnreadMessages();
+
+  // Khởi tạo Socket.IO
+  if (typeof io !== 'undefined') {
+    chatSocket = io();
+    chatSocket.emit('join_room', currentUserObj.id || currentUserObj._id);
+
+    chatSocket.on('receive_message', (msg) => {
+      if (isChatOpen) {
+        fetchChatHistory();
+      } else {
+        checkUnreadMessages();
+        // Optional: show a small toast for new message
+        showToast('Bạn có tin nhắn mới', 'info');
+      }
+    });
+  } else {
+    // Fallback to polling if socket.io script failed to load
+    chatPollInterval = setInterval(() => {
+      if (isChatOpen) {
+        fetchChatHistory();
+      } else {
+        checkUnreadMessages();
+      }
+    }, 5000);
   }
 }
 
 async function fetchChatHistory() {
-  if (!activeStaffId) return;
-
   try {
-    const res = await fetch(`/api/chat/messages?with=${activeStaffId}`);
+    const res = await fetch('/api/chat/history');
     if (res.ok) {
-      const messages = await res.json();
-      renderChatHistory(messages);
+      const data = await res.json();
+      renderChatHistory(data.chatHistory || []);
     }
   } catch (error) {
     console.error('Error loading chat history:', error);
@@ -145,10 +140,12 @@ function renderChatHistory(messages) {
     return;
   }
 
-  const scrollAtBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
+  const scrollAtBottom = container.scrollHeight - container.scrollTop <= container.clientHeight + 10;
+
+  const currentUserObj = JSON.parse(localStorage.getItem('currentUser')) || { id: null };
 
   container.innerHTML = messages.map(msg => {
-    const sideClass = msg.senderId === currentUser.id ? 'sent' : 'received';
+    const sideClass = msg.senderId === currentUserObj.id || msg.senderId === currentUserObj._id ? 'sent' : 'received';
     const dateStr = new Date(msg.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     
     return `
@@ -165,12 +162,14 @@ function renderChatHistory(messages) {
 }
 
 async function checkUnreadMessages() {
-  if (!activeStaffId) return;
   try {
-    const res = await fetch(`/api/chat/messages?with=${activeStaffId}`);
+    const res = await fetch('/api/chat/history');
     if (res.ok) {
-      const messages = await res.json();
-      const unread = messages.filter(m => m.senderId === activeStaffId && !m.isRead).length;
+      const data = await res.json();
+      const currentUserObj = JSON.parse(localStorage.getItem('currentUser')) || { id: null };
+      const currentUserId = currentUserObj.id || currentUserObj._id;
+      
+      const unread = (data.chatHistory || []).filter(m => m.receiverId === currentUserId && !m.isRead).length;
       
       const badge = document.getElementById('chat-unread-badge');
       if (badge) {
@@ -184,19 +183,6 @@ async function checkUnreadMessages() {
     }
   } catch (error) {
     console.error('Error checking unread messages:', error);
-  }
-}
-
-async function markChatMessagesAsRead() {
-  if (!activeStaffId) return;
-  try {
-    await fetch('/api/chat/read', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ senderId: activeStaffId }),
-    });
-  } catch (error) {
-    console.error('Error marking messages as read:', error);
   }
 }
 

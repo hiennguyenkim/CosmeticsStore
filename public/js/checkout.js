@@ -28,7 +28,8 @@ async function initCheckout() {
 
     // 2. Load Cart
     const cartRes = await fetch('/api/cart');
-    cartData = await cartRes.json();
+    const cartPayload = await cartRes.json();
+    cartData = cartPayload.cart || cartPayload;
 
     if (!cartRes.ok || cartData.items.length === 0) {
       showToast('Giỏ hàng trống. Không thể thanh toán.', 'warning');

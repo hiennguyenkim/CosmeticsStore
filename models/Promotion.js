@@ -10,9 +10,36 @@ const promotionSchema = new mongoose.Schema({
     },
     discountPercent: {
         type: Number,
-        required: [true, 'Vui lòng nhập tỷ lệ phần trăm giảm giá'],
-        min: [1, 'Tối thiểu giảm 1%'],
+        default: 0,
+        min: [0, 'Tối thiểu giảm 0%'],
         max: [100, 'Tối đa giảm 100%']
+    },
+    discountType: {
+        type: String,
+        enum: ['percent', 'fixed'],
+        default: 'percent'
+    },
+    discountAmount: {
+        type: Number,
+        default: 0,
+        min: [0, 'Số tiền giảm không hợp lệ']
+    },
+    minOrderValue: {
+        type: Number,
+        default: 0,
+        min: [0, 'Giá trị đơn tối thiểu không hợp lệ']
+    },
+    maxDiscount: {
+        type: Number,
+        default: null
+    },
+    usageLimit: {
+        type: Number,
+        default: 100
+    },
+    usedCount: {
+        type: Number,
+        default: 0
     },
     description: {
         type: String,

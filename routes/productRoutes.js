@@ -5,6 +5,7 @@ const authMiddleware = require('../middlewares/authMiddleware');
 const roleMiddleware = require('../middlewares/roleMiddleware');
 
 router.get('/', productController.getProducts);
+router.get('/slug/:slug', productController.getProductBySlug);
 router.get('/:id', productController.getProductById);
 
 // Các thao tác quản trị yêu cầu quyền Admin

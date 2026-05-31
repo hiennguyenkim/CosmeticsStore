@@ -2,7 +2,7 @@
     position: sticky;
     top: 81px;
     z-index: 25;
-    background: linear-gradient(90deg, var(--dark-red), var(--red), #f12616);
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary), #f12616);
     box-shadow: 0 10px 24px rgba(180, 0, 11, 0.22);
     animation: slideDown 0.65s 0.08s ease both;
 }
@@ -62,7 +62,7 @@
     height: 3px;
     margin-top: 8px;
     border-radius: 999px;
-    background: var(--yellow);
+    background: var(--secondary);
     transition: width 0.2s ease;
 }
 
@@ -136,13 +136,13 @@
 
 .dropdown-menu a:hover {
     color: #fff;
-    background: linear-gradient(135deg, var(--red), var(--orange));
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     transform: translateX(6px);
 }
 
 .dropdown-menu a.active-child {
     color: #fff;
-    background: linear-gradient(135deg, var(--dark-red), var(--red));
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary));
 }
 
 .home-menu[open] summary {
@@ -284,13 +284,13 @@ main {
     margin-bottom: 14px;
     border-radius: 12px;
     color: #fff;
-    background: linear-gradient(135deg, var(--red), var(--orange));
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     font-weight: 900;
 }
 
 .intro-grid h3 {
     margin: 0 0 9px;
-    color: var(--dark-red);
+    color: var(--primary-dark);
     font-size: 18px;
 }
 
@@ -327,7 +327,7 @@ main {
     padding: 7px 14px;
     border-radius: 999px;
     color: #2b1d00;
-    background: var(--yellow);
+    background: var(--secondary);
     font-weight: 900;
     text-transform: uppercase;
 }
@@ -398,13 +398,13 @@ main {
     min-height: 36px;
     border-radius: 999px;
     color: #fff;
-    background: linear-gradient(135deg, var(--red), var(--orange));
+    background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .timeline h3,
 .stat-cards h3 {
     margin: 16px 0 8px;
-    color: var(--dark-red);
+    color: var(--primary-dark);
 }
 
 .timeline p {

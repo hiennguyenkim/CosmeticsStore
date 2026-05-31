@@ -1,79 +1,166 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Đăng Ký Tài Khoản | Lá Xanh Cosmetics</title>
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/auth.css">
-  <link rel="stylesheet" href="/css/responsive.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký tài khoản | Lá Xanh Cosmetics</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/responsive.css">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 60px auto;
+            padding: 40px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line);
+            animation: fadeUp 0.6s ease both;
+        }
+        .auth-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .auth-header h2 {
+            font-size: 28px;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        .auth-header p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--ink);
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--line);
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            outline: none;
+            background: #fbfbfb;
+        }
+        .form-group input:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.1);
+        }
+        .auth-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46, 125, 50, 0.3);
+        }
+        .auth-switch {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+        .auth-switch a {
+            color: var(--primary);
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .auth-switch a:hover {
+            text-decoration: underline;
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
-      <ul class="nav-links">
-        <li><a href="/">Trang chủ</a></li>
-        <li><a href="/products">Sản phẩm</a></li>
-        <li><a href="/about">Giới thiệu</a></li>
-        <li><a href="/contact">Liên hệ</a></li>
-      </ul>
-      <div class="nav-actions" id="auth-section"></div>
-    </div>
-  </header>
+    <!-- HEADER -->
+    <header class="header">
+        <a href="index.html" class="logo">
+            <div class="logo-icon">🌿</div>
+            <div>
+                <h1>LÁ<span>XANH</span></h1>
+                <p>Mỹ phẩm Việt </p>
+            </div>
+        </a>
+    </header>
 
-  <!-- Main Content -->
-  <main class="auth-wrapper">
-    <div class="auth-card" style="max-width: 500px;">
-      <h2>Đăng Ký</h2>
-      <p class="auth-subtitle">Tạo tài khoản mua sắm và nhận ưu đãi từ Lá Xanh.</p>
-      
-      <form id="register-form">
-        <div class="form-group">
-          <label for="name">Họ và Tên</label>
-          <input type="text" id="name" required placeholder="Nhập họ và tên...">
-        </div>
+    <main>
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>Tạo tài khoản</h2>
+                <p>Gia nhập cộng đồng yêu mỹ phẩm thiên nhiên Lá Xanh</p>
+            </div>
 
-        <div class="form-group">
-          <label for="email">Địa chỉ Email</label>
-          <input type="email" id="email" required placeholder="example@gmail.com">
-        </div>
-        
-        <div class="form-group">
-          <label for="password">Mật khẩu</label>
-          <input type="password" id="password" required placeholder="Tối thiểu 6 ký tự">
-        </div>
+            <form id="register-form">
+                <div class="form-group">
+                    <label>Họ và Tên</label>
+                    <input type="text" id="name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
 
-        <div class="form-group">
-          <label for="phone">Số điện thoại</label>
-          <input type="text" id="phone" required placeholder="09xxxxxxxx">
-        </div>
+                <div class="form-group">
+                    <label>Địa chỉ Email</label>
+                    <input type="email" id="email" placeholder="example@gmail.com" required>
+                </div>
 
-        <div class="form-group">
-          <label for="address">Địa chỉ giao hàng</label>
-          <input type="text" id="address" required placeholder="Số nhà, tên đường, quận/huyện...">
-        </div>
-        
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary auth-btn-submit">Đăng Ký</button>
-        </div>
-      </form>
-      
-      <div class="auth-footer">
-        Đã có tài khoản? <a href="/login">Đăng nhập ngay</a>
-      </div>
-    </div>
-  </main>
+                <div class="form-group">
+                    <label>Mật khẩu</label>
+                    <input type="password" id="password" placeholder="Tối thiểu 6 ký tự" required minlength="6">
+                </div>
 
-  <!-- Footer -->
-  <footer style="padding: 20px 0; background-color: #1a202c; color: #a0aec0; text-align: center; font-size: 14px;">
-    <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
-  </footer>
+                <div class="form-group">
+                    <label>Số điện thoại</label>
+                    <input type="tel" id="phone" placeholder="09xxxxxxxx" required>
+                </div>
 
-  <script src="/js/toast.js"></script>
-  <script src="/js/main.js"></script>
-  <script src="/js/auth.js"></script>
+                <div class="form-group">
+                    <label>Địa chỉ nhận hàng</label>
+                    <input type="text" id="address" placeholder="Số nhà, tên đường, Quận/Huyện..." required>
+                </div>
+
+                <button type="submit" class="auth-btn">ĐĂNG KÝ NGAY</button>
+            </form>
+
+            <div class="auth-switch">
+                Đã có tài khoản? <a href="/login.html">Đăng nhập</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/toast.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/auth.js"></script>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav">
+        <ul>
+            <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/cart"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+            <li><a class="active" href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
+        </ul>
+    </nav>
+
+<script src="/socket.io/socket.io.js"></script>
 </body>
 </html>

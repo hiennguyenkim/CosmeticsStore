@@ -20,10 +20,13 @@ const optionalAuth = async (req, res, next) => {
     next();
 };
 
-router.post('/', feedbackController.createFeedback);
+router.post('/', optionalAuth, feedbackController.createFeedback);
+router.get('/my-feedbacks', authMiddleware, feedbackController.getMyFeedbacks);
+router.get('/product/:productId', feedbackController.getFeedbacksByProduct);
 router.get('/', optionalAuth, feedbackController.getFeedbacks);
 
 // Nhân viên hoặc Admin trả lời phản hồi
+router.put('/:id/status', authMiddleware, roleMiddleware(['staff', 'admin']), feedbackController.updateFeedbackStatus);
 router.put('/:id/reply', authMiddleware, roleMiddleware(['staff', 'admin']), feedbackController.replyFeedback);
 
 module.exports = router;

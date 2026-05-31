@@ -155,7 +155,7 @@ td {
 
 thead th {
     color: #251b00;
-    background: linear-gradient(180deg, #ffd84d, var(--yellow));
+    background: linear-gradient(180deg, #ffd84d, var(--secondary));
 }
 
 tbody tr {
@@ -169,7 +169,7 @@ tbody tr:nth-child(even) {
 
 tbody tr:hover {
     background: #ffe9ab;
-    color: var(--dark-red);
+    color: var(--primary-dark);
 }
 
 td:nth-child(2) {
@@ -178,7 +178,7 @@ td:nth-child(2) {
 }
 
 .total {
-    color: var(--red);
+    color: var(--primary);
     font-weight: 900;
 }
 

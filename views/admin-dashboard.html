@@ -188,6 +188,7 @@
             color: #95a5a6;
         }
     </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
     <!-- HEADER -->
@@ -242,6 +243,11 @@
                         <strong id="stat-top-product" style="font-size:20px;padding:5px 0;">Đang tính toán...</strong>
                         <p>Sản phẩm có sản lượng bán cao nhất</p>
                     </div>
+                </div>
+
+                <div style="background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee; margin-top: 30px; box-shadow: var(--shadow-sm);">
+                    <h3 style="margin-top: 0;">Biểu đồ tăng trưởng doanh thu</h3>
+                    <canvas id="revenueChart" style="max-height: 400px;"></canvas>
                 </div>
 
                 <h3>Doanh số chi tiết theo đơn hàng hoàn tất</h3>
@@ -479,10 +485,11 @@
         }
 
         // --- 1. THỐNG KÊ DOANH SỐ ---
+        let myChart = null;
+
         async function loadStats() {
             const list = document.getElementById('completed-orders-list');
             try {
-                // Fetch toàn bộ đơn hàng
                 const res = await fetch('/api/orders/all');
                 const data = await res.json();
                 if (data.success) {
@@ -490,21 +497,26 @@
                     let completedOrdersCount = 0;
                     let totalOrdersCount = data.orders.length;
                     const productSales = {};
+                    
+                    // Chart data preparation
+                    const revenueByDate = {};
 
                     list.innerHTML = '';
                     
                     data.orders.forEach(order => {
-                        // Tính toán doanh thu từ đơn hàng thành công
                         if (order.status === 'completed') {
                             totalRevenue += order.totalAmount;
                             completedOrdersCount++;
 
-                            // Ghi nhận sản phẩm bán chạy
+                            const dateObj = new Date(order.createdAt);
+                            const dateKey = dateObj.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+                            revenueByDate[dateKey] = (revenueByDate[dateKey] || 0) + order.totalAmount;
+
                             order.items.forEach(it => {
                                 productSales[it.name] = (productSales[it.name] || 0) + it.quantity;
                             });
 
-                            const dateStr = new Date(order.createdAt).toLocaleDateString('vi-VN');
+                            const dateStr = dateObj.toLocaleDateString('vi-VN');
                             const itemsBrief = order.items.map(it => `${it.name} (x${it.quantity})`).join(', ');
                             const customerName = order.userId ? order.userId.name : order.fullname;
 
@@ -520,11 +532,12 @@
                         }
                     });
 
+                    renderRevenueChart(revenueByDate);
+
                     if (list.innerHTML === '') {
                         list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;color:#999;">Chưa có đơn hàng nào được giao hoàn tất tháng này.</td></tr>';
                     }
 
-                    // Tìm sản phẩm bán chạy nhất
                     let topProduct = 'Không có';
                     let maxSales = 0;
                     for (const [prod, qty] of Object.entries(productSales)) {
@@ -534,7 +547,6 @@
                         }
                     }
 
-                    // Render lên card
                     document.getElementById('stat-total-revenue').innerText = totalRevenue.toLocaleString('vi-VN') + 'đ';
                     document.getElementById('stat-total-orders').innerText = totalOrdersCount + ' đơn';
                     document.getElementById('stat-top-product').innerText = topProduct;
@@ -542,6 +554,49 @@
             } catch (err) {
                 console.error("Lỗi nạp thống kê:", err);
             }
+        }
+
+        function renderRevenueChart(dataMap) {
+            const ctx = document.getElementById('revenueChart').getContext('2d');
+            const labels = Object.keys(dataMap).sort();
+
+            if (myChart) myChart.destroy();
+
+            myChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Doanh thu (₫)',
+                        data: labels.map(l => dataMap[l]),
+                        borderColor: '#2e7d32',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#2e7d32',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString('vi-VN') + 'đ';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
         }
 
         // --- 2. QUẢN LÝ TÀI KHOẢN ---
@@ -830,5 +885,17 @@
             }
         }
     </script>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="mobile-bottom-nav">
+        <ul>
+            <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+            <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
+        </ul>
+    </nav>
+
+<script src="/socket.io/socket.io.js"></script>
 </body>
 </html>

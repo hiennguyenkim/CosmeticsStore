@@ -1,13 +1,13 @@
 function showToast(message, type = 'info') {
-  let container = document.querySelector('.toast-container');
+  let container = document.getElementById('toast-container');
   if (!container) {
     container = document.createElement('div');
-    container.className = 'toast-container';
+    container.id = 'toast-container';
     document.body.appendChild(container);
   }
 
   const toast = document.createElement('div');
-  toast.className = `toast ${type}`;
+  toast.className = `toast-box toast-${type}`;
   
   let icon = 'ℹ️';
   if (type === 'success') icon = '✅';
@@ -15,26 +15,27 @@ function showToast(message, type = 'info') {
   else if (type === 'warning') icon = '⚠️';
 
   toast.innerHTML = `
-    <span>${icon}</span>
-    <div style="flex: 1;">${message}</div>
-    <button class="toast-close" style="color: white; font-size: 16px;">&times;</button>
+    <span class="toast-icon">${icon}</span>
+    <div class="toast-msg">${message}</div>
+    <button class="toast-close">&times;</button>
   `;
 
   container.appendChild(toast);
 
   // Close button trigger
   toast.querySelector('.toast-close').addEventListener('click', () => {
-    toast.remove();
+    toast.classList.add('toast-leave');
+    setTimeout(() => toast.remove(), 400);
   });
 
   // Auto clear after 4 seconds
   setTimeout(() => {
-    toast.style.opacity = '0';
-    setTimeout(() => {
-      if (toast.parentNode) {
-        toast.remove();
-      }
-    }, 300);
+    if (toast.parentNode) {
+      toast.classList.add('toast-leave');
+      setTimeout(() => {
+        if (toast.parentNode) toast.remove();
+      }, 400);
+    }
   }, 4000);
 }
 

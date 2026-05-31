@@ -1,10 +1,21 @@
 const mongoose = require('mongoose');
+const generateSlug = require('../utils/generateSlug');
 
 const productSchema = new mongoose.Schema({
     name: {
         type: String,
         required: [true, 'Vui lòng nhập tên sản phẩm'],
         trim: true
+    },
+    slug: {
+        type: String,
+        lowercase: true,
+        trim: true,
+        index: true
+    },
+    brand: {
+        type: String,
+        default: 'Lá Xanh'
     },
     category: {
         type: String,
@@ -23,6 +34,10 @@ const productSchema = new mongoose.Schema({
         type: String,
         default: '/img/placeholder.jpg'
     },
+    images: {
+        type: [String],
+        default: []
+    },
     description: {
         type: String,
         default: ''
@@ -34,6 +49,10 @@ const productSchema = new mongoose.Schema({
     benefits: {
         type: [String],
         default: []
+    },
+    usage: {
+        type: String,
+        default: ''
     },
     stock: {
         type: Number,
@@ -47,10 +66,30 @@ const productSchema = new mongoose.Schema({
         type: Number,
         default: 0
     },
+    isActive: {
+        type: Boolean,
+        default: true
+    },
+    isFeatured: {
+        type: Boolean,
+        default: false
+    },
     createdAt: {
         type: Date,
         default: Date.now
     }
+});
+
+productSchema.pre('validate', function(next) {
+    if (this.name && !this.slug) {
+        this.slug = generateSlug(this.name);
+    }
+
+    if ((!this.images || this.images.length === 0) && this.image) {
+        this.images = [this.image];
+    }
+
+    next();
 });
 
 module.exports = mongoose.model('Product', productSchema);

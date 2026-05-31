@@ -7,10 +7,11 @@ const {
   updateAccountStatus,
   deleteAccount,
 } = require('../controllers/accountController');
-const { requireAuth, requireAdmin } = require('../middlewares/roleMiddleware');
+const authMiddleware = require('../middlewares/authMiddleware');
+const roleMiddleware = require('../middlewares/roleMiddleware');
 
 // All account routes require Admin privileges
-router.use(requireAuth, requireAdmin);
+router.use(authMiddleware, roleMiddleware(['admin']));
 
 router.get('/', getAccounts);
 router.get('/:id', getAccountById);
