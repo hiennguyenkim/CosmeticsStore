@@ -109,6 +109,84 @@
   <script src="/js/toast.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/chat.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        if (form) {
+            form.removeAttribute("onsubmit");
+            
+            // Kiểm tra đăng nhập để hiển thị/ẩn Họ tên và Email
+            const userStr = localStorage.getItem("currentUser");
+            const user = userStr ? JSON.parse(userStr) : null;
+            
+            if (!user) {
+                // Nếu chưa đăng nhập, tự động chèn thêm Họ tên và Email vào đầu form
+                const nameGroup = document.createElement("div");
+                nameGroup.className = "form-group";
+                nameGroup.innerHTML = `
+                    <label for="fb-name">Họ và Tên</label>
+                    <input type="text" id="fb-name" required placeholder="Nhập họ và tên của bạn..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                `;
+                const emailGroup = document.createElement("div");
+                emailGroup.className = "form-group";
+                emailGroup.innerHTML = `
+                    <label for="fb-email">Email</label>
+                    <input type="email" id="fb-email" required placeholder="Nhập địa chỉ email của bạn..." style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;">
+                `;
+                
+                // Chèn vào đầu form
+                form.insertBefore(nameGroup, form.firstChild);
+                form.insertBefore(emailGroup, form.children[1]);
+            }
+            
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                
+                const type = document.getElementById("feedback-type").value;
+                const rating = Number(document.getElementById("fb-rating").value);
+                const content = document.getElementById("fb-content").value.trim();
+                
+                let payload = {
+                    rating,
+                    content: `[${type.toUpperCase()}] ${content}`
+                };
+                
+                if (user) {
+                    payload.name = user.name;
+                    payload.email = user.email;
+                } else {
+                    const guestName = document.getElementById("fb-name").value.trim();
+                    const guestEmail = document.getElementById("fb-email").value.trim();
+                    if (!guestName || !guestEmail) {
+                        showToast("Vui lòng cung cấp đầy đủ Tên và Email để gửi phản hồi.", "warning");
+                        return;
+                    }
+                    payload.name = guestName;
+                    payload.email = guestEmail;
+                }
+                
+                try {
+                    const res = await fetch("/api/feedbacks", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    
+                    if (res.ok && data.success) {
+                        showToast("Cảm ơn bạn! Phản hồi đóng góp của bạn đã được gửi thành công và đang chờ kiểm duyệt.", "success");
+                        form.reset();
+                    } else {
+                        showToast(data.message || "Gửi phản hồi thất bại.", "error");
+                    }
+                } catch (err) {
+                    showToast("Lỗi kết nối máy chủ!", "error");
+                    console.error(err);
+                }
+            });
+        }
+    });
+  </script>
 
     <!-- Mobile Bottom Nav -->
     <nav class="mobile-bottom-nav">

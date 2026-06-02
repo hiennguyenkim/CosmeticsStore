@@ -108,6 +108,56 @@
   <script src="/js/toast.js"></script>
   <script src="/js/main.js"></script>
   <script src="/js/chat.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const form = document.querySelector("form");
+        if (form) {
+            form.removeAttribute("onsubmit");
+            form.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById("contact-name").value.trim();
+                const email = document.getElementById("contact-email").value.trim();
+                const content = document.getElementById("contact-msg").value.trim();
+                
+                const userStr = localStorage.getItem("currentUser");
+                const user = userStr ? JSON.parse(userStr) : null;
+                
+                const payload = {
+                    content: `[Liên hệ] ${content}`,
+                    type: "contact",
+                    metadata: {
+                        contactName: name,
+                        contactEmail: email
+                    }
+                };
+                
+                if (user) {
+                    payload.senderId = user.id || user._id;
+                }
+                
+                try {
+                    const res = await fetch("/api/chat/send", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await res.json();
+                    
+                    if (res.ok && data.success) {
+                        showToast("Đã gửi liên hệ thành công! Chúng tôi sẽ phản hồi sớm nhất.", "success");
+                        form.reset();
+                    } else {
+                        showToast(data.message || "Gửi liên hệ thất bại.", "error");
+                    }
+                } catch (err) {
+                    showToast("Lỗi kết nối máy chủ!", "error");
+                    console.error(err);
+                }
+            });
+        }
+    });
+  </script>
 
     <!-- Mobile Bottom Nav -->
     <nav class="mobile-bottom-nav">

@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tư vấn miễn phí - Lá Xanh Cosmetics</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Chatbot Page Styles */
+    .consult-page {
+      max-width: 800px;
+      margin: 40px auto;
+      padding: 0 20px;
+      animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      height: 600px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(18, 88, 52, 0.12);
+      border: 1px solid rgba(18, 88, 52, 0.15);
+      overflow: hidden;
+    }
+    
+    .chat-header {
+      display: flex;
+      align-items: center;
+      padding: 16px 24px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      gap: 16px;
+    }
+    
+    .chat-header-avatar {
+      font-size: 32px;
+      background: rgba(255, 255, 255, 0.2);
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .chat-header-info {
+      flex-grow: 1;
+    }
+    
+    .chat-header-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    
+    .chat-header-status {
+      font-size: 12px;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .chat-body {
+      flex-grow: 1;
+      padding: 24px;
+      overflow-y: auto;
+      background: #fdfdfd;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      scroll-behavior: smooth;
+    }
+    
+    /* Message Bubbles */
+    .msg-group {
+      display: flex;
+      gap: 12px;
+      max-width: 80%;
+    }
+    
+    .msg-group.incoming {
+      align-self: flex-start;
+    }
+    
+    .msg-group.outgoing {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+      max-width: 75%;
+    }
+    
+    .msg-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e8f5e9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      border: 1px solid var(--primary);
+    }
+    
+    .msg-bubble {
+      padding: 12px 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+    
+    .incoming .msg-bubble {
+      background: white;
+      border: 1px solid #e1e8ed;
+      color: #333;
+      border-top-left-radius: 4px;
+    }
+    
+    .outgoing .msg-bubble {
+      background: var(--primary);
+      color: white;
+      border-top-right-radius: 4px;
+      box-shadow: 0 4px 12px rgba(18, 88, 52, 0.2);
+    }
+    
+    /* Typing Indicator */
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 18px;
+      background: white;
+      border: 1px solid #e1e8ed;
+      border-radius: 16px;
+      border-top-left-radius: 4px;
+      width: fit-content;
+      align-self: flex-start;
+      margin-left: 48px;
+    }
+    
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background: #888;
+      border-radius: 50%;
+      animation: typingBounce 1.3s infinite ease-in-out;
+    }
+    
+    .typing-dot:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.3s; }
+    
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); }
+      30% { transform: translateY(-6px); }
+    }
+    
+    /* Chat Footer & Inputs */
+    .chat-footer {
+      padding: 16px 24px;
+      background: white;
+      border-top: 1px solid #eee;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-start;
+    }
+    
+    .quick-reply-pill {
+      padding: 8px 16px;
+      background: #e8f5e9;
+      color: var(--primary-dark);
+      border: 1.5px solid var(--primary);
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    
+    .quick-reply-pill:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(18, 88, 52, 0.15);
+    }
+    
+    .quick-reply-pill.selected {
+      background: var(--primary-dark);
+      color: white;
+      border-color: var(--primary-dark);
+    }
+    
+    .chat-input-bar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      background: #f5f7fb;
+      padding: 6px 12px;
+      border-radius: 30px;
+      border: 1px solid #e1e8ed;
+    }
+    
+    .chat-input-bar input {
+      flex-grow: 1;
+      border: none;
+      background: transparent;
+      padding: 8px;
+      font-size: 14px;
+      outline: none;
+    }
+    
+    .chat-send-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .chat-send-btn:hover {
+      background: var(--primary-dark);
+      transform: scale(1.05);
+    }
+    
+    .form-control {
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      width: 100%;
+      outline: none;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <h1>LÁ<span>XANH</span></h1>
+        <p>Mỹ phẩm Việt</p>
+      </div>
+    </a>
+
+    <form class="search-box">
+      <input type="search" placeholder="Tìm kiếm mỹ phẩm...">
+      <button type="submit" aria-label="Tìm kiếm">⌕</button>
+    </form>
+
+    <div class="login-header-btn">
+      <a href="login.html" class="signin">Đăng nhập</a>
+      <div class="cart-icon" onclick="window.location.href='gio-hang.html'"> 
+        🛒 <span id="cart-count">0</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MENU -->
+  <nav class="menu">
+    <ul>
+      <li class="dropdown">
+        <details class="home-menu">
+          <summary>Trang chủ ▾</summary>
+          <ul class="dropdown-menu home-dropdown">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
+          </ul>
+        </details>
+      </li>
+
+      <!-- MENU DANH MỤC -->
+      <li class="dropdown">
+        <a href="#products">Danh mục mỹ phẩm ▾</a>
+        <ul class="dropdown-menu">
+          <li><a href="tat-ca.html">🌿 Tất cả sản phẩm</a></li>
+          <li><a href="duong-da.html">🧴 Dưỡng da mặt</a></li>
+          <li><a href="cham-soc-toc.html">💆 Chăm sóc tóc</a></li>
+          <li><a href="duong-the.html">🧼 Dưỡng thể cơ thể</a></li>
+        </ul>
+      </li>
+
+      <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+      <li><a href="consultation.html" class="active">Tư vấn</a></li>
+      <li><a href="don-hang.html">Đơn hàng</a></li>
+      <li><a href="phan-hoi.html">Ý kiến phản hồi</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="page-hero intro-hero" style="background: linear-gradient(90deg, rgba(18, 88, 52, 0.92), rgba(72, 155, 103, 0.55)); margin-bottom: 20px;">
+    <p>Lá Xanh Cosmetics</p>
+    <h2>Tư vấn Chăm sóc chuyên sâu</h2>
+    <span>
+      Điền khảo sát để nhận phân tích chi tiết và gợi ý các dòng sản phẩm (Da mặt, Tóc, Sữa tắm/Dưỡng thể) phù hợp nhất với nhu cầu của bạn.
+    </span>
+  </section>
+
+  <!-- MAIN -->
+  <main class="consult-page">
+    <div class="chat-container">
+      <div class="chat-header">
+        <div class="chat-header-avatar">👩‍⚕️</div>
+        <div class="chat-header-info">
+          <div class="chat-header-title">Trợ lý Tư vấn chuyên sâu Lá Xanh</div>
+          <div class="chat-header-status"><i class="fas fa-circle" style="color: #27ae60; font-size: 0.6rem;"></i> Đang trực tuyến</div>
+        </div>
+      </div>
+      <div class="chat-body" id="chat-body">
+        <!-- Messages loaded dynamically -->
+      </div>
+      <div class="chat-footer">
+        <div class="quick-replies" id="quick-replies">
+          <!-- Replies loaded dynamically -->
+        </div>
+        <div class="chat-input-bar" id="chat-input-bar" style="display: none;">
+          <input type="text" id="chat-text-input" placeholder="Nhập câu trả lời..." autocomplete="off">
+          <button class="chat-send-btn" id="chat-send-btn" onclick="sendTextMessage()">
+            <i class="fas fa-paper-plane"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="shop-info">
+    <section>
+      <h3>Thông tin cửa hàng</h3>
+      <p>📍 31 Dịch Vọng Hậu, Cầu Giấy, TP. Hà Nội</p>
+      <p>👤 Chủ cửa hàng: Giang Chít</p>
+      <p>✉️ laxanhcosmetics@gmail.com</p>
+      <p>🕘 08:00 - 22:00 mỗi ngày</p>
+    </section>
+
+    <section>
+      <h3>Hotline</h3>
+      <p class="hotline">0336 332 232</p>
+      <p>Hỗ trợ khách hàng 24/7</p>
+    </section>
+
+    <section>
+      <h3>Hình thức thanh toán</h3>
+      <div class="payments">
+        <span>VISA</span>
+        <span>MasterCard</span>
+        <span>Momo</span>
+        <span>ZaloPay</span>
+        <span>PayPal</span>
+        <span>VNPay</span>
+      </div>
+    </section>
+
+    <section>
+      <h3>Fanpage</h3>
+      <div class="fanpage">
+        <strong>Lá Xanh Cosmetics</strong>
+        <p>150K lượt theo dõi</p>
+        <button>Theo dõi ngay</button>
+      </div>
+    </section>
+
+    <section>
+      <h3>Google Map</h3>
+      <iframe
+        title="Google Map"
+        src="https://www.google.com/maps?q=Cầu%20Giấy,%20Hà%20Nội&output=embed"
+        loading="lazy">
+      </iframe>
+    </section>
+  </footer>
+
+  <div class="copyright">
+    Lá Xanh Cosmetics. All rights reserved.
+  </div>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <ul>
+      <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+      <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+      <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+      <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
+    </ul>
+  </nav>
+
+  <script src="/js/toast.js"></script>
+  <script src="/js/main.js"></script>
+  <script>
+    let consultationCategory = ''; // 'skincare', 'haircare', 'bodycare'
+    let selectedSkinType = '';
+    let selectedConcerns = [];
+    let selectedGoals = [];
+    let selectedBudget = 0;
+    let currentProducts = '';
+    let allergies = '';
+    let fullName = '';
+    let phone = '';
+    let email = '';
+    let note = '';
+    let step = 1;
+
+    const chatBody = document.getElementById('chat-body');
+    const quickRepliesContainer = document.getElementById('quick-replies');
+    const inputBar = document.getElementById('chat-input-bar');
+    const textInput = document.getElementById('chat-text-input');
+
+    function addBotMessage(text) {
+      const group = document.createElement('div');
+      group.className = 'msg-group incoming';
+      group.innerHTML = `
+        <div class="msg-avatar">🌿</div>
+        <div class="msg-bubble">${text}</div>
+      `;
+      chatBody.appendChild(group);
+      scrollToBottom();
+    }
+
+    function addUserMessage(text) {
+      const group = document.createElement('div');
+      group.className = 'msg-group outgoing';
+      group.innerHTML = `
+        <div class="msg-bubble">${text}</div>
+      `;
+      chatBody.appendChild(group);
+      scrollToBottom();
+    }
+
+    function showTypingIndicator() {
+      const indicator = document.createElement('div');
+      indicator.className = 'typing-indicator';
+      indicator.id = 'typing-indicator';
+      indicator.innerHTML = `
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+        <div class="typing-dot"></div>
+      `;
+      chatBody.appendChild(indicator);
+      scrollToBottom();
+    }
+
+    function removeTypingIndicator() {
+      const indicator = document.getElementById('typing-indicator');
+      if (indicator) indicator.remove();
+    }
+
+    function scrollToBottom() {
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function botReply(text, delay = 600) {
+      return new Promise(resolve => {
+        showTypingIndicator();
+        setTimeout(() => {
+          removeTypingIndicator();
+          addBotMessage(text);
+          resolve();
+        }, delay);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await botReply('Chào bạn! Mình là Trợ lý Tư vấn của Lá Xanh Cosmetics. Mình sẽ giúp bạn phân tích nhu cầu và chọn sản phẩm chăm sóc phù hợp nhất nha! 🌸');
+      await botReply('Đầu tiên, hôm nay bạn muốn nhận tư vấn về nhóm sản phẩm nào thế? 😊');
+      showCategoryOptions();
+    });
+
+    function showCategoryOptions() {
+      inputBar.style.display = 'none';
+      const options = [
+        { text: 'Chăm sóc da mặt 🧴', val: 'skincare' },
+        { text: 'Chăm sóc tóc 💆', val: 'haircare' },
+        { text: 'Chăm sóc cơ thể 🧼', val: 'bodycare' }
+      ];
+      quickRepliesContainer.innerHTML = options.map(opt => `
+        <div class="quick-reply-pill" onclick="selectCategory('${opt.val}', '${opt.text}')">${opt.text}</div>
+      `).join('');
+    }
+
+    async function selectCategory(cat, text) {
+      consultationCategory = cat;
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(text);
+      
+      if (cat === 'skincare') {
+        await botReply('Tuyệt vời! Hãy cùng phân tích làn da của bạn.');
+        await botReply('Bạn thuộc loại da nào trong các loại dưới đây thế? 😊');
+        showSkinTypeOptions();
+      } else if (cat === 'haircare') {
+        await botReply('Tuyệt vời! Hãy cùng phân tích mái tóc và da đầu của bạn.');
+        await botReply('Tình trạng da đầu và sợi tóc của bạn thuộc nhóm nào dưới đây? 😊');
+        showHairTypeOptions();
+      } else if (cat === 'bodycare') {
+        await botReply('Tuyệt vời! Hãy cùng phân tích làn da cơ thể của bạn.');
+        await botReply('Loại da cơ thể (body) của bạn thuộc nhóm nào dưới đây? 😊');
+        showBodyTypeOptions();
+      }
+    }
+
+    // --- SKINCARE OPTION FLOWS ---
+    function showSkinTypeOptions() {
+      inputBar.style.display = 'none';
+      const options = [
+        { text: 'Da dầu 💧', val: 'Da dầu' },
+        { text: 'Da khô 🌵', val: 'Da khô' },
+        { text: 'Da hỗn hợp 🌊', val: 'Da hỗn hợp' },
+        { text: 'Da nhạy cảm 🌸', val: 'Da nhạy cảm' },
+        { text: 'Da mụn 🎯', val: 'Da mụn' },
+        { text: 'Da thường ✨', val: 'Da thường' }
+      ];
+      quickRepliesContainer.innerHTML = options.map(opt => `
+        <div class="quick-reply-pill" onclick="selectTypeChat('${opt.val}', '${opt.text}', 'skincare')">${opt.text}</div>
+      `).join('');
+    }
+
+    // --- HAIRCARE OPTION FLOWS ---
+    function showHairTypeOptions() {
+      inputBar.style.display = 'none';
+      const options = [
+        { text: 'Da đầu dầu (bết nhanh) 💧', val: 'Da đầu dầu' },
+        { text: 'Da đầu khô (nhiều gàu) 🌵', val: 'Da đầu khô' },
+        { text: 'Tóc hư tổn (khô xơ, chẻ ngọn) 🥀', val: 'Tóc hư tổn' },
+        { text: 'Tóc gãy rụng (yếu) 🍂', val: 'Tóc gãy rụng' },
+        { text: 'Tóc thường ✨', val: 'Tóc thường' }
+      ];
+      quickRepliesContainer.innerHTML = options.map(opt => `
+        <div class="quick-reply-pill" onclick="selectTypeChat('${opt.val}', '${opt.text}', 'haircare')">${opt.text}</div>
+      `).join('');
+    }
+
+    // --- BODYCARE OPTION FLOWS ---
+    function showBodyTypeOptions() {
+      inputBar.style.display = 'none';
+      const options = [
+        { text: 'Da body thường ✨', val: 'Da thường' },
+        { text: 'Da body khô, nứt nẻ 🌵', val: 'Da khô' },
+        { text: 'Da nhạy cảm, dễ kích ứng 🌸', val: 'Da nhạy cảm' },
+        { text: 'Da có mụn lưng/viêm nang lông 🎯', val: 'Mụn lưng/viêm nang lông' }
+      ];
+      quickRepliesContainer.innerHTML = options.map(opt => `
+        <div class="quick-reply-pill" onclick="selectTypeChat('${opt.val}', '${opt.text}', 'bodycare')">${opt.text}</div>
+      `).join('');
+    }
+
+    async function selectTypeChat(val, text, category) {
+      selectedSkinType = val;
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(text);
+      
+      await botReply(`Ghi nhận loại trạng thái: <b>${val}</b>.`);
+      await botReply('Hiện tại bạn đang gặp vấn đề nào cần cải thiện nhất? (Bạn có thể chọn nhiều vấn đề rồi nhấn Tiếp tục nhé)');
+      
+      if (category === 'skincare') showSkinConcerns();
+      else if (category === 'haircare') showHairConcerns();
+      else if (category === 'bodycare') showBodyConcerns();
+    }
+
+    function showSkinConcerns() {
+      const concerns = [
+        'Mụn trứng cá', 'Lỗ chân lông to', 'Vết thâm', 'Nám tàn nhang', 
+        'Da xỉn màu', 'Da mất nước', 'Nếp nhăn', 'Kích ứng đỏ da', 'Da bong tróc'
+      ];
+      renderConcernOptions(concerns);
+    }
+
+    function showHairConcerns() {
+      const concerns = [
+        'Rụng tóc nhiều', 'Gàu ngứa da đầu', 'Tóc xơ yếu do hóa chất', 
+        'Tóc bết dính dầu thừa', 'Chậm mọc tóc'
+      ];
+      renderConcernOptions(concerns);
+    }
+
+    function showBodyConcerns() {
+      const concerns = [
+        'Mụn lưng & Viêm nang lông', 'Da body sạm xỉn màu', 
+        'Da khô ráp thiếu nước', 'Mùi cơ thể'
+      ];
+      renderConcernOptions(concerns);
+    }
+
+    function renderConcernOptions(concerns) {
+      quickRepliesContainer.innerHTML = concerns.map(c => `
+        <div class="quick-reply-pill" id="concern-${c.replace(/\s+/g, '')}" onclick="toggleConcernChat('${c}')">${c}</div>
+      `).join('') + `
+        <div class="quick-reply-pill" onclick="confirmConcernsChat()" style="background:var(--primary);color:white;font-weight:700;border:none">Tiếp tục <i class="fas fa-arrow-right"></i></div>
+      `;
+    }
+
+    function toggleConcernChat(c) {
+      const idStr = `concern-${c.replace(/\s+/g, '')}`;
+      const idx = selectedConcerns.indexOf(c);
+      const pill = document.getElementById(idStr);
+      if (idx >= 0) {
+        selectedConcerns.splice(idx, 1);
+        if (pill) pill.classList.remove('selected');
+      } else {
+        selectedConcerns.push(c);
+        if (pill) pill.classList.add('selected');
+      }
+    }
+
+    async function confirmConcernsChat() {
+      if (selectedConcerns.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 tình trạng cần cải thiện', 'warning');
+        return;
+      }
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(`Tình trạng cần cải thiện: ${selectedConcerns.join(', ')}`);
+      
+      await botReply('Mình đã lưu thông tin. Vậy mục tiêu chăm sóc lớn nhất của bạn lúc này là gì?');
+      
+      if (consultationCategory === 'skincare') showSkinGoals();
+      else if (consultationCategory === 'haircare') showHairGoals();
+      else if (consultationCategory === 'bodycare') showBodyGoals();
+    }
+
+    function showSkinGoals() {
+      const goals = [
+        'Làm sáng da', 'Dưỡng ẩm', 'Trị mụn', 'Chống lão hóa', 
+        'Kiểm soát dầu', 'Chống nắng', 'Phục hồi da'
+      ];
+      renderGoalOptions(goals);
+    }
+
+    function showHairGoals() {
+      const goals = [
+        'Ngăn rụng tóc & Kích thích mọc', 'Trị gàu sạch ngứa', 
+        'Phục hồi tóc bóng mượt', 'Cấp ẩm sâu nuôi dưỡng nang tóc'
+      ];
+      renderGoalOptions(goals);
+    }
+
+    function showBodyGoals() {
+      const goals = [
+        'Trị mụn lưng & Viêm nang lông', 
+        'Dưỡng trắng sáng mịn da body', 
+        'Dưỡng ẩm sâu hương thơm thư giãn'
+      ];
+      renderGoalOptions(goals);
+    }
+
+    function renderGoalOptions(goals) {
+      quickRepliesContainer.innerHTML = goals.map(g => `
+        <div class="quick-reply-pill" id="goal-${g.replace(/\s+/g, '')}" onclick="toggleGoalChat('${g}')">${g}</div>
+      `).join('') + `
+        <div class="quick-reply-pill" onclick="confirmGoalsChat()" style="background:var(--primary);color:white;font-weight:700;border:none">Tiếp tục <i class="fas fa-arrow-right"></i></div>
+      `;
+    }
+
+    function toggleGoalChat(g) {
+      const idStr = `goal-${g.replace(/\s+/g, '')}`;
+      const idx = selectedGoals.indexOf(g);
+      const pill = document.getElementById(idStr);
+      if (idx >= 0) {
+        selectedGoals.splice(idx, 1);
+        if (pill) pill.classList.remove('selected');
+      } else {
+        selectedGoals.push(g);
+        if (pill) pill.classList.add('selected');
+      }
+    }
+
+    async function confirmGoalsChat() {
+      if (selectedGoals.length === 0) {
+        showToast('Vui lòng chọn ít nhất 1 mục tiêu mong muốn', 'warning');
+        return;
+      }
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(`Mục tiêu mong muốn: ${selectedGoals.join(', ')}`);
+      
+      await botReply('Lá Xanh đã ghi lại. Bạn dự kiến dành khoảng ngân sách bao nhiêu cho nhóm sản phẩm này mỗi tháng nè?');
+      showStep4Options();
+    }
+
+    function showStep4Options() {
+      const budgets = [
+        { text: 'Dưới 300K 💸', val: 300000 },
+        { text: '300K - 700K 💵', val: 700000 },
+        { text: '700K - 1.5M 💳', val: 1500000 },
+        { text: 'Trên 1.5M 💎', val: 2000000 }
+      ];
+      quickRepliesContainer.innerHTML = budgets.map(b => `
+        <div class="quick-reply-pill" onclick="selectBudgetChat(${b.val}, '${b.text}')">${b.text}</div>
+      `).join('');
+    }
+
+    async function selectBudgetChat(val, text) {
+      selectedBudget = val;
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(`Ngân sách: ${text}`);
+      
+      await botReply('Bạn có đang bị dị ứng với thành phần nào không (như cồn, hương liệu, salicylic acid, silicon...) hoặc có lưu ý đặc biệt nào không? Nhập vào ô chat bên dưới giúp mình nha. Nếu không, bấm nút bỏ qua nhé!');
+      showProductsInput();
+    }
+
+    function showProductsInput() {
+      quickRepliesContainer.innerHTML = `
+        <div class="quick-reply-pill" onclick="skipProductsInput()">Không bị dị ứng / Bỏ qua</div>
+      `;
+      inputBar.style.display = 'flex';
+      textInput.placeholder = 'Nhập thông tin dị ứng hoặc lưu ý đặc biệt...';
+      textInput.value = '';
+      textInput.focus();
+      step = 5;
+    }
+
+    async function skipProductsInput() {
+      quickRepliesContainer.innerHTML = '';
+      inputBar.style.display = 'none';
+      addUserMessage('Không có dị ứng hay lưu ý đặc biệt.');
+      currentProducts = 'Không';
+      allergies = 'Không';
+      
+      await botReply('Cảm ơn thông tin của bạn. Cuối cùng, bạn cho mình xin thông tin liên hệ để chuyên gia gửi kết quả tư vấn nhé!');
+      showContactInput();
+    }
+
+    function showContactInput() {
+      quickRepliesContainer.innerHTML = '';
+      inputBar.style.display = 'none';
+      
+      const form = document.createElement('div');
+      form.style.width = '100%';
+      form.style.display = 'flex';
+      form.style.flexDirection = 'column';
+      form.style.gap = '10px';
+      
+      form.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <input type="text" class="form-control" id="chat-fullName" placeholder="Họ và tên *" style="padding:10px;background:#f9f9f9">
+          <input type="tel" class="form-control" id="chat-phone" placeholder="Số điện thoại *" style="padding:10px;background:#f9f9f9">
+        </div>
+        <input type="email" class="form-control" id="chat-email" placeholder="Email nhận phản hồi (tùy chọn)" style="padding:10px;background:#f9f9f9">
+        <textarea class="form-control" id="chat-note" rows="2" placeholder="Ghi chú thêm cho chuyên gia (tùy chọn)" style="padding:10px;background:#f9f9f9;resize:none"></textarea>
+        <button class="signin" onclick="submitChatConsultation()" style="margin-top:5px;font-weight:700;height:45px;font-size:14px;box-shadow:none;border:none">GỬI THÔNG TIN TƯ VẤN 🌿</button>
+      `;
+      
+      quickRepliesContainer.appendChild(form);
+      
+      // Autofill if logged in
+      const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUserObj) {
+        document.getElementById('chat-fullName').value = currentUserObj.name || '';
+        document.getElementById('chat-phone').value = currentUserObj.phone || '';
+        document.getElementById('chat-email').value = currentUserObj.email || '';
+      }
+    }
+
+    async function sendTextMessage() {
+      const text = textInput.value.trim();
+      if (!text) return;
+      textInput.value = '';
+      
+      if (step === 5) {
+        currentProducts = text;
+        allergies = text;
+        inputBar.style.display = 'none';
+        quickRepliesContainer.innerHTML = '';
+        addUserMessage(text);
+        
+        await botReply('Cảm ơn bạn. Tiếp theo, vui lòng điền thông tin để chuyên gia gửi kết quả chăm sóc cho bạn.');
+        showContactInput();
+      }
+    }
+
+    async function submitChatConsultation() {
+      const nameVal = document.getElementById('chat-fullName').value.trim();
+      const phoneVal = document.getElementById('chat-phone').value.trim();
+      const emailVal = document.getElementById('chat-email').value.trim();
+      const noteVal = document.getElementById('chat-note').value.trim();
+
+      if (!nameVal || !phoneVal) {
+        showToast('Vui lòng điền họ tên và số điện thoại (*)', 'warning');
+        return;
+      }
+      if (!/^0\d{8,9}$/.test(phoneVal)) {
+        showToast('Số điện thoại phải bắt đầu bằng 0 và có 9-10 chữ số', 'error');
+        return;
+      }
+      if (emailVal && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        showToast('Email không hợp lệ', 'error');
+        return;
+      }
+
+      fullName = nameVal;
+      phone = phoneVal;
+      email = emailVal;
+      note = noteVal;
+
+      quickRepliesContainer.innerHTML = '';
+      addUserMessage(`Họ tên: ${nameVal} • SĐT: ${phoneVal}`);
+
+      showTypingIndicator();
+      
+      let consultTypeLabel = "tư vấn chăm sóc da";
+      let consultRedirectUrl = "/tat-ca.html";
+      
+      if (consultationCategory === 'haircare') {
+        consultTypeLabel = "tư vấn chăm sóc tóc";
+        consultRedirectUrl = "/cham-soc-toc.html";
+      } else if (consultationCategory === 'bodycare') {
+        consultTypeLabel = "tư vấn chăm sóc cơ thể";
+        consultRedirectUrl = "/duong-the.html";
+      } else {
+        consultRedirectUrl = "/duong-da.html";
+      }
+
+      const chatPayload = {
+        content: `Khảo sát ${consultTypeLabel}: ` + (note || `Yêu cầu ${consultTypeLabel}`),
+        type: "skin_consult",
+        metadata: {
+          skinType: `[${consultationCategory.toUpperCase()}] ${selectedSkinType}`,
+          skinConcern: selectedConcerns.join(", "),
+          skinGoals: selectedGoals.join(", "),
+          budget: selectedBudget ? (selectedBudget >= 2000000 ? "Trên 1.5M" : selectedBudget >= 1500000 ? "700K - 1.5M" : selectedBudget >= 700000 ? "300K - 700K" : "Dưới 300K") : "Chưa rõ",
+          currentProducts: currentProducts || "Không",
+          allergies: allergies || "Không",
+          contactName: fullName,
+          contactEmail: email,
+          contactPhone: phone
+        }
+      };
+
+      try {
+        const res = await fetch('/api/chat/send', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(chatPayload)
+        });
+        const data = await res.json();
+        
+        removeTypingIndicator();
+        if (res.ok && data.success) {
+          await botReply('Lá Xanh đã tiếp nhận thông tin khảo sát của bạn thành công! Chuyên viên tư vấn sẽ liên hệ lại với bạn sớm nhất có thể. 🌿');
+          
+          let hintHtml = `
+            <div style="display:flex;gap:10px;width:100%;margin-top:10px">
+              <a href="${consultRedirectUrl}" class="signin" style="flex:1;background:white;color:var(--primary);border:2px solid var(--primary);box-shadow:none;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700">Xem sản phẩm phù hợp</a>
+            </div>
+          `;
+          quickRepliesContainer.innerHTML = hintHtml;
+        } else {
+          showToast(data.message || 'Không thể gửi yêu cầu', 'error');
+          showContactInput();
+        }
+      } catch (e) {
+        removeTypingIndicator();
+        showToast('Lỗi kết nối máy chủ', 'error');
+        showContactInput();
+      }
+    }
+
+    textInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendTextMessage();
+    });
+  </script>
+</body>
+</html>

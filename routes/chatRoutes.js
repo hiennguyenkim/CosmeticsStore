@@ -3,11 +3,34 @@ const router = express.Router();
 const chatController = require('../controllers/chatController');
 const authMiddleware = require('../middlewares/authMiddleware');
 const roleMiddleware = require('../middlewares/roleMiddleware');
+const jwt = require('jsonwebtoken');
+const User = require('../models/User');
 
-// Tất cả các route chat đều yêu cầu đăng nhập
+const optionalAuthMiddleware = async (req, res, next) => {
+    let token = req.cookies.token;
+    if (!token && req.headers.authorization && req.headers.authorization.startsWith('Bearer')) {
+        token = req.headers.authorization.split(' ')[1];
+    }
+    if (token) {
+        try {
+            const decoded = jwt.verify(token, process.env.JWT_SECRET);
+            const user = await User.findById(decoded.id).select('-password');
+            if (user && user.status !== 'blocked') {
+                req.user = user;
+            }
+        } catch (error) {
+            // Ignore error for guests
+        }
+    }
+    next();
+};
+
+// Route gửi tin nhắn hỗ trợ không bắt buộc đăng nhập (cho phép khách vãng lai và tư vấn)
+router.post('/send', optionalAuthMiddleware, chatController.sendMessage);
+
+// Tất cả các route chat còn lại đều yêu cầu đăng nhập
 router.use(authMiddleware);
 
-router.post('/send', chatController.sendMessage);
 router.get('/staff-list', chatController.getStaffList);
 router.get('/messages', chatController.getMessages);
 router.put('/read', chatController.markMessagesRead);

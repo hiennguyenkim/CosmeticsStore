@@ -187,9 +187,10 @@ async function loadFeedbacks() {
 }
 
 async function handleAddToCart() {
-  if (!currentUser) {
+  const userStr = localStorage.getItem('currentUser');
+  if (!userStr) {
     showToast('Vui lòng đăng nhập để thêm sản phẩm vào giỏ.', 'warning');
-    setTimeout(() => { window.location.href = '/login'; }, 1000);
+    setTimeout(() => { window.location.href = '/login.html'; }, 1000);
     return;
   }
   

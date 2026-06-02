@@ -51,10 +51,10 @@ async function loadProductDetail() {
                             </div>
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px;">
-                            <button class="signin" style="background: white; border: 2px solid var(--primary); color: var(--primary); height: 50px; font-size: 16px; box-shadow: none;" onclick="addToCartDetail('${product._id}', '${product.image}')">
+                            <button class="signin" style="background: white; border: 2px solid var(--primary); color: var(--primary); height: 50px; font-size: 16px; box-shadow: none;" onclick="addToCartDetail(event, '${product._id}', '${product.image}')">
                                 🛒 GIỎ HÀNG
                             </button>
-                            <button class="signin" style="height: 50px; font-size: 16px;" onclick="buyNowDetail('${product._id}')">
+                            <button class="signin" style="height: 50px; font-size: 16px;" onclick="buyNowDetail(event, '${product._id}')">
                                 MUA NGAY
                             </button>
                         </div>
@@ -63,6 +63,30 @@ async function loadProductDetail() {
             `;
             // Cập nhật tiêu đề trang động
             document.title = `${product.name} - Lá Xanh Cosmetics`;
+
+            // Nạp thêm sản phẩm liên quan động
+            try {
+                const relRes = await fetch(`/api/products?category=${product.category}`);
+                const relData = await relRes.json();
+                if (relData.success && relData.products.length > 0) {
+                    const relatedContainer = document.querySelector('.category-related');
+                    if (relatedContainer) {
+                        relatedContainer.innerHTML = '';
+                        // Lọc bỏ sản phẩm hiện tại, lấy tối đa 5 sản phẩm khác
+                        const filtered = relData.products.filter(p => p._id !== product._id).slice(0, 5);
+                        filtered.forEach(p => {
+                            relatedContainer.innerHTML += `
+                                <a href="/chi-tiet-san-pham.html?id=${p._id}">
+                                    <img src="${p.image}" alt="${p.name}">
+                                    <span>${p.name}</span>
+                                </a>
+                            `;
+                        });
+                    }
+                }
+            } catch (relErr) {
+                console.error("Lỗi nạp sản phẩm liên quan:", relErr);
+            }
         } else {
             container.innerHTML = `<h2>Không tìm thấy sản phẩm</h2>`;
         }
@@ -72,18 +96,25 @@ async function loadProductDetail() {
     }
 }
 
-async function addToCartDetail(productId, imgSrc) {
+async function addToCartDetail(event, productId, imgSrc) {
     if (typeof quickAddToCart === 'function') {
-        // Reuse global helper if available
-        quickAddToCart({ target: document.querySelector('.signin') }, productId, imgSrc);
+        quickAddToCart(event, productId, imgSrc);
     } else {
-        // Fallback local logic
         const userStr = localStorage.getItem('currentUser');
         if (!userStr) {
             showToast('Vui lòng đăng nhập để mua hàng.', 'warning');
             setTimeout(() => { window.location.href = '/login.html'; }, 1000);
             return;
         }
+        
+        let btn = event ? event.target : null;
+        let originalText = '';
+        if (btn) {
+            originalText = btn.innerText;
+            btn.innerHTML = 'Đang thêm...';
+            btn.disabled = true;
+        }
+        
         try {
             const res = await fetch('/api/cart/add', {
                 method: 'POST',
@@ -94,17 +125,28 @@ async function addToCartDetail(productId, imgSrc) {
                 showToast('Đã thêm vào giỏ hàng thành công!', 'success');
                 if(typeof syncCartCountWithServer === 'function') syncCartCountWithServer();
             }
-        } catch (e) { console.error(e); }
+        } catch (e) { 
+            console.error(e); 
+        } finally {
+            if (btn) {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
     }
 }
 
-async function buyNowDetail(productId) {
+async function buyNowDetail(event, productId) {
     const userStr = localStorage.getItem('currentUser');
     if (!userStr) {
         showToast('Vui lòng đăng nhập để mua hàng.', 'warning');
         setTimeout(() => { window.location.href = '/login.html'; }, 1000);
         return;
     }
+    
+    let btn = event ? event.target : null;
+    if (btn) btn.disabled = true;
+    
     try {
         const res = await fetch('/api/cart/add', {
             method: 'POST',
@@ -113,8 +155,13 @@ async function buyNowDetail(productId) {
         });
         if (res.ok) {
             window.location.href = '/checkout.html';
+        } else {
+            if (btn) btn.disabled = false;
         }
-    } catch (e) { console.error(e); }
+    } catch (e) { 
+        console.error(e); 
+        if (btn) btn.disabled = false;
+    }
 }
 
 document.addEventListener("DOMContentLoaded", loadProductDetail);

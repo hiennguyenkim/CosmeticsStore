@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dưỡng Thể Thiên Nhiên - Lá Xanh Cosmetics</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -48,7 +48,7 @@
                     <ul class="dropdown-menu home-dropdown">
                         <li><a href="index.html">Trang chủ</a></li>
                         <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
-                        <li><a href="thong-ke-doanh-thu.html">Thống kê doanh thu</a></li>
+
                     </ul>
                 </details>
             </li>
@@ -66,6 +66,7 @@
             </li>
 
             <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+            <li><a href="consultation.html">Tư vấn</a></li>
             <li><a href="don-hang.html">Đơn hàng</a></li>
             <li><a href="phan-hoi.html">Ý kiến khách hàng</a></li>
 
@@ -236,7 +237,109 @@
         Lá Xanh Cosmetics. All rights reserved.
     </div>
 
-<script src="js/main.js"></script> 
+<script src="/js/toast.js"></script>
+<script src="/js/main.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", async () => {
+            try {
+                // Nạp các sản phẩm thuộc danh mục Dưỡng thể (duong-the)
+                const res = await fetch('/api/products?category=duong-the');
+                const data = await res.json();
+                
+                if (data.success && data.products.length > 0) {
+                    const product = data.products[0]; // Chọn sản phẩm đầu tiên làm nổi bật
+                    
+                    // Cập nhật sản phẩm nổi bật chính
+                    const mainSection = document.querySelector('.category-main');
+                    if (mainSection) {
+                        mainSection.querySelector('img').src = product.image;
+                        mainSection.querySelector('img').alt = product.name;
+                        mainSection.querySelector('h3').innerText = product.name;
+                        
+                        // Giá tiền
+                        const priceContainer = mainSection.querySelector('.category-price');
+                        if (priceContainer) {
+                            priceContainer.innerHTML = `${product.price.toLocaleString('vi-VN')}đ ${product.oldPrice ? `<del>${product.oldPrice.toLocaleString('vi-VN')}đ</del>` : ''}`;
+                        }
+                        
+                        // Mô tả và Thành phần
+                        const infoBlocks = mainSection.querySelectorAll('.info-block');
+                        if (infoBlocks.length >= 2) {
+                            infoBlocks[0].querySelector('p').innerText = product.description || 'Chưa có mô tả chi tiết.';
+                            infoBlocks[1].querySelector('p').innerText = product.ingredients || 'Thành phần tự nhiên lành tính.';
+                        }
+                        
+                        // Cập nhật các công dụng nổi bật
+                        const optionsGrid = mainSection.querySelector('.options-grid');
+                        if (optionsGrid && product.benefits && product.benefits.length > 0) {
+                            optionsGrid.innerHTML = product.benefits.map(b => `<span class="opt">${b}</span>`).join('');
+                        }
+                        
+                        // Nút hành động Mua ngay / Giỏ hàng
+                        const metaContainer = mainSection.querySelector('.category-meta');
+                        if (metaContainer) {
+                            metaContainer.innerHTML = `
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 25px; width: 100%;">
+                                    <button class="signin" style="background: white; border: 2px solid var(--primary); color: var(--primary); height: 50px; font-size: 16px; box-shadow: none;" onclick="quickAddToCart(event, '${product._id}', '${product.image}')">
+                                        🛒 GIỎ HÀNG
+                                    </button>
+                                    <button class="signin" style="height: 50px; font-size: 16px;" onclick="buyNowDetail('${product._id}')">
+                                        MUA NGAY
+                                    </button>
+                                </div>
+                            `;
+                        }
+                    }
+
+                    // Cập nhật danh sách sản phẩm cùng loại
+                    const relatedContainer = document.querySelector('.category-related');
+                    if (relatedContainer) {
+                        relatedContainer.innerHTML = '';
+                        const filtered = data.products.filter(p => p._id !== product._id).slice(0, 5);
+                        if (filtered.length === 0) {
+                            relatedContainer.innerHTML = '<p style="font-size:13px;color:#888;font-style:italic;">Không có sản phẩm nào khác cùng danh mục.</p>';
+                        } else {
+                            filtered.forEach(p => {
+                                relatedContainer.innerHTML += `
+                                    <a href="/chi-tiet-san-pham.html?id=${p._id}">
+                                        <img src="${p.image}" alt="${p.name}">
+                                        <span>${p.name}</span>
+                                    </a>
+                                `;
+                            });
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi đồng bộ sản phẩm Dưỡng thể:", err);
+            }
+        });
+
+        async function buyNowDetail(productId) {
+            const userStr = localStorage.getItem('currentUser');
+            if (!userStr) {
+                showToast('Vui lòng đăng nhập để mua hàng.', 'warning');
+                setTimeout(() => { window.location.href = '/login.html'; }, 1000);
+                return;
+            }
+            try {
+                const res = await fetch('/api/cart/add', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ productId, quantity: 1 }),
+                });
+                if (res.ok) {
+                    window.location.href = '/checkout.html';
+                } else {
+                    const data = await res.json();
+                    showToast(data.message || 'Không thể mua ngay.', 'error');
+                }
+            } catch (e) {
+                console.error(e);
+                showToast('Lỗi kết nối máy chủ.', 'error');
+            }
+        }
+    </script> 
 
 
     <!-- Mobile Bottom Nav -->

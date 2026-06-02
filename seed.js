@@ -25,7 +25,7 @@ const recalculateProductRating = async (productId) => {
 const seedData = async () => {
   try {
     console.log('Connecting to database for seeding...');
-    await mongoose.connect(process.env.MONGO_URI, {
+    await mongoose.connect(process.env.MONGODB_URI, {
       useNewUrlParser: true,
       useUnifiedTopology: true,
     });
@@ -44,14 +44,10 @@ const seedData = async () => {
 
     // 1. Create Users
     console.log('Seeding Users...');
-    const hashedAdminPassword = await bcrypt.hash('Admin@123', 10);
-    const hashedStaffPassword = await bcrypt.hash('Staff@123', 10);
-    const hashedUserPassword = await bcrypt.hash('User@123', 10);
-
     const admin = await User.create({
       name: 'Quản trị viên Lá Xanh',
       email: 'admin@laxanh.vn',
-      password: hashedAdminPassword,
+      password: 'Admin@123',
       phone: '0987654321',
       address: '123 Đường Xanh, Quận 1, TP. HCM',
       role: 'admin',
@@ -61,7 +57,7 @@ const seedData = async () => {
     const staff = await User.create({
       name: 'Nhân viên Tư vấn',
       email: 'staff@laxanh.vn',
-      password: hashedStaffPassword,
+      password: 'Staff@123',
       phone: '0901234567',
       address: '456 Phố Lá, Quận Bình Thạnh, TP. HCM',
       role: 'staff',
@@ -71,7 +67,7 @@ const seedData = async () => {
     const user = await User.create({
       name: 'Nguyễn Văn Khách',
       email: 'khach@gmail.com',
-      password: hashedUserPassword,
+      password: 'User@123',
       phone: '0912345678',
       address: '789 Đường Hoa, Quận 3, TP. HCM',
       role: 'user',
@@ -88,7 +84,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 250000,
         oldPrice: 290000,
-        images: ['https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?q=80&w=600'],
+        images: ['/img/duongammat.jpg'],
         description: 'Kem dưỡng ẩm chiết xuất từ trà xanh hữu cơ giúp cung cấp độ ẩm sâu cho da nhạy cảm.',
         ingredients: 'Chiết xuất trà xanh 80%, Hyaluronic Acid, Glycerin, tinh dầu tràm trà.',
         benefits: 'Cấp ẩm sâu, kháng viêm, làm dịu các nốt mụn đỏ và tái tạo làn da tươi trẻ.',
@@ -102,7 +98,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 320000,
         oldPrice: 380000,
-        images: ['https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600'],
+        images: ['/img/serum.jpg'],
         description: 'Serum đậm đặc chứa 15% Vitamin C giúp nuôi dưỡng làn da trắng sáng hồng tự nhiên.',
         ingredients: '15% L-Ascorbic Acid, Ferulic Acid, Vitamin E, chiết xuất cam thảo.',
         benefits: 'Làm mờ vết thâm mụn, tàn nhang, kích thích sản sinh collagen chống lão hóa.',
@@ -116,7 +112,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 180000,
         oldPrice: 210000,
-        images: ['https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600'],
+        images: ['/img/suaruamat.jpg'],
         description: 'Sữa rửa mặt dạng gel tạo bọt nhẹ dịu, giúp làm sạch sâu bụi bẩn mà không khô da.',
         ingredients: 'Chiết xuất hoa cúc La Mã, chiết xuất rau má, Cocamidopropyl Betaine.',
         benefits: 'Làm sạch bụi mịn, dầu thừa, giữ ẩm tự nhiên và cân bằng độ pH hoàn hảo.',
@@ -130,7 +126,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 150000,
         oldPrice: 180000,
-        images: ['https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=600'],
+        images: ['/img/toner.jpg'],
         description: 'Nước hoa hồng kháng viêm cho da dầu mụn từ chiết xuất rau má rừng và tinh dầu tràm trà.',
         ingredients: 'Chiết xuất rau má 90%, tinh dầu tràm trà, Salicylic Acid 0.5%, Witch Hazel.',
         benefits: 'Cân bằng độ ẩm, se khít lỗ chân lông, kháng khuẩn và giảm sưng viêm hiệu quả.',
@@ -144,7 +140,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 280000,
         oldPrice: 320000,
-        images: ['https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?q=80&w=600'],
+        images: ['/img/xitduongtoc.jpg'],
         description: 'Kem chống nắng nâng tông tự nhiên, bảo vệ da vượt trội dưới ánh nắng mặt trời.',
         ingredients: 'Zinc Oxide, Titanium Dioxide, chiết xuất lô hội, trà xanh.',
         benefits: 'Chống tia UVA/UVB cường độ cao, làm dịu da bỏng rát và nâng tông trắng hồng nhẹ.',
@@ -158,7 +154,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 240000,
         oldPrice: 270000,
-        images: ['https://images.unsplash.com/photo-1526947425960-945c6e72858f?q=80&w=600'],
+        images: ['/img/xitduongtoc.jpg'],
         description: 'Dạng xịt tiện lợi giúp bảo vệ làn da toàn thân dễ dàng và mang lại cảm giác mát lạnh tức thì.',
         ingredients: 'Chiết xuất lô hội, nước khoáng núi lửa, Ethylhexyl Methoxycinnamate.',
         benefits: 'Chống nắng toàn thân tiện lợi, cấp nước tức thì, hạ nhiệt độ da.',
@@ -172,7 +168,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 90000,
         oldPrice: 120000,
-        images: ['https://images.unsplash.com/photo-1586495777744-4413f21062fa?q=80&w=600'],
+        images: ['/img/son.jpg'],
         description: 'Son dưỡng làm hồng môi từ dầu dừa nguyên chất Bến Tre và sáp ong thiên nhiên.',
         ingredients: 'Dầu dừa tinh khiết, sáp ong, Shea butter, Vitamin E, màu khoáng tự nhiên.',
         benefits: 'Dưỡng ẩm môi căng mọng, trị nứt nẻ và tạo sắc hồng hào tự nhiên cho đôi môi.',
@@ -186,7 +182,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 190000,
         oldPrice: 220000,
-        images: ['https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=600'],
+        images: ['/img/bangmat.jpg'],
         description: 'Phấn phủ dạng bột khoáng mịn chiết xuất bột ngọc trai giúp giữ lớp trang điểm lâu trôi.',
         ingredients: 'Bột ngọc trai thiên nhiên, Silica khoáng, tinh bột ngô hữu cơ.',
         benefits: 'Kiềm dầu suốt 8 giờ, che lỗ chân lông to và tạo hiệu ứng da mịn màng, sáng khỏe.',
@@ -200,7 +196,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 210000,
         oldPrice: 250000,
-        images: ['https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?q=80&w=600'],
+        images: ['/img/daugoi.jpg'],
         description: 'Dầu gội thảo mộc truyền thống giúp phục hồi hư tổn và kích thích mọc tóc từ tinh dầu bưởi.',
         ingredients: 'Chiết xuất quả bồ kết cô đặc, tinh dầu vỏ bưởi da xanh, cỏ mần trầu, sả chanh.',
         benefits: 'Giảm gãy rụng tóc, sạch gàu ngứa, kích thích mọc tóc con và dưỡng tóc suôn mượt.',
@@ -214,7 +210,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 190000,
         oldPrice: 230000,
-        images: ['https://images.unsplash.com/photo-1519735797405-60298a10127e?q=80&w=600'],
+        images: ['/img/dauxa.jpg'],
         description: 'Dầu xả thảo dược thiên nhiên, giàu tinh dầu dưỡng giúp bảo vệ biểu bì tóc.',
         ingredients: 'Tinh dầu hương nhu, dầu argan, dầu olive, vitamin B5.',
         benefits: 'Dưỡng ẩm sâu cho ngọn tóc khô xơ, ngăn ngừa chẻ ngọn và giữ nếp tóc óng ả.',
@@ -228,7 +224,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 170000,
         oldPrice: 200000,
-        images: ['https://images.unsplash.com/photo-1607006342411-9a337c688540?q=80&w=600'],
+        images: ['/img/suatamhoatra.jpg'],
         description: 'Sữa tắm thảo mộc hương sen trắng dịu nhẹ giúp xua tan căng thẳng mệt mỏi.',
         ingredients: 'Chiết xuất cánh hoa sen trắng, tinh chất cám gạo, mật ong hoa nhãn.',
         benefits: 'Làm sạch tế bào chết nhẹ nhàng, dưỡng da cơ thể sáng mịn rạng rỡ và thư giãn tinh thần.',
@@ -242,7 +238,7 @@ const seedData = async () => {
         brand: 'Lá Xanh',
         price: 230000,
         oldPrice: 270000,
-        images: ['https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600'],
+        images: ['/img/duongambody.jpg'],
         description: 'Kem body dưỡng ẩm sâu cho làn da khô xơ và nứt nẻ từ nguồn bơ Shea thô.',
         ingredients: 'Bơ hạt mỡ (Shea Butter) 20%, chiết xuất lô hội, dầu hạnh nhân ngọt.',
         benefits: 'Cung cấp độ ẩm dồi dào, tái tạo tế bào da chết, làm đều màu các vùng da sạm.',
@@ -252,11 +248,23 @@ const seedData = async () => {
       },
     ];
 
+    const categoryMap = {
+      skincare: 'duong-da',
+      sunscreen: 'khac',
+      makeup: 'khac',
+      haircare: 'cham-soc-toc',
+      bodycare: 'duong-the',
+      other: 'khac'
+    };
+
     const seededProducts = [];
     for (const p of productsData) {
       const slug = generateSlug(p.name);
+      const mappedCategory = categoryMap[p.category] || p.category;
       const product = await Product.create({
         ...p,
+        image: p.images[0],
+        category: mappedCategory,
         slug,
       });
       seededProducts.push(product);

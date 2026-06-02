@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ý kiến khách hàng - Lá Xanh Cosmetics</title>
-   <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 
 <body>
@@ -48,7 +48,6 @@
                     <ul class="dropdown-menu home-dropdown">
                         <li><a href="index.html">Trang chủ</a></li>
                         <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
-                        <li><a href="thong-ke-doanh-thu.html">Thống kê doanh thu</a></li>
                     </ul>
                 </details>
             </li>
@@ -67,6 +66,7 @@
                 </li>
 
             <li><a href="khuyen-mai.html">Khuyến mại</a></li>
+            <li><a href="consultation.html">Tư vấn</a></li>
             <li><a href="don-hang.html">Đơn hàng</a></li>
             <li><a href="phan-hoi.html" class="active"> Ý kiến phản hồi</a></li>
 
@@ -304,6 +304,7 @@
         Lá Xanh Cosmetics. All rights reserved.
     </div>
 
+    <script src="/js/toast.js"></script>
     <script src="/js/main.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
@@ -365,7 +366,7 @@
                         grid.innerHTML = '';
                         // Chỉ hiển thị tối đa 3 phản hồi mới nhất ngoài trang chủ phản hồi
                         data.feedbacks.slice(0, 3).forEach(fb => {
-                            const starsStr = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                            const starsStr = `${fb.rating} ★`;
                             let replyText = '';
                             if (fb.status === 'replied' && fb.reply) {
                                 replyText = `<br><span style="font-size:11px;color:#27ae60;font-weight:bold;">🌿 Lá Xanh phản hồi:</span> <span style="font-size:11px;color:#666;font-style:italic;">"${fb.reply}"</span>`;

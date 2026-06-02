@@ -37,8 +37,9 @@
 
 .hotline {
     color: #ffcc33 !important;
-    font-size: 29px;
+    font-size: 24px;
     font-weight: 900;
+    white-space: nowrap;
 }
 
 .payments {
@@ -92,3 +93,67 @@
     font-size: 13px;
     animation: fadeUp 0.7s 0.34s ease both;
 }
+
+/* ==========================================================================
+   TAG-BASED NAVIGATION FOOTER STYLES (Set 2 pages)
+   ========================================================================== */
+footer {
+    margin-top: 40px;
+    padding: 45px 0 25px;
+    color: #f7f7f7;
+    background: #15171c;
+    width: 100%;
+}
+
+footer .footer-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+}
+
+footer .footer-col h4 {
+    color: #fff;
+    font-size: 16px;
+    margin-top: 0;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+footer .footer-col p {
+    color: #d7dbe3;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+footer .footer-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+footer .footer-col ul a {
+    color: #d7dbe3;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+footer .footer-col ul a:hover {
+    color: var(--primary);
+}
+
+footer .footer-bottom {
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding: 20px 22px 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    color: #c9ced8;
+    font-size: 13px;
+}
+

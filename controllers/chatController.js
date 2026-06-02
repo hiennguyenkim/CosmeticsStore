@@ -1,44 +1,73 @@
+const mongoose = require('mongoose');
 const Message = require('../models/Message');
 const User = require('../models/User');
 
 // Gửi tin nhắn chat hỗ trợ
 exports.sendMessage = async (req, res) => {
     try {
-        const { content, receiverId } = req.body;
-        const senderId = req.user._id;
+        const { content, receiverId, type, metadata, chatRoomId } = req.body;
+        const senderId = req.user ? req.user._id : null;
+        let senderRole = req.user ? req.user.role : 'guest';
+        let senderName = req.user ? req.user.name : 'Khách vãng lai';
 
         if (!content) {
             return res.status(400).json({ success: false, message: 'Nội dung tin nhắn không được để trống' });
         }
 
+        let resolvedChatRoomId = chatRoomId;
+        let resolvedType = type || 'chat';
+
+        if (senderRole === 'admin' || senderRole === 'staff') {
+            if (!resolvedChatRoomId) {
+                resolvedChatRoomId = receiverId ? receiverId.toString() : '';
+            }
+        } else if (senderRole === 'customer' || senderRole === 'user') {
+            senderRole = 'customer'; // normalise
+            resolvedChatRoomId = senderId.toString();
+        } else {
+            senderRole = 'guest';
+            if (metadata && metadata.contactName) {
+                senderName = metadata.contactName;
+            }
+            if (!resolvedChatRoomId) {
+                const guestKey = (metadata && (metadata.contactPhone || metadata.contactEmail)) || 'random_' + Math.random().toString(36).substring(2, 10);
+                resolvedChatRoomId = 'guest_' + guestKey;
+            }
+        }
+
         let targetReceiverId = receiverId;
 
         // Nếu người gửi là khách hàng thường (user), tự động chuyển tin nhắn cho nhân viên/admin
-        if (req.user.role === 'user') {
+        if (senderRole === 'customer' || senderRole === 'guest') {
             // Tìm tài khoản nhân viên hoặc admin đầu tiên
             const supportStaff = await User.findOne({ role: { $in: ['staff', 'admin'] } });
-            if (!supportStaff) {
-                return res.status(500).json({ success: false, message: 'Hiện tại không có nhân viên trực hỗ trợ' });
+            if (supportStaff) {
+                targetReceiverId = supportStaff._id;
             }
-            targetReceiverId = supportStaff._id;
         } else {
             // Nếu người gửi là Staff/Admin, bắt buộc phải có receiverId (khách hàng nhận)
-            if (!targetReceiverId) {
-                return res.status(400).json({ success: false, message: 'Vui lòng cung cấp ID khách hàng nhận tin nhắn' });
+            if (!targetReceiverId && resolvedChatRoomId && !resolvedChatRoomId.startsWith('guest_')) {
+                targetReceiverId = resolvedChatRoomId;
             }
         }
 
         const message = await Message.create({
+            chatRoomId: resolvedChatRoomId,
+            senderName,
+            senderRole,
             senderId,
             receiverId: targetReceiverId,
-            content
+            content,
+            type: resolvedType,
+            metadata,
+            isRead: false
         });
 
         // Tích hợp Socket.IO realtime
         const io = req.app.get('socketio');
         if (io) {
-            io.to(targetReceiverId.toString()).emit('receive_message', message);
-            io.to(senderId.toString()).emit('receive_message', message);
+            if (targetReceiverId) io.to(targetReceiverId.toString()).emit('receive_message', message);
+            if (senderId) io.to(senderId.toString()).emit('receive_message', message);
             io.to('staff_room').emit('receive_message', message);
         }
 
@@ -59,7 +88,7 @@ exports.getChatHistory = async (req, res) => {
         let customerId = req.params.userId;
 
         // Nếu là khách hàng thường, chỉ được phép xem lịch sử chat của chính mình
-        if (req.user.role === 'user') {
+        if (req.user.role === 'user' || req.user.role === 'customer') {
             customerId = currentUserId;
         } else {
             // Nhân viên/Admin xem lịch sử của khách hàng chỉ định
@@ -68,23 +97,30 @@ exports.getChatHistory = async (req, res) => {
             }
         }
 
-        // Tìm tất cả các tin nhắn qua lại giữa khách hàng đó và các tài khoản staff/admin
-        // Lấy danh sách ID của toàn bộ staff/admin
-        const staffList = await User.find({ role: { $in: ['staff', 'admin'] } }).select('_id');
-        const staffIds = staffList.map(s => s._id);
+        // Tìm tất cả các tin nhắn theo chatRoomId hoặc sender/receiver (tránh CastError khi ID là chuỗi không hợp lệ của khách vãng lai)
+        let query = {};
+        if (mongoose.isValidObjectId(customerId)) {
+            query = {
+                $or: [
+                    { chatRoomId: customerId.toString() },
+                    { senderId: customerId, receiverId: currentUserId },
+                    { senderId: currentUserId, receiverId: customerId }
+                ]
+            };
+        } else {
+            query = { chatRoomId: customerId.toString() };
+        }
 
-        const chatHistory = await Message.find({
-            $or: [
-                { senderId: customerId, receiverId: { $in: staffIds } },
-                { senderId: { $in: staffIds }, receiverId: customerId }
-            ]
-        }).sort({ createdAt: 1 }); // Xếp tin nhắn từ cũ đến mới để hiển thị dạng hội thoại
+        const chatHistory = await Message.find(query).sort({ createdAt: 1 });
 
-        // Đánh dấu đã đọc đối với các tin nhắn gửi đến người nhận hiện tại
-        await Message.updateMany(
-            { senderId: customerId, receiverId: currentUserId, isRead: false },
-            { isRead: true }
-        );
+        // Đánh dấu đã đọc đối với các tin nhắn gửi đến người nhận hiện tại (tránh CastError khi ID là chuỗi không hợp lệ)
+        let readQuery = {};
+        if (mongoose.isValidObjectId(customerId)) {
+            readQuery = { senderId: customerId, receiverId: currentUserId, isRead: false };
+        } else {
+            readQuery = { chatRoomId: customerId.toString(), senderId: null, isRead: false };
+        }
+        await Message.updateMany(readQuery, { isRead: true });
 
         res.status(200).json({
             success: true,
@@ -105,22 +141,29 @@ exports.getMessages = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Vui lòng cung cấp người cần xem hội thoại' });
         }
 
-        const messages = await Message.find({
-            $or: [
-                { senderId: currentUserId, receiverId: counterpartId },
-                { senderId: counterpartId, receiverId: currentUserId }
-            ]
-        }).sort({ createdAt: 1 });
+        let query = {};
+        let readQuery = {};
+        if (mongoose.isValidObjectId(counterpartId)) {
+            query = {
+                $or: [
+                    { chatRoomId: counterpartId },
+                    { senderId: currentUserId, receiverId: counterpartId },
+                    { senderId: counterpartId, receiverId: currentUserId }
+                ]
+            };
+            readQuery = { senderId: counterpartId, receiverId: currentUserId, isRead: false };
+        } else {
+            query = { chatRoomId: counterpartId };
+            readQuery = { chatRoomId: counterpartId, senderId: null, isRead: false };
+        }
 
-        await Message.updateMany(
-            { senderId: counterpartId, receiverId: currentUserId, isRead: false },
-            { isRead: true }
-        );
+        const messages = await Message.find(query).sort({ createdAt: 1 });
+        await Message.updateMany(readQuery, { isRead: true });
 
         return res.status(200).json(messages.map(msg => ({
             ...msg.toObject(),
-            senderId: msg.senderId.toString(),
-            receiverId: msg.receiverId.toString()
+            senderId: msg.senderId ? msg.senderId.toString() : null,
+            receiverId: msg.receiverId ? msg.receiverId.toString() : null
         })));
     } catch (error) {
         return res.status(500).json({ success: false, message: error.message });
@@ -147,10 +190,14 @@ exports.markMessagesRead = async (req, res) => {
             return res.status(400).json({ success: false, message: 'Vui lòng cung cấp người gửi cần đánh dấu đã đọc' });
         }
 
-        await Message.updateMany(
-            { senderId, receiverId: req.user._id, isRead: false },
-            { isRead: true }
-        );
+        let query = {};
+        if (mongoose.isValidObjectId(senderId)) {
+            query = { senderId, receiverId: req.user._id, isRead: false };
+        } else {
+            query = { chatRoomId: senderId, senderId: null, isRead: false };
+        }
+
+        await Message.updateMany(query, { isRead: true });
 
         return res.status(200).json({ success: true, message: 'Đã đánh dấu tin nhắn là đã đọc' });
     } catch (error) {
@@ -169,42 +216,58 @@ exports.getActiveChats = async (req, res) => {
         const activeChatsMap = {};
 
         messages.forEach(msg => {
-            if (!msg.senderId || !msg.receiverId) return;
+            let customerId = msg.chatRoomId;
+            let customerName = msg.senderName;
+            let customerEmail = '';
 
-            // Xác định ai là khách hàng (role = 'user') trong cuộc hội thoại
-            let customer = null;
-            if (msg.senderId.role === 'user') {
-                customer = msg.senderId;
-            } else if (msg.receiverId.role === 'user') {
-                customer = msg.receiverId;
+            // Xác định ai là khách hàng trong cuộc hội thoại
+            let customerUser = null;
+            if (msg.senderId && msg.senderId.role === 'user') {
+                customerUser = msg.senderId;
+            } else if (msg.receiverId && msg.receiverId.role === 'user') {
+                customerUser = msg.receiverId;
             }
 
-            if (customer && !activeChatsMap[customer._id]) {
-                activeChatsMap[customer._id] = {
+            if (customerUser) {
+                customerId = customerUser._id.toString();
+                customerName = customerUser.name;
+                customerEmail = customerUser.email;
+            }
+
+            if (!customerId) return;
+
+            if (!activeChatsMap[customerId]) {
+                activeChatsMap[customerId] = {
                     customer: {
-                        _id: customer._id,
-                        id: customer._id,
-                        name: customer.name,
-                        email: customer.email
+                        _id: customerId,
+                        id: customerId,
+                        name: customerName,
+                        email: customerEmail,
+                        isGuest: !customerUser
                     },
                     lastMessage: msg.content,
                     timestamp: msg.createdAt,
-                    unreadCount: 0 // Sẽ đếm số lượng tin nhắn chưa đọc bên dưới
+                    unreadCount: 0
                 };
             }
         });
 
-        // Đếm tin nhắn chưa đọc gửi từ khách hàng đến staff/admin
         const activeChats = Object.values(activeChatsMap);
         for (const chat of activeChats) {
-            const unreadCount = await Message.countDocuments({
-                senderId: chat.customer.id,
-                isRead: false
-            });
-            chat.unreadCount = unreadCount;
+            let unreadQuery = {};
+            if (mongoose.isValidObjectId(chat.customer.id)) {
+                unreadQuery = {
+                    $or: [
+                        { chatRoomId: chat.customer.id, isRead: false, senderRole: { $in: ['customer', 'guest', 'user'] } },
+                        { senderId: chat.customer.id, isRead: false }
+                    ]
+                };
+            } else {
+                unreadQuery = { chatRoomId: chat.customer.id, isRead: false, senderRole: { $in: ['customer', 'guest', 'user'] } };
+            }
+            chat.unreadCount = await Message.countDocuments(unreadQuery);
         }
 
-        // Sắp xếp các cuộc trò chuyện có tin nhắn mới nhất lên đầu
         activeChats.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 
         res.status(200).json({
@@ -225,22 +288,33 @@ exports.getConversations = async (req, res) => {
         const activeChatsMap = {};
 
         messages.forEach(msg => {
-            if (!msg.senderId || !msg.receiverId) return;
+            let customerId = msg.chatRoomId;
+            let customerName = msg.senderName;
+            let customerEmail = '';
 
-            let customer = null;
-            if (msg.senderId.role === 'user') {
-                customer = msg.senderId;
-            } else if (msg.receiverId.role === 'user') {
-                customer = msg.receiverId;
+            let customerUser = null;
+            if (msg.senderId && msg.senderId.role === 'user') {
+                customerUser = msg.senderId;
+            } else if (msg.receiverId && msg.receiverId.role === 'user') {
+                customerUser = msg.receiverId;
             }
 
-            if (customer && !activeChatsMap[customer._id]) {
-                activeChatsMap[customer._id] = {
+            if (customerUser) {
+                customerId = customerUser._id.toString();
+                customerName = customerUser.name;
+                customerEmail = customerUser.email;
+            }
+
+            if (!customerId) return;
+
+            if (!activeChatsMap[customerId]) {
+                activeChatsMap[customerId] = {
                     customer: {
-                        _id: customer._id,
-                        id: customer._id,
-                        name: customer.name,
-                        email: customer.email
+                        _id: customerId,
+                        id: customerId,
+                        name: customerName,
+                        email: customerEmail,
+                        isGuest: !customerUser
                     },
                     lastMessage: {
                         content: msg.content,
@@ -254,11 +328,18 @@ exports.getConversations = async (req, res) => {
 
         const conversations = Object.values(activeChatsMap);
         for (const conversation of conversations) {
-            conversation.unreadCount = await Message.countDocuments({
-                senderId: conversation.customer._id,
-                receiverId: req.user._id,
-                isRead: false
-            });
+            let unreadQuery = {};
+            if (mongoose.isValidObjectId(conversation.customer._id)) {
+                unreadQuery = {
+                    $or: [
+                        { chatRoomId: conversation.customer._id, isRead: false, senderRole: { $in: ['customer', 'guest', 'user'] } },
+                        { senderId: conversation.customer._id, receiverId: req.user._id, isRead: false }
+                    ]
+                };
+            } else {
+                unreadQuery = { chatRoomId: conversation.customer._id, isRead: false, senderRole: { $in: ['customer', 'guest', 'user'] } };
+            }
+            conversation.unreadCount = await Message.countDocuments(unreadQuery);
         }
 
         conversations.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));

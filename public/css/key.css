@@ -187,3 +187,13 @@ td:nth-child(2) {
     color: var(--muted);
     font-style: italic;
 }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+

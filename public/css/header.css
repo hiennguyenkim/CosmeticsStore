@@ -83,3 +83,111 @@ td:nth-child(2) {
     color: var(--muted);
     font-style: italic;
 }
+
+/* ==========================================================================
+   TAG-BASED NAVIGATION HEADER STYLES (Set 2 pages)
+   ========================================================================== */
+header {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(231, 233, 238, 0.9);
+    box-shadow: 0 8px 26px rgba(31, 41, 51, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    backdrop-filter: blur(12px);
+    padding: 14px 0;
+    width: 100%;
+}
+
+header .nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header .logo {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+header .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 24px;
+    margin: 0;
+    padding: 0;
+}
+
+header .nav-links a {
+    font-weight: 600;
+    color: var(--ink);
+    transition: color 0.2s;
+    font-size: 15px;
+}
+
+header .nav-links a:hover,
+header .nav-links a.active {
+    color: var(--primary);
+}
+
+header .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+header .nav-btn {
+    font-size: 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+header .cart-badge {
+    position: absolute;
+    top: -8px;
+    right: -10px;
+    background: #dc2626;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+header #auth-section {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header #auth-section .nav-btn {
+    font-size: 14px;
+    font-weight: bold;
+    color: #fff;
+    background: linear-gradient(135deg, var(--primary), #ff4b24);
+    padding: 8px 18px;
+    border-radius: 999px;
+    box-shadow: 0 8px 16px rgba(223, 11, 24, 0.15);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+header #auth-section .nav-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(223, 11, 24, 0.25);
+    filter: brightness(0.96);
+}
+
