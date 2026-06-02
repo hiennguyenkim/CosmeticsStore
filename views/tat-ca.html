@@ -28,6 +28,7 @@
         </form>
 <div class="login-header-btn">
     <a href="login.html" class="signin">Đăng nhập</a>
+            <a href="register.html" class="signup">Đăng ký</a>
     
     <div class="cart-icon" onclick="window.location.href='gio-hang.html'"> 
         🛒 <span id="cart-count">0</span>
@@ -40,28 +41,11 @@
     <nav class="menu">
         <ul>
 
-            <li class="dropdown">
-                <details class="home-menu">
-                    <summary>Trang chủ ▾</summary>
-
-                    <ul class="dropdown-menu home-dropdown">
-                        <li><a href="index.html">Trang chủ</a></li>
-                        <li><a href="gioi-thieu.html">Giới thiệu website</a></li>
-                    </ul>
-                </details>
-            </li>
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="gioi-thieu.html">Giới thiệu</a></li>
 
             <!-- MENU DANH MỤC -->
-            <li class="dropdown">
-                <a href="#products" class="active">Danh mục mỹ phẩm ▾</a>
-
-                <ul class="dropdown-menu">
-                    <li><a href="tat-ca.html" class="active-child">🌿 Tất cả sản phẩm</a></li>
-                    <li><a href="duong-da.html">🧴 Dưỡng da mặt</a></li>
-                    <li><a href="cham-soc-toc.html">💆 Chăm sóc tóc</a></li>
-                    <li><a href="duong-the.html">🧼 Dưỡng thể cơ thể</a></li>
-                </ul>
-            </li>
+            <li><a href="tat-ca.html" class="active">Danh mục sản phẩm</a></li>
 
             <li><a href="khuyen-mai.html">Khuyến mại</a></li>
             <li><a href="consultation.html">Tư vấn</a></li>
@@ -91,6 +75,39 @@
             <div class="section-title">
                 <span>🌸</span>
                 <h2>Sản phẩm nổi bật</h2>
+            </div>
+
+            <!-- BỘ LỌC SẢN PHẨM -->
+            <div class="filter-bar" style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 30px; padding: 15px; background: #f9f9f9; border-radius: 12px; border: 1px solid #eee; align-items: center;">
+                <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                    <label style="font-weight: bold; color: var(--primary-dark); font-size: 14px;">Danh mục:</label>
+                    <select id="category-filter" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; background: white; cursor: pointer; outline: none;">
+                        <option value="all">🌿 Tất cả sản phẩm</option>
+                        <option value="skincare">🧴 Chăm sóc da mặt</option>
+                        <option value="haircare">💆 Chăm sóc tóc</option>
+                        <option value="bodycare">🧼 Chăm sóc cơ thể</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group" style="display: flex; align-items: center; gap: 8px;">
+                    <label style="font-weight: bold; color: var(--primary-dark); font-size: 14px;">Khoảng giá:</label>
+                    <select id="price-filter" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; background: white; cursor: pointer; outline: none;">
+                        <option value="all">Tất cả các giá</option>
+                        <option value="under150">Dưới 150.000đ</option>
+                        <option value="150to300">150.000đ - 300.000đ</option>
+                        <option value="over300">Trên 300.000đ</option>
+                    </select>
+                </div>
+
+                <div class="filter-group" style="display: flex; align-items: center; gap: 8px; margin-left: auto;">
+                    <label style="font-weight: bold; color: var(--primary-dark); font-size: 14px;">Sắp xếp:</label>
+                    <select id="sort-filter" style="padding: 8px 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; background: white; cursor: pointer; outline: none;">
+                        <option value="newest">Mới nhất</option>
+                        <option value="price_asc">Giá tăng dần</option>
+                        <option value="price_desc">Giá giảm dần</option>
+                        <option value="bestseller">Đánh giá cao nhất</option>
+                    </select>
+                </div>
             </div>
 
             <div class="product-list">
@@ -277,49 +294,112 @@
 <script src="/js/main.js"></script>
 <script>
     document.addEventListener("DOMContentLoaded", async () => {
-        // Tải danh sách toàn bộ sản phẩm động từ MongoDB
-        try {
-            const res = await fetch('/api/products');
-            const data = await res.json();
-            if (data.success && data.products.length > 0) {
-                const listContainer = document.querySelector('.product-list');
+        // Elements
+        const categoryFilter = document.getElementById('category-filter');
+        const priceFilter = document.getElementById('price-filter');
+        const sortFilter = document.getElementById('sort-filter');
+        const listContainer = document.querySelector('.product-list');
+
+        // Check URL parameters for initial filters (e.g. from redirect)
+        const params = new URLSearchParams(window.location.search);
+        const searchQuery = params.get('search');
+        const categoryQuery = params.get('category');
+
+        if (categoryQuery && categoryFilter) {
+            categoryFilter.value = categoryQuery;
+        }
+
+        const fetchAndRenderProducts = async () => {
+            // Build request URL
+            let url = '/api/products?';
+            
+            // Search keyword
+            if (searchQuery) {
+                url += `&search=${encodeURIComponent(searchQuery)}`;
+            }
+
+            // Category filter
+            const selectedCat = categoryFilter.value;
+            if (selectedCat && selectedCat !== 'all') {
+                url += `&category=${selectedCat}`;
+            }
+
+            // Price filter
+            const selectedPrice = priceFilter.value;
+            if (selectedPrice === 'under150') {
+                url += '&maxPrice=150000';
+            } else if (selectedPrice === '150to300') {
+                url += '&minPrice=150000&maxPrice=300000';
+            } else if (selectedPrice === 'over300') {
+                url += '&minPrice=300000';
+            }
+
+            // Sort filter
+            const selectedSort = sortFilter.value;
+            if (selectedSort) {
+                url += `&sort=${selectedSort}`;
+            }
+
+            try {
+                if (listContainer) {
+                    listContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted); font-weight: bold;">Đang nạp sản phẩm... 🌿</div>';
+                }
+                
+                const res = await fetch(url);
+                const data = await res.json();
+                
                 if (listContainer) {
                     listContainer.innerHTML = '';
-                    data.products.forEach(p => {
-                        const discountHtml = p.oldPrice > p.price 
-                            ? `<div class="sale">-${Math.round((p.oldPrice - p.price)/p.oldPrice * 100)}%</div>` 
-                            : '';
-                        const priceStr = p.price.toLocaleString('vi-VN') + 'đ';
-                        const starsStr = '★'.repeat(p.stars) + '☆'.repeat(5 - p.stars);
-                        
-                        listContainer.innerHTML += `
-                            <article class="product-card" onclick="window.location.href='/chi-tiet-san-pham.html?id=${p._id}'" style="cursor: pointer;">
-                                <a href="/chi-tiet-san-pham.html?id=${p._id}" onclick="event.stopPropagation();">
-                                    <img src="${p.image}" alt="${p.name}">
-                                </a>
-                                ${discountHtml}
-                                <h3>
-                                    <a href="/chi-tiet-san-pham.html?id=${p._id}" onclick="event.stopPropagation();" style="text-decoration:none;color:inherit;">
-                                        ${p.name}
+                    if (data.success && data.products && data.products.length > 0) {
+                        data.products.forEach(p => {
+                            const discountHtml = p.oldPrice > p.price 
+                                ? `<div class="sale">-${Math.round((p.oldPrice - p.price)/p.oldPrice * 100)}%</div>` 
+                                : '';
+                            const priceStr = p.price.toLocaleString('vi-VN') + 'đ';
+                            const starsStr = '★'.repeat(p.stars) + '☆'.repeat(5 - p.stars);
+                            
+                            listContainer.innerHTML += `
+                                <article class="product-card" onclick="window.location.href='/chi-tiet-san-pham.html?id=${p._id}'" style="cursor: pointer;">
+                                    <a href="/chi-tiet-san-pham.html?id=${p._id}" onclick="event.stopPropagation();">
+                                        <img src="${p.image}" alt="${p.name}">
                                     </a>
-                                </h3>
-                                <p>${p.description || ''}</p>
-                                <div class="stars">
-                                    ${starsStr} <span>(${p.reviewCount || 0} đánh giá)</span>
-                                </div>
-                                <div class="price">${priceStr}</div>
-                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; width: 100%;">
-                                    <button onclick="event.stopPropagation(); quickAddToCart(event, '${p._id}', '${p.image}')" style="width: 100%; border: 1.5px solid var(--primary); padding: 8px; border-radius: 999px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 11px;">+ Giỏ hàng</button>
-                                    <button onclick="event.stopPropagation(); buyNowIndex(event, '${p._id}')" style="width: 100%; border: none; padding: 8px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: bold; cursor: pointer; font-size: 11px;">Mua ngay</button>
-                                </div>
-                            </article>
-                        `;
-                    });
+                                    ${discountHtml}
+                                    <h3>
+                                        <a href="/chi-tiet-san-pham.html?id=${p._id}" onclick="event.stopPropagation();" style="text-decoration:none;color:inherit;">
+                                            ${p.name}
+                                        </a>
+                                    </h3>
+                                    <p>${p.description || ''}</p>
+                                    <div class="stars">
+                                        ${starsStr} <span>(${p.reviewCount || 0} đánh giá)</span>
+                                    </div>
+                                    <div class="price">${priceStr}</div>
+                                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; width: 100%;">
+                                        <button onclick="event.stopPropagation(); quickAddToCart(event, '${p._id}', '${p.image}')" style="width: 100%; border: 1.5px solid var(--primary); padding: 8px; border-radius: 999px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; font-size: 11px;">+ Giỏ hàng</button>
+                                        <button onclick="event.stopPropagation(); buyNowIndex(event, '${p._id}')" style="width: 100%; border: none; padding: 8px; border-radius: 999px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; font-weight: bold; cursor: pointer; font-size: 11px;">Mua ngay</button>
+                                    </div>
+                                </article>
+                            `;
+                        });
+                    } else {
+                        listContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted); font-weight: bold;">Không tìm thấy sản phẩm nào phù hợp. 🌿</div>';
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi nạp sản phẩm động:", err);
+                if (listContainer) {
+                    listContainer.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: red; font-weight: bold;">Đã xảy ra lỗi kết nối máy chủ. Vui lòng thử lại sau. 🌿</div>';
                 }
             }
-        } catch (err) {
-            console.error("Lỗi nạp sản phẩm động:", err);
-        }
+        };
+
+        // Attach filter event listeners
+        categoryFilter.addEventListener('change', fetchAndRenderProducts);
+        priceFilter.addEventListener('change', fetchAndRenderProducts);
+        sortFilter.addEventListener('change', fetchAndRenderProducts);
+
+        // Initial Load
+        fetchAndRenderProducts();
     });
 </script>
 
@@ -327,7 +407,7 @@
     <nav class="mobile-bottom-nav">
         <ul>
             <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
-            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/tat-ca.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
             <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
             <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
         </ul>

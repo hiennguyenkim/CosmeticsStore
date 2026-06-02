@@ -49,6 +49,7 @@ const promotionRoutes = require('./routes/promotionRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const accountRoutes = require('./routes/accountRoutes');
 const wishlistRoutes = require('./routes/wishlistRoutes');
+const settingRoutes = require('./routes/settingRoutes');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/products', productRoutes);
@@ -59,6 +60,7 @@ app.use('/api/promotions', promotionRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/accounts', accountRoutes);
 app.use('/api/wishlist', wishlistRoutes);
+app.use('/api/settings', settingRoutes);
 
 // Đăng ký các Route Giao diện (Views)
 const viewRoutes = require('./routes/viewRoutes');
@@ -108,13 +110,77 @@ io.on('connection', (socket) => {
 // Make io accessible globally if needed
 app.set('socketio', io);
 
-connectDB().then(() => {
+const User = require('./models/User');
+
+const seedTestAccounts = async () => {
+    try {
+        const testAccounts = [
+            {
+                name: 'Quản trị viên Lá Xanh',
+                email: 'admin@laxanh.vn',
+                password: 'Admin@123',
+                phone: '0987654321',
+                address: '123 Đường Xanh, Quận 1, TP. HCM',
+                role: 'admin',
+                status: 'active',
+            },
+            {
+                name: 'Nhân viên Tư vấn',
+                email: 'staff@laxanh.vn',
+                password: 'Staff@123',
+                phone: '0901234567',
+                address: '456 Phố Lá, Quận Bình Thạnh, TP. HCM',
+                role: 'staff',
+                status: 'active',
+            },
+            {
+                name: 'Nguyễn Văn Khách',
+                email: 'khach@gmail.com',
+                password: 'User@123',
+                phone: '0912345678',
+                address: '789 Đường Hoa, Quận 3, TP. HCM',
+                role: 'user',
+                status: 'active',
+            }
+        ];
+
+        for (const account of testAccounts) {
+            const exists = await User.findOne({ email: account.email });
+            if (!exists) {
+                await User.create(account);
+                console.log(`[Auto-Seed] Created test account: ${account.email}`);
+            }
+        }
+    } catch (error) {
+        console.error('[Auto-Seed] Error seeding test accounts:', error);
+    }
+};
+
+const Setting = require('./models/Setting');
+const seedDefaultSettings = async () => {
+    try {
+        const exists = await Setting.findOne();
+        if (!exists) {
+            await Setting.create({});
+            console.log('[Auto-Seed] Created default system settings');
+        }
+    } catch (error) {
+        console.error('[Auto-Seed] Error seeding settings:', error);
+    }
+};
+
+connectDB().then(async () => {
+    await seedTestAccounts();
+    await seedDefaultSettings();
     server.listen(PORT, () => {
         console.log('==================================================');
-        console.log('LÁ XANH COSMETICS SERVER IS RUNNING ON PORT ' + PORT);
+        console.log('LÁ XANH COSMETICS SERVER IS RUNNING');
         console.log('Local Access URL: http://localhost:' + PORT);
-        console.log('Socket.IO is active');
-        console.log('Press Ctrl+C to terminate the server');
+        console.log('--------------------------------------------------');
+        console.log('TÀI KHOẢN DÙNG THỬ (TEST ACCOUNTS):');
+        console.log('1. Quản trị viên (Admin): admin@laxanh.vn / Admin@123');
+        console.log('2. Nhân viên (Staff):     staff@laxanh.vn / Staff@123');
+        console.log('3. Khách hàng (User):     khach@gmail.com / User@123');
         console.log('==================================================');
     });
 });

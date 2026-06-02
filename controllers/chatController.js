@@ -84,16 +84,23 @@ exports.sendMessage = async (req, res) => {
 // Lấy lịch sử chat hỗ trợ
 exports.getChatHistory = async (req, res) => {
     try {
-        const currentUserId = req.user._id;
+        const currentUserId = req.user ? req.user._id : null;
         let customerId = req.params.userId;
 
-        // Nếu là khách hàng thường, chỉ được phép xem lịch sử chat của chính mình
-        if (req.user.role === 'user' || req.user.role === 'customer') {
-            customerId = currentUserId;
+        if (req.user) {
+            // Nếu là khách hàng thường, chỉ được phép xem lịch sử chat của chính mình
+            if (req.user.role === 'user' || req.user.role === 'customer') {
+                customerId = currentUserId;
+            } else {
+                // Nhân viên/Admin xem lịch sử của khách hàng chỉ định
+                if (!customerId) {
+                    return res.status(400).json({ success: false, message: 'Vui lòng cung cấp ID khách hàng' });
+                }
+            }
         } else {
-            // Nhân viên/Admin xem lịch sử của khách hàng chỉ định
+            // Khách vãng lai (guest)
             if (!customerId) {
-                return res.status(400).json({ success: false, message: 'Vui lòng cung cấp ID khách hàng' });
+                return res.status(400).json({ success: false, message: 'Vui lòng cung cấp ID cuộc trò chuyện khách vãng lai' });
             }
         }
 
@@ -114,13 +121,15 @@ exports.getChatHistory = async (req, res) => {
         const chatHistory = await Message.find(query).sort({ createdAt: 1 });
 
         // Đánh dấu đã đọc đối với các tin nhắn gửi đến người nhận hiện tại (tránh CastError khi ID là chuỗi không hợp lệ)
-        let readQuery = {};
-        if (mongoose.isValidObjectId(customerId)) {
-            readQuery = { senderId: customerId, receiverId: currentUserId, isRead: false };
-        } else {
-            readQuery = { chatRoomId: customerId.toString(), senderId: null, isRead: false };
+        if (currentUserId) {
+            let readQuery = {};
+            if (mongoose.isValidObjectId(customerId)) {
+                readQuery = { senderId: customerId, receiverId: currentUserId, isRead: false };
+            } else {
+                readQuery = { chatRoomId: customerId.toString(), senderId: null, isRead: false };
+            }
+            await Message.updateMany(readQuery, { isRead: true });
         }
-        await Message.updateMany(readQuery, { isRead: true });
 
         res.status(200).json({
             success: true,
@@ -349,3 +358,24 @@ exports.getConversations = async (req, res) => {
         return res.status(500).json({ success: false, message: error.message });
     }
 };
+
+// Lấy danh sách yêu cầu tư vấn cho Admin
+exports.getAdminConsultations = async (req, res) => {
+    try {
+        const consultations = await Message.find({ type: 'skin_consult' }).sort({ createdAt: -1 });
+        return res.status(200).json({ success: true, consultations });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Lấy danh sách liên hệ cho Admin
+exports.getAdminContacts = async (req, res) => {
+    try {
+        const contacts = await Message.find({ type: 'contact' }).sort({ createdAt: -1 });
+        return res.status(200).json({ success: true, contacts });
+    } catch (error) {
+        return res.status(500).json({ success: false, message: error.message });
+    }
+};
+

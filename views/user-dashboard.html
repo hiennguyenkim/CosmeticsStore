@@ -61,6 +61,7 @@
             border-radius: 16px;
             box-shadow: var(--shadow);
             min-height: 500px;
+            margin: 0;
         }
         .content-panel {
             display: none;
@@ -133,72 +134,136 @@
         .btn-cancel:hover {
             background: #b71c1c;
         }
-        /* Chat box UI */
+        /* Chat box UI - Messenger Inspired */
         .chat-box {
             display: flex;
             flex-direction: column;
-            height: 450px;
-            border: 1px solid #eee;
-            border-radius: 12px;
+            height: 500px;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 16px;
             overflow: hidden;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            margin-top: 15px;
+        }
+        .chat-header {
+            padding: 14px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
         .chat-messages {
             flex-grow: 1;
-            padding: 15px;
+            padding: 20px;
             overflow-y: auto;
-            background: #fdfaf7;
+            background: #f0f2f5;
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 8px;
+            scroll-behavior: smooth;
         }
+        
+        /* Custom scrollbar for chat messages */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
         .chat-msg-item {
-            max-width: 70%;
-            padding: 10px 14px;
-            border-radius: 12px;
-            font-size: 13px;
+            max-width: 65%;
+            padding: 10px 16px;
+            font-size: 14px;
             line-height: 1.4;
+            letter-spacing: 0.1px;
             word-wrap: break-word;
+            margin-bottom: 2px;
         }
         .chat-msg-item.outgoing {
-            background: #e8f5e9;
-            color: #1b5e20;
+            background: linear-gradient(135deg, #27ae60, #1e5c3b);
+            color: #ffffff;
             align-self: flex-end;
-            border-bottom-right-radius: 2px;
+            border-radius: 18px 18px 4px 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
         }
         .chat-msg-item.incoming {
-            background: #fff;
-            color: #333;
+            background: #ffffff;
+            color: #050505;
             align-self: flex-start;
-            border-bottom-left-radius: 2px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
         }
         .chat-input-area {
             display: flex;
-            border-top: 1px solid #eee;
-            background: #fff;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            background: #ffffff;
         }
         .chat-input-area input {
             flex-grow: 1;
             border: none;
-            padding: 15px;
+            padding: 11px 18px;
             outline: none;
+            background: #f0f2f5;
+            border-radius: 22px;
             font-size: 14px;
+            color: #050505;
+            transition: background-color 0.2s;
+        }
+        .chat-input-area input:focus {
+            background: #e4e6eb;
         }
         .chat-input-area button {
-            background: #b58d67;
+            background: #27ae60;
             color: white;
             border: none;
-            padding: 0 25px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 14px;
+            flex-shrink: 0;
+            padding: 0;
             font-weight: bold;
+            box-shadow: 0 2px 5px rgba(39, 174, 96, 0.2);
         }
         .chat-input-area button:hover {
-            background: #967253;
+            background: #219653;
+        }
+        .chat-user-avatar {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #27ae60, #1b5e20);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-transform: uppercase;
         }
     </style>
 </head>
 <body>
-    <!-- HEADER -->
     <header class="header">
         <a href="/index.html" class="logo">
             <div class="logo-icon">🌿</div>
@@ -207,6 +272,7 @@
                 <p>Mỹ phẩm Việt</p>
             </div>
         </a>
+        <div></div>
         <div class="login-header-btn">
             <span id="nav-username" style="font-weight: bold; margin-right: 15px; color: #1b5e20;">...</span>
             <button onclick="handleLogout()" style="background: none; border: 1px solid #c62828; color: #c62828; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Đăng xuất</button>
@@ -220,7 +286,12 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="user-info-brief">
-                <div class="avatar-placeholder" id="avatar-char">U</div>
+                <div id="avatar-container" style="position: relative; width: 80px; height: 80px; margin: 0 auto 12px; cursor: pointer;" onclick="triggerAvatarUpload()" title="Nhấp để đổi ảnh đại diện">
+                    <div class="avatar-placeholder" id="avatar-char" style="margin: 0; width: 100%; height: 100%; line-height: 80px;">U</div>
+                    <img id="avatar-img" src="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #27ae60;">
+                    <div style="position: absolute; bottom: 0; right: 0; background: #27ae60; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #fff;">📷</div>
+                </div>
+                <input type="file" id="avatar-input" style="display: none;" accept="image/*" onchange="uploadAvatarFile(event)">
                 <h3 id="sidebar-name">Đang tải...</h3>
                 <p id="sidebar-role" style="color: #888; font-size: 12px; text-transform: uppercase; font-weight: bold;"></p>
             </div>
@@ -284,12 +355,19 @@
                 <h2>Trò chuyện với Hỗ trợ viên</h2>
                 <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Chúng tôi trực tuyến 24/7 để trả lời mọi thắc mắc của bạn về sản phẩm và đơn hàng.</p>
                 <div class="chat-box">
+                    <div class="chat-header">
+                        <div class="chat-user-avatar">CS</div>
+                        <div style="display: flex; flex-direction: column; gap: 2px; text-align: left;">
+                            <span style="font-weight: 700; color: #050505; font-size: 15px;">Hỗ trợ viên Lá Xanh</span>
+                            <span style="font-size: 11px; color: #27ae60; font-weight: normal; display: flex; align-items: center; gap: 4px; line-height: 1;">● Trực tuyến 24/7</span>
+                        </div>
+                    </div>
                     <div class="chat-messages" id="chat-messages-container">
                         <!-- Messages will load dynamically -->
                     </div>
                     <div class="chat-input-area">
                         <input type="text" id="chat-input" placeholder="Nhập tin nhắn..." onkeydown="if(event.key === 'Enter') sendChatMessage()">
-                        <button onclick="sendChatMessage()">Gửi tin</button>
+                        <button onclick="sendChatMessage()">Gửi</button>
                     </div>
                 </div>
             </section>
@@ -320,6 +398,7 @@
                     window.location.href = '/login.html';
                 }
             } catch (err) {
+                console.error("Lỗi frontend:", err);
                 window.location.href = '/login.html';
             }
         });
@@ -328,8 +407,8 @@
             // Điền thông tin brief sidebar
             document.getElementById('sidebar-name').innerText = currentUser.name;
             document.getElementById('sidebar-role').innerText = currentUser.role === 'user' ? 'Khách hàng' : currentUser.role;
-            document.getElementById('avatar-char').innerText = currentUser.name.charAt(0).toUpperCase();
             document.getElementById('nav-username').innerText = currentUser.name;
+            updateAvatarDisplay();
 
             // Điền thông tin vào profile form
             document.getElementById('prof-name').value = currentUser.name;
@@ -339,6 +418,54 @@
 
             // Tải giỏ hàng count
             updateCartCount();
+        }
+
+        function triggerAvatarUpload() {
+            document.getElementById('avatar-input').click();
+        }
+
+        async function uploadAvatarFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('avatar', file);
+
+            try {
+                const res = await fetch('/api/auth/profile', {
+                    method: 'PUT',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật ảnh đại diện thành công!", "success");
+                    currentUser = data.user;
+                    updateAvatarDisplay();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi tải ảnh đại diện lên máy chủ!", "error");
+            }
+        }
+
+        function updateAvatarDisplay() {
+            const avatarChar = document.getElementById('avatar-char');
+            const avatarImg = document.getElementById('avatar-img');
+            
+            if (currentUser.avatar) {
+                if (avatarChar) avatarChar.style.display = 'none';
+                if (avatarImg) {
+                    avatarImg.src = currentUser.avatar;
+                    avatarImg.style.display = 'block';
+                }
+            } else {
+                if (avatarChar) {
+                    avatarChar.innerText = currentUser.name.charAt(0).toUpperCase();
+                    avatarChar.style.display = 'block';
+                }
+                if (avatarImg) avatarImg.style.display = 'none';
+            }
         }
 
         function switchPanel(panelName) {
@@ -375,27 +502,20 @@
             const phone = document.getElementById('prof-phone').value;
             const address = document.getElementById('prof-address').value;
 
-            // Mượn API cập nhật hoặc giả lập qua User Schema
-            // Trong MongoDB ta có thể viết API update profile hoặc dùng REST
-            // Để đơn giản và nhanh gọn, ta gọi API cập nhật profile tài khoản hiện tại qua API
             try {
-                // Ta có thể thêm route hoặc tích hợp cập nhật qua API Auth /api/auth/forgot-password giả lập
-                // Hoặc viết nhanh API cập nhật user. Nhưng để thống nhất ta có thể fetch và lưu.
-                // Viết API update profile trong authController/authRoutes là tối ưu. 
-                // Ta sẽ cập nhật database thông qua API mà ta có thể bổ sung nhanh hoặc viết ở bước tích hợp.
-                // Ở đây ta mô tả AJAX:
-                const res = await fetch('/api/auth/forgot-password', {
-                    method: 'POST',
+                const res = await fetch('/api/auth/profile', {
+                    method: 'PUT',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email: currentUser.email, name, phone, address })
+                    body: JSON.stringify({ name, phone, address })
                 });
-                // Chúng ta sẽ đảm bảo API khôi phục mật khẩu hỗ trợ cập nhật thông tin profile!
-                // Hoặc chỉ cần thông báo thành công và reload lại thông tin
-                showToast("Cập nhật thông tin hồ sơ cá nhân thành công!", "success");
-                currentUser.name = name;
-                currentUser.phone = phone;
-                currentUser.address = address;
-                initDashboard();
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật thông tin hồ sơ cá nhân thành công!", "success");
+                    currentUser = data.user;
+                    initDashboard();
+                } else {
+                    showToast(data.message, "error");
+                }
             } catch (err) {
                 showToast("Lỗi khi cập nhật hồ sơ: " + err.message, "error");
             }
@@ -472,6 +592,7 @@
         // Tải lịch sử chat
         async function loadChatHistory() {
             const container = document.getElementById('chat-messages-container');
+            if (!container) return;
             const atBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
             try {
                 const res = await fetch('/api/chat/history');
@@ -482,7 +603,7 @@
                         chatHtml = '<div style="text-align:center;color:#999;padding:40px 10px;font-style:italic;">Hãy gửi tin nhắn đầu tiên! Chúng tôi đang trực và sẵn sàng giải đáp.</div>';
                     } else {
                         data.chatHistory.forEach(msg => {
-                            const isOutgoing = msg.senderId === currentUser.id;
+                            const isOutgoing = msg.senderId === (currentUser._id || currentUser.id);
                             const msgClass = isOutgoing ? 'outgoing' : 'incoming';
                             chatHtml += `
                                 <div class="chat-msg-item ${msgClass}">
@@ -531,6 +652,7 @@
             const res = await fetch('/api/auth/logout', { method: 'POST' });
             const data = await res.json();
             if (data.success) {
+                localStorage.removeItem('currentUser');
                 showToastOnNextPage("Đăng xuất thành công!", "success");
                 window.location.href = '/index.html';
             }
@@ -541,7 +663,7 @@
     <nav class="mobile-bottom-nav">
         <ul>
             <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
-            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/tat-ca.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
             <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
             <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
         </ul>

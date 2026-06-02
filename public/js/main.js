@@ -11,6 +11,7 @@ async function checkSessionAndSyncHeader() {
             globalUser = data.user;
             localStorage.setItem('currentUser', JSON.stringify(data.user));
             updateHeaderUI(data.user);
+            triggerChatWidgetInit();
         } else {
             localStorage.removeItem('currentUser');
             updateHeaderUI(null);
@@ -51,6 +52,7 @@ function updateHeaderUI(user) {
         } else {
             btnContainer.innerHTML = `
                 <a href="/login" class="signin">Đăng nhập</a>
+                <a href="/register" class="signup">Đăng ký</a>
                 <div class="cart-icon" onclick="window.location.href='/cart'" style="margin-left: 12px; cursor: pointer; position: relative;"> 
                     🛒 <span id="cart-count">${cartCount}</span>
                 </div>
@@ -72,7 +74,8 @@ function updateHeaderUI(user) {
             `;
         } else {
             authSection.innerHTML = `
-                <a href="/login" class="nav-btn" style="font-weight: 600;">Đăng nhập</a>
+                <a href="/login" class="nav-btn" style="font-weight: 600; margin-right: 10px;">Đăng nhập</a>
+                <a href="/register" class="nav-btn" style="font-weight: 600;">Đăng ký</a>
             `;
         }
     }
@@ -133,20 +136,29 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
+    // Load dynamic settings
+    loadSystemSettings();
+
     // Sync session on load
-    if (!window.location.pathname.includes('-dashboard.html')) {
+    const isDashboardPage = window.location.pathname.includes('dashboard') || window.location.pathname.includes('thong-ke');
+    if (!isDashboardPage) {
         checkSessionAndSyncHeader();
     }
 
     // Wire up header search forms
+    const params = new URLSearchParams(window.location.search);
+    const searchQuery = params.get('search');
     const searchForms = document.querySelectorAll('.search-box');
     searchForms.forEach(form => {
+        const input = form.querySelector('input[type="search"]') || form.querySelector('input[type="text"]');
+        if (input && searchQuery) {
+            input.value = searchQuery;
+        }
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const input = form.querySelector('input[type="search"]') || form.querySelector('input[type="text"]');
             if (input) {
                 const query = input.value.trim();
-                window.location.href = `/products?search=${encodeURIComponent(query)}`;
+                window.location.href = `/tat-ca.html?search=${encodeURIComponent(query)}`;
             }
         });
     });
@@ -209,6 +221,42 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
+
+    // Dynamically load Socket.io and Chat Widget if they are not admin/staff dashboards
+    const pathname = window.location.pathname;
+    const isDashboard = pathname.includes('dashboard') || pathname.includes('thong-ke');
+    if (!isDashboard) {
+        // Load chat.css
+        if (!document.querySelector('link[href="/css/chat.css"]')) {
+            const link = document.createElement('link');
+            link.rel = 'stylesheet';
+            link.href = '/css/chat.css';
+            document.head.appendChild(link);
+        }
+
+        // Script loading helper
+        const loadScript = (src) => {
+            return new Promise((resolve, reject) => {
+                if (document.querySelector(`script[src="${src}"]`)) {
+                    resolve();
+                    return;
+                }
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = resolve;
+                script.onerror = reject;
+                document.body.appendChild(script);
+            });
+        };
+
+        // Load socket.io and then chat.js
+        loadScript('/socket.io/socket.io.js')
+            .then(() => loadScript('/js/chat.js'))
+            .then(() => {
+                triggerChatWidgetInit();
+            })
+            .catch(err => console.error("Error loading chat widget dependencies:", err));
+    }
 });
 
 // Helper for formatting prices globally
@@ -324,4 +372,155 @@ async function quickAddToCart(event, productId, imgSrc) {
 // Fallback legacy handler
 async function addProductToCart(productId, productName) {
     await quickAddToCart(null, productId, null);
+}
+
+// ==========================================================================
+// DYNAMIC SETTINGS & FOOTER LOGIC
+// ==========================================================================
+async function loadSystemSettings() {
+    try {
+        const res = await fetch('/api/settings');
+        const data = await res.json();
+        if (data.success && data.settings) {
+            updateDynamicElements(data.settings);
+        }
+    } catch (e) {
+        console.error("Lỗi tải cài đặt hệ thống:", e);
+    }
+}
+
+function updateDynamicElements(settings) {
+    // 1. Update logo
+    const logoEl = document.querySelector('.logo');
+    if (logoEl) {
+        const iconEl = logoEl.querySelector('.logo-icon');
+        const textH1 = logoEl.querySelector('h1');
+        const textP = logoEl.querySelector('p');
+        if (iconEl) iconEl.innerText = settings.logoIcon || '🌿';
+        if (textH1) {
+            const parts = (settings.logoText || 'LÁ XANH').split(' ');
+            if (parts.length >= 2) {
+                textH1.innerHTML = `${parts[0]}<span>${parts.slice(1).join(' ')}</span>`;
+            } else {
+                textH1.innerHTML = settings.logoText || 'LÁ XANH';
+            }
+        }
+        if (textP) textP.innerText = settings.logoSubtext || 'Mỹ phẩm Việt';
+        if (!iconEl && !textH1 && !textP) {
+            logoEl.innerText = `${settings.logoIcon || '🌿'} ${settings.logoText || 'LÁ XANH'}`;
+        }
+    }
+
+    // 2. Update footer
+    const footerEl = document.querySelector('.footer');
+    if (footerEl) {
+        const paymentsArray = Array.isArray(settings.payments) ? settings.payments : (settings.payments || '').split(',').map(s => s.trim()).filter(Boolean);
+        const paymentsHtml = paymentsArray.map(p => `<span>${p}</span>`).join('\n');
+
+        footerEl.innerHTML = `
+            <section>
+                <h3>Thông tin cửa hàng</h3>
+                <p>📍 ${settings.address || ''}</p>
+                <p>👤 Chủ cửa hàng: ${settings.owner || ''}</p>
+                <p>✉️ ${settings.email || ''}</p>
+                <p>🕘 ${settings.workingHours || ''}</p>
+            </section>
+
+            <section>
+                <h3>Hotline</h3>
+                <p class="hotline">${settings.hotline || ''}</p>
+                <p>Hỗ trợ khách hàng 24/7</p>
+            </section>
+
+            <section>
+                <h3>Hình thức thanh toán</h3>
+                <div class="payments">
+                    ${paymentsHtml}
+                </div>
+            </section>
+
+            <section>
+                <h3>Fanpage</h3>
+                <div class="fanpage">
+                    <strong>${settings.fanpageName || ''}</strong>
+                    <p>${settings.fanpageLikes || ''}</p>
+                    <button>Thích trang</button>
+                </div>
+            </section>
+
+            <section>
+                <h3>Google Map</h3>
+                <iframe
+                    title="Google Map"
+                    src="${settings.mapUrl || ''}"
+                    loading="lazy">
+                </iframe>
+            </section>
+        `;
+
+        // Re-bind Fanpage button action
+        const fanpageBtn = footerEl.querySelector('.fanpage button');
+        if (fanpageBtn) {
+            const originalText = fanpageBtn.innerText.trim();
+            const isActionDone = localStorage.getItem('fanpage_action_done') === 'true';
+
+            const updateUI = (active) => {
+                const countP = footerEl.querySelector('.fanpage p');
+                if (active) {
+                    fanpageBtn.innerHTML = '✓ Đã thích';
+                    fanpageBtn.style.background = '#125834';
+                    fanpageBtn.style.color = '#fff';
+                    fanpageBtn.style.border = 'none';
+                    if (countP) {
+                        countP.innerText = 'Đã thích trang';
+                    }
+                } else {
+                    fanpageBtn.innerHTML = originalText;
+                    fanpageBtn.style.background = '';
+                    fanpageBtn.style.color = '';
+                    fanpageBtn.style.border = '';
+                    if (countP) {
+                        countP.innerText = settings.fanpageLikes || '250K lượt thích';
+                    }
+                }
+            };
+
+            if (isActionDone) {
+                updateUI(true);
+            }
+
+            fanpageBtn.addEventListener('click', () => {
+                const currentState = localStorage.getItem('fanpage_action_done') === 'true';
+                const newState = !currentState;
+                localStorage.setItem('fanpage_action_done', newState ? 'true' : 'false');
+                updateUI(newState);
+
+                if (newState) {
+                    if (typeof showToast === 'function') {
+                        showToast('Cảm ơn bạn đã thích trang Fanpage của chúng tôi! 💚', 'success');
+                    }
+                } else {
+                    if (typeof showToast === 'function') {
+                        showToast('Đã bỏ thích/theo dõi Fanpage.', 'info');
+                    }
+                }
+            });
+        }
+    }
+
+    // 3. Update copyright
+    const copyrightEl = document.querySelector('.copyright');
+    if (copyrightEl) {
+        copyrightEl.innerText = `${settings.logoText || 'Lá Xanh'} Cosmetics. All rights reserved.`;
+    }
+}
+
+function triggerChatWidgetInit() {
+    const pathname = window.location.pathname;
+    const isDashboard = pathname.includes('dashboard') || pathname.includes('thong-ke');
+    if (isDashboard) return;
+
+    if (typeof initChatWidget === 'function') {
+        initChatWidget();
+    }
 }

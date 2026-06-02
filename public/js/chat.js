@@ -63,11 +63,21 @@ function setupChatListeners() {
     const text = input.value.trim();
     if (!text) return;
 
+    const payload = { content: text };
+    const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUserObj) {
+      const guestRoomId = localStorage.getItem('guestChatRoomId');
+      if (guestRoomId) {
+        payload.chatRoomId = guestRoomId;
+        payload.metadata = { contactName: 'Khách vãng lai' };
+      }
+    }
+
     try {
       const res = await fetch('/api/chat/send', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ content: text }),
+        body: JSON.stringify(payload),
       });
       
       if (res.ok) {
@@ -83,8 +93,16 @@ function setupChatListeners() {
 let chatSocket = null;
 
 function startChatSession() {
-  const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
-  if (!currentUserObj) return;
+  let currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+  let currentUserId = currentUserObj ? (currentUserObj.id || currentUserObj._id) : null;
+  if (!currentUserObj) {
+    let guestRoomId = localStorage.getItem('guestChatRoomId');
+    if (!guestRoomId) {
+      guestRoomId = 'guest_' + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem('guestChatRoomId', guestRoomId);
+    }
+    currentUserId = guestRoomId;
+  }
 
   // Lấy tin nhắn lần đầu
   checkUnreadMessages();
@@ -92,14 +110,13 @@ function startChatSession() {
   // Khởi tạo Socket.IO
   if (typeof io !== 'undefined') {
     chatSocket = io();
-    chatSocket.emit('join_room', currentUserObj.id || currentUserObj._id);
+    chatSocket.emit('join_room', currentUserId);
 
     chatSocket.on('receive_message', (msg) => {
       if (isChatOpen) {
         fetchChatHistory();
       } else {
         checkUnreadMessages();
-        // Optional: show a small toast for new message
         showToast('Bạn có tin nhắn mới', 'info');
       }
     });
@@ -117,7 +134,15 @@ function startChatSession() {
 
 async function fetchChatHistory() {
   try {
-    const res = await fetch('/api/chat/history');
+    let url = '/api/chat/history';
+    const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+    if (!currentUserObj) {
+      const guestRoomId = localStorage.getItem('guestChatRoomId');
+      if (guestRoomId) {
+        url = `/api/chat/history/${guestRoomId}`;
+      }
+    }
+    const res = await fetch(url);
     if (res.ok) {
       const data = await res.json();
       renderChatHistory(data.chatHistory || []);
@@ -142,10 +167,14 @@ function renderChatHistory(messages) {
 
   const scrollAtBottom = container.scrollHeight - container.scrollTop <= container.clientHeight + 10;
 
-  const currentUserObj = JSON.parse(localStorage.getItem('currentUser')) || { id: null };
+  const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+  let currentUserId = currentUserObj ? (currentUserObj.id || currentUserObj._id) : null;
+  if (!currentUserObj) {
+    currentUserId = localStorage.getItem('guestChatRoomId');
+  }
 
   container.innerHTML = messages.map(msg => {
-    const sideClass = msg.senderId === currentUserObj.id || msg.senderId === currentUserObj._id ? 'sent' : 'received';
+    const sideClass = msg.senderId === currentUserId || msg.chatRoomId === currentUserId || (msg.senderRole === 'guest' && currentUserId && currentUserId.startsWith('guest_')) ? 'sent' : 'received';
     const dateStr = new Date(msg.createdAt).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
     
     return `
@@ -163,12 +192,19 @@ function renderChatHistory(messages) {
 
 async function checkUnreadMessages() {
   try {
-    const res = await fetch('/api/chat/history');
+    let url = '/api/chat/history';
+    const currentUserObj = JSON.parse(localStorage.getItem('currentUser'));
+    let currentUserId = currentUserObj ? (currentUserObj.id || currentUserObj._id) : null;
+    if (!currentUserObj) {
+      const guestRoomId = localStorage.getItem('guestChatRoomId');
+      if (guestRoomId) {
+        url = `/api/chat/history/${guestRoomId}`;
+        currentUserId = guestRoomId;
+      }
+    }
+    const res = await fetch(url);
     if (res.ok) {
       const data = await res.json();
-      const currentUserObj = JSON.parse(localStorage.getItem('currentUser')) || { id: null };
-      const currentUserId = currentUserObj.id || currentUserObj._id;
-      
       const unread = (data.chatHistory || []).filter(m => m.receiverId === currentUserId && !m.isRead).length;
       
       const badge = document.getElementById('chat-unread-badge');

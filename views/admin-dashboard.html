@@ -62,6 +62,7 @@
             border-radius: 16px;
             box-shadow: var(--shadow);
             min-height: 600px;
+            margin: 0;
         }
         .content-panel {
             display: none;
@@ -187,11 +188,220 @@
             font-size: 12px;
             color: #95a5a6;
         }
+
+        /* Admin Chat Console Styles - Messenger Inspired */
+        .chat-console {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            height: 550px;
+            border: 1px solid rgba(0,0,0,0.08);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 15px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+        }
+        .chat-users-list {
+            background: #f5f6f7;
+            border-right: 1px solid rgba(0,0,0,0.05);
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar for chat list and message window */
+        .chat-users-list::-webkit-scrollbar,
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-users-list::-webkit-scrollbar-track,
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-users-list::-webkit-scrollbar-thumb,
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+        }
+        .chat-users-list::-webkit-scrollbar-thumb:hover,
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .chat-user-item {
+            padding: 12px 16px;
+            margin: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #27ae60, #1b5e20);
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+        .chat-user-info {
+            flex-grow: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .chat-user-item:hover {
+            background: rgba(0, 0, 0, 0.04);
+        }
+        .chat-user-item.active {
+            background: #e8f5e9;
+        }
+        .unread-badge {
+            background: #e63946;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 99px;
+            min-width: 16px;
+            height: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .chat-area {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+        }
+        .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            background: #ffffff;
+            font-weight: 700;
+            font-size: 15px;
+            color: #050505;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .chat-messages {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f0f2f5;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            scroll-behavior: smooth;
+        }
+        .chat-msg-item {
+            max-width: 65%;
+            padding: 10px 16px;
+            font-size: 14px;
+            line-height: 1.4;
+            letter-spacing: 0.1px;
+            word-wrap: break-word;
+            margin-bottom: 2px;
+        }
+        .chat-msg-item.outgoing {
+            background: linear-gradient(135deg, #27ae60, #1e5c3b);
+            color: #ffffff;
+            align-self: flex-end;
+            border-radius: 18px 18px 4px 18px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .chat-msg-item.incoming {
+            background: #ffffff;
+            color: #050505;
+            align-self: flex-start;
+            border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .chat-input-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 20px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            background: #ffffff;
+        }
+        .chat-input-area input {
+            flex-grow: 1;
+            border: none;
+            padding: 11px 18px;
+            outline: none;
+            background: #f0f2f5;
+            border-radius: 22px;
+            font-size: 14px;
+            color: #050505;
+            transition: background-color 0.2s;
+        }
+        .chat-input-area input:focus {
+            background: #e4e6eb;
+        }
+        .chat-input-area button {
+            background: #27ae60;
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            flex-shrink: 0;
+            padding: 0;
+            box-shadow: 0 2px 5px rgba(39, 174, 96, 0.2);
+        }
+
+        /* Sub-tab styling for Message Center */
+        .sub-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #f4f6f8;
+            padding-bottom: 10px;
+        }
+        .sub-tab-btn {
+            background: #f4f6f8;
+            color: #555;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+        .sub-tab-btn:hover, .sub-tab-btn.active {
+            background: #2c3e50;
+            color: white;
+        }
+        .sub-panel {
+            display: none;
+        }
+        .sub-panel.active {
+            display: block;
+        }
     </style>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <!-- HEADER -->
     <header class="header">
         <a href="/index.html" class="logo">
             <div class="logo-icon">🌿</div>
@@ -200,6 +410,7 @@
                 <p>Mỹ phẩm Việt</p>
             </div>
         </a>
+        <div></div>
         <div class="login-header-btn">
             <span id="nav-username" style="font-weight: bold; margin-right: 15px; color: #e67e22;">Quản trị viên</span>
             <button onclick="handleLogout()" style="background: none; border: 1px solid #fff; color: #fff; background-color: #c62828; padding: 6px 12px; border-radius: 4px; cursor: pointer;">Đăng xuất</button>
@@ -210,7 +421,12 @@
         <!-- Sidebar -->
         <aside class="sidebar">
             <div class="user-info-brief">
-                <div class="avatar-placeholder" id="avatar-char">A</div>
+                <div id="avatar-container" style="position: relative; width: 85px; height: 85px; margin: 0 auto 12px; cursor: pointer;" onclick="triggerAvatarUpload()" title="Nhấp để đổi ảnh đại diện">
+                    <div class="avatar-placeholder" id="avatar-char" style="margin: 0; width: 100%; height: 100%; line-height: 85px;">A</div>
+                    <img id="avatar-img" src="" style="display: none; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 2px solid #f1c40f;">
+                    <div style="position: absolute; bottom: 0; right: 0; background: #e67e22; color: #fff; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid #fff;">📷</div>
+                </div>
+                <input type="file" id="avatar-input" style="display: none;" accept="image/*" onchange="uploadAvatarFile(event)">
                 <h3 id="sidebar-name">Đang tải...</h3>
                 <p style="color: #f1c40f; font-size: 11px; text-transform: uppercase; font-weight: bold; letter-spacing: 1px;">Quản trị hệ thống</p>
             </div>
@@ -218,7 +434,10 @@
                 <li class="active" onclick="switchPanel('stats')">📊 Thống kê doanh số</li>
                 <li onclick="switchPanel('accounts')">👥 Quản lý tài khoản</li>
                 <li onclick="switchPanel('products')">🧴 Quản lý sản phẩm</li>
+                <li onclick="switchPanel('inventory')">🏺 Quản lý tồn kho</li>
                 <li onclick="switchPanel('promos')">🎟️ Quản lý khuyến mãi</li>
+                <li onclick="switchPanel('messages')">💬 Quản lý tin nhắn</li>
+                <li onclick="switchPanel('settings')">⚙️ Cài đặt hệ thống</li>
             </ul>
         </aside>
 
@@ -246,7 +465,19 @@
                 </div>
 
                 <div style="background: #fff; padding: 20px; border-radius: 12px; border: 1px solid #eee; margin-top: 30px; box-shadow: var(--shadow-sm);">
-                    <h3 style="margin-top: 0;">Biểu đồ tăng trưởng doanh thu</h3>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; flex-wrap: wrap; gap: 10px;">
+                        <h3 style="margin: 0; font-size: 16px;">Biểu đồ tăng trưởng doanh thu</h3>
+                        <div>
+                            <label style="font-weight: bold; color: #2c3e50; font-size: 14px; margin-right: 8px;">Lọc thời gian:</label>
+                            <select id="chart-time-filter" style="padding: 6px 12px; border-radius: 6px; border: 1px solid #ccc; font-family: inherit; font-size: 14px; background: white; cursor: pointer; outline: none;">
+                                <option value="all">Tất cả thời gian</option>
+                                <option value="7days">7 ngày qua</option>
+                                <option value="30days">30 ngày qua</option>
+                                <option value="thisMonth">Tháng này</option>
+                                <option value="lastMonth">Tháng trước</option>
+                            </select>
+                        </div>
+                    </div>
                     <canvas id="revenueChart" style="max-height: 400px;"></canvas>
                 </div>
 
@@ -374,6 +605,29 @@
                 </div>
             </section>
 
+            <!-- INVENTORY PANEL -->
+            <section id="panel-inventory" class="content-panel">
+                <h2>Quản lý kho tồn sản phẩm</h2>
+                <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Cập nhật nhanh lượng hàng có sẵn để tránh tình trạng quá số lượng đặt hàng cho phép.</p>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Hình ảnh</th>
+                                <th>Tên sản phẩm</th>
+                                <th>Danh mục</th>
+                                <th>Đơn giá</th>
+                                <th>Lượng tồn hiện tại</th>
+                                <th>Cập nhật kho</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list">
+                            <!-- Loaded dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
             <!-- PROMOTIONS PANEL -->
             <section id="panel-promos" class="content-panel">
                 <h2>Quản lý mã giảm giá khuyến mãi</h2>
@@ -422,6 +676,186 @@
                     </table>
                 </div>
             </section>
+
+            <!-- MESSAGES PANEL -->
+            <section id="panel-messages" class="content-panel">
+                <h2>Quản lý Tin nhắn & Hỗ trợ Khách hàng</h2>
+                
+                <div class="sub-tabs">
+                    <button id="sub-tab-chat" class="sub-tab-btn active" onclick="switchMessageSubTab('chat')">💬 Hỗ trợ trực tuyến</button>
+                    <button id="sub-tab-consultations" class="sub-tab-btn" onclick="switchMessageSubTab('consultations')">🌿 Yêu cầu Tư vấn</button>
+                    <button id="sub-tab-feedbacks" class="sub-tab-btn" onclick="switchMessageSubTab('feedbacks')">⭐ Phản hồi ý kiến</button>
+                    <button id="sub-tab-contacts" class="sub-tab-btn" onclick="switchMessageSubTab('contacts')">✉️ Liên hệ & Góp ý</button>
+                </div>
+
+                <!-- 1. Sub-panel: Online Support Chat -->
+                <div id="sub-panel-chat" class="sub-panel active">
+                    <div class="chat-console">
+                        <div class="chat-users-list" id="chat-users-container">
+                            <div style="text-align:center;color:#999;padding:30px;font-style:italic;">Đang tải hội thoại...</div>
+                        </div>
+                        <div class="chat-area">
+                            <div class="chat-header" id="active-chat-username">Vui lòng chọn một khách hàng để hỗ trợ</div>
+                            <div class="chat-messages" id="chat-messages-container">
+                                <div style="text-align: center; color: #aaa; margin-top: 150px; font-style: italic;">Chọn hội thoại từ danh sách bên trái</div>
+                            </div>
+                            <div class="chat-input-area">
+                                <input type="text" id="chat-input" placeholder="Nhập tin nhắn hỗ trợ..." disabled onkeydown="if(event.key === 'Enter') sendAdminChatMessage()">
+                                <button id="chat-send-btn" disabled onclick="sendAdminChatMessage()">Gửi hỗ trợ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Sub-panel: Consultations -->
+                <div id="sub-panel-consultations" class="sub-panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Khách hàng</th>
+                                    <th>Phân loại</th>
+                                    <th>Tình trạng da / Yêu cầu</th>
+                                    <th>Nguyên nhân / Mục tiêu</th>
+                                    <th>Ngân sách</th>
+                                    <th>Mô tả thêm</th>
+                                    <th>Ngày gửi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="consultations-list">
+                                <tr><td colspan="7" style="text-align:center;padding:20px;">Đang tải yêu cầu tư vấn...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3. Sub-panel: Feedbacks -->
+                <div id="sub-panel-feedbacks" class="sub-panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Khách hàng</th>
+                                    <th>Đánh giá</th>
+                                    <th>Nội dung</th>
+                                    <th>Trả lời phản hồi</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="feedbacks-list">
+                                <tr><td colspan="5" style="text-align:center;padding:20px;">Đang tải phản hồi...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 4. Sub-panel: Contacts -->
+                <div id="sub-panel-contacts" class="sub-panel">
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Họ và tên</th>
+                                    <th>Email</th>
+                                    <th>Số điện thoại</th>
+                                    <th>Nội dung</th>
+                                    <th>Ngày gửi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contacts-list">
+                                <tr><td colspan="5" style="text-align:center;padding:20px;">Đang tải liên hệ...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS PANEL -->
+            <section id="panel-settings" class="content-panel">
+                <h2>Cài đặt hệ thống</h2>
+                <p style="color: #666; font-size: 13px; margin-bottom: 20px;">Quản lý logo, thông tin chân trang (footer), địa chỉ, hotline, liên kết mạng xã hội và Google Maps.</p>
+
+                <form id="system-settings-form" onsubmit="saveSystemSettings(event)">
+                    <h3 style="border-bottom: 1px solid #eee; padding-bottom: 8px; margin-top: 25px; color: #2c3e50;">1. Cấu hình Logo</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tên Logo hiển thị *</label>
+                            <input type="text" id="setting-logoText" required placeholder="Ví dụ: LÁ XANH">
+                        </div>
+                        <div class="form-group">
+                            <label>Khẩu hiệu / Subtext</label>
+                            <input type="text" id="setting-logoSubtext" placeholder="Ví dụ: Mỹ phẩm Việt">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Biểu tượng Logo (Emoji hoặc Ký tự)</label>
+                            <input type="text" id="setting-logoIcon" placeholder="Ví dụ: 🌿">
+                        </div>
+                        <div class="form-group">
+                            <!-- Empty for row alignment -->
+                        </div>
+                    </div>
+
+                    <h3 style="border-bottom: 1px solid #eee; padding-bottom: 8px; margin-top: 25px; color: #2c3e50;">2. Thông tin liên hệ & Chân trang</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Địa chỉ cửa hàng *</label>
+                            <input type="text" id="setting-address" required placeholder="Nhập địa chỉ đầy đủ">
+                        </div>
+                        <div class="form-group">
+                            <label>Chủ cửa hàng *</label>
+                            <input type="text" id="setting-owner" required placeholder="Nhập tên chủ sở hữu">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Email liên hệ *</label>
+                            <input type="email" id="setting-email" required placeholder="Nhập địa chỉ email">
+                        </div>
+                        <div class="form-group">
+                            <label>Số điện thoại Hotline *</label>
+                            <input type="text" id="setting-hotline" required placeholder="Ví dụ: 0336 332 232">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Giờ hoạt động *</label>
+                            <input type="text" id="setting-workingHours" required placeholder="Ví dụ: 08:00 - 22:00 mỗi ngày">
+                        </div>
+                        <div class="form-group">
+                            <label>Hình thức thanh toán (Cách nhau bằng dấu phẩy) *</label>
+                            <input type="text" id="setting-payments" required placeholder="Ví dụ: VISA, MasterCard, Momo, ZaloPay, VNPay">
+                        </div>
+                    </div>
+
+                    <h3 style="border-bottom: 1px solid #eee; padding-bottom: 8px; margin-top: 25px; color: #2c3e50;">3. Fanpage & Bản đồ</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tên Fanpage Facebook *</label>
+                            <input type="text" id="setting-fanpageName" required placeholder="Ví dụ: Lá Xanh Cosmetics">
+                        </div>
+                        <div class="form-group">
+                            <label>Số lượt thích Fanpage hiển thị *</label>
+                            <input type="text" id="setting-fanpageLikes" required placeholder="Ví dụ: 250K lượt thích">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Đường dẫn Fanpage *</label>
+                            <input type="url" id="setting-fanpageLink" required placeholder="Ví dụ: https://facebook.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Google Maps Embed URL *</label>
+                            <input type="text" id="setting-mapUrl" required placeholder="Đường dẫn Iframe Google Maps (src)">
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <button type="submit" class="btn-action" style="padding: 12px 24px; font-size: 14px;">Lưu toàn bộ cài đặt</button>
+                    </div>
+                </form>
+            </section>
         </main>
     </div>
 
@@ -437,6 +871,12 @@
         let currentUser = null;
 
         document.addEventListener("DOMContentLoaded", async () => {
+            // Setup time filter event listener
+            const timeFilter = document.getElementById('chart-time-filter');
+            if (timeFilter) {
+                timeFilter.addEventListener('change', processAndRenderStats);
+            }
+
             // Xác thực admin
             try {
                 const res = await fetch('/api/auth/me');
@@ -448,29 +888,91 @@
                     window.location.href = '/login.html';
                 }
             } catch (err) {
+                console.error("Lỗi frontend:", err);
                 window.location.href = '/login.html';
             }
         });
 
         function initDashboard() {
             document.getElementById('sidebar-name').innerText = currentUser.name;
-            document.getElementById('avatar-char').innerText = currentUser.name.charAt(0).toUpperCase();
             document.getElementById('nav-username').innerText = currentUser.name;
+            updateAvatarDisplay();
 
             // Load dữ liệu panel đầu tiên
             loadStats();
         }
 
+        function triggerAvatarUpload() {
+            document.getElementById('avatar-input').click();
+        }
+
+        async function uploadAvatarFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const formData = new FormData();
+            formData.append('avatar', file);
+
+            try {
+                const res = await fetch('/api/auth/profile', {
+                    method: 'PUT',
+                    body: formData
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật ảnh đại diện thành công!", "success");
+                    currentUser = data.user;
+                    updateAvatarDisplay();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi tải ảnh đại diện lên máy chủ!", "error");
+            }
+        }
+
+        function updateAvatarDisplay() {
+            const avatarChar = document.getElementById('avatar-char');
+            const avatarImg = document.getElementById('avatar-img');
+            
+            if (currentUser.avatar) {
+                if (avatarChar) avatarChar.style.display = 'none';
+                if (avatarImg) {
+                    avatarImg.src = currentUser.avatar;
+                    avatarImg.style.display = 'block';
+                }
+            } else {
+                if (avatarChar) {
+                    avatarChar.innerText = currentUser.name.charAt(0).toUpperCase();
+                    avatarChar.style.display = 'block';
+                }
+                if (avatarImg) avatarImg.style.display = 'none';
+            }
+        }
+
+        let chatInterval = null;
+        let selectedCustomerId = null;
+        let selectedCustomerName = '';
+
         function switchPanel(panelName) {
             const menuItems = document.querySelectorAll('.user-menu li');
             menuItems.forEach(item => item.classList.remove('active'));
             
-            const tabMap = { stats: 0, accounts: 1, products: 2, promos: 3 };
-            menuItems[tabMap[panelName]].classList.add('active');
+            const tabMap = { stats: 0, accounts: 1, products: 2, inventory: 3, promos: 4, messages: 5, settings: 6 };
+            if (tabMap[panelName] !== undefined) {
+                menuItems[tabMap[panelName]].classList.add('active');
+            }
 
             const panels = document.querySelectorAll('.content-panel');
             panels.forEach(p => p.classList.remove('active'));
-            document.getElementById(`panel-${panelName}`).classList.add('active');
+            const targetPanel = document.getElementById(`panel-${panelName}`);
+            if (targetPanel) targetPanel.classList.add('active');
+
+            // Clear chat intervals if leaving messages tab
+            if (chatInterval && panelName !== 'messages') {
+                clearInterval(chatInterval);
+                chatInterval = null;
+            }
 
             // Nạp dữ liệu đặc thù
             if (panelName === 'stats') {
@@ -479,81 +981,137 @@
                 loadAccounts();
             } else if (panelName === 'products') {
                 loadProductsCRUD();
+            } else if (panelName === 'inventory') {
+                loadInventory();
             } else if (panelName === 'promos') {
                 loadPromotions();
+            } else if (panelName === 'messages') {
+                switchMessageSubTab('chat');
+            } else if (panelName === 'settings') {
+                loadSettingsPanel();
             }
         }
 
         // --- 1. THỐNG KÊ DOANH SỐ ---
         let myChart = null;
+        let allOrders = [];
 
         async function loadStats() {
-            const list = document.getElementById('completed-orders-list');
             try {
                 const res = await fetch('/api/orders/all');
                 const data = await res.json();
                 if (data.success) {
-                    let totalRevenue = 0;
-                    let completedOrdersCount = 0;
-                    let totalOrdersCount = data.orders.length;
-                    const productSales = {};
-                    
-                    // Chart data preparation
-                    const revenueByDate = {};
-
-                    list.innerHTML = '';
-                    
-                    data.orders.forEach(order => {
-                        if (order.status === 'completed') {
-                            totalRevenue += order.totalAmount;
-                            completedOrdersCount++;
-
-                            const dateObj = new Date(order.createdAt);
-                            const dateKey = dateObj.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
-                            revenueByDate[dateKey] = (revenueByDate[dateKey] || 0) + order.totalAmount;
-
-                            order.items.forEach(it => {
-                                productSales[it.name] = (productSales[it.name] || 0) + it.quantity;
-                            });
-
-                            const dateStr = dateObj.toLocaleDateString('vi-VN');
-                            const itemsBrief = order.items.map(it => `${it.name} (x${it.quantity})`).join(', ');
-                            const customerName = order.userId ? order.userId.name : order.fullname;
-
-                            list.innerHTML += `
-                                <tr>
-                                    <td style="font-weight:bold;color:#1b5e20;">#${order._id.substring(18).toUpperCase()}</td>
-                                    <td>${dateStr}</td>
-                                    <td>${customerName}</td>
-                                    <td>${itemsBrief}</td>
-                                    <td style="color:#e63946;font-weight:bold;">${order.totalAmount.toLocaleString('vi-VN')}đ</td>
-                                </tr>
-                            `;
-                        }
-                    });
-
-                    renderRevenueChart(revenueByDate);
-
-                    if (list.innerHTML === '') {
-                        list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;color:#999;">Chưa có đơn hàng nào được giao hoàn tất tháng này.</td></tr>';
-                    }
-
-                    let topProduct = 'Không có';
-                    let maxSales = 0;
-                    for (const [prod, qty] of Object.entries(productSales)) {
-                        if (qty > maxSales) {
-                            maxSales = qty;
-                            topProduct = `${prod} (${qty} cái)`;
-                        }
-                    }
-
-                    document.getElementById('stat-total-revenue').innerText = totalRevenue.toLocaleString('vi-VN') + 'đ';
-                    document.getElementById('stat-total-orders').innerText = totalOrdersCount + ' đơn';
-                    document.getElementById('stat-top-product').innerText = topProduct;
+                    allOrders = data.orders;
+                    processAndRenderStats();
                 }
             } catch (err) {
                 console.error("Lỗi nạp thống kê:", err);
             }
+        }
+
+        function processAndRenderStats() {
+            const list = document.getElementById('completed-orders-list');
+            const timeFilter = document.getElementById('chart-time-filter').value;
+            
+            let totalRevenue = 0;
+            let totalOrdersCount = allOrders.length;
+            const productSales = {};
+            const revenueByDate = {};
+            
+            list.innerHTML = '';
+            
+            const now = new Date();
+            
+            allOrders.forEach(order => {
+                const orderDate = new Date(order.createdAt);
+                
+                // Filter by time
+                let matchTime = true;
+                if (timeFilter === '7days') {
+                    const diffTime = Math.abs(now - orderDate);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays > 7) matchTime = false;
+                } else if (timeFilter === '30days') {
+                    const diffTime = Math.abs(now - orderDate);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    if (diffDays > 30) matchTime = false;
+                } else if (timeFilter === 'thisMonth') {
+                    if (orderDate.getMonth() !== now.getMonth() || orderDate.getFullYear() !== now.getFullYear()) {
+                        matchTime = false;
+                    }
+                } else if (timeFilter === 'lastMonth') {
+                    const prevMonth = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
+                    const prevYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+                    if (orderDate.getMonth() !== prevMonth || orderDate.getFullYear() !== prevYear) {
+                        matchTime = false;
+                    }
+                }
+                
+                if (order.status === 'completed') {
+                    if (matchTime) {
+                        totalRevenue += order.totalAmount;
+                        
+                        const dateKey = orderDate.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+                        revenueByDate[dateKey] = (revenueByDate[dateKey] || 0) + order.totalAmount;
+                        
+                        order.items.forEach(it => {
+                            productSales[it.name] = (productSales[it.name] || 0) + it.quantity;
+                        });
+                        
+                        const dateStr = orderDate.toLocaleDateString('vi-VN');
+                        const itemsBrief = order.items.map(it => `${it.name} (x${it.quantity})`).join(', ');
+                        const customerName = order.userId ? order.userId.name : order.fullname;
+
+                        list.innerHTML += `
+                            <tr>
+                                <td style="font-weight:bold;color:#1b5e20;">#${order._id.substring(18).toUpperCase()}</td>
+                                <td>${dateStr}</td>
+                                <td>${customerName}</td>
+                                <td>${itemsBrief}</td>
+                                <td style="color:#e63946;font-weight:bold;">${order.totalAmount.toLocaleString('vi-VN')}đ</td>
+                            </tr>
+                        `;
+                    }
+                }
+            });
+
+            renderRevenueChart(revenueByDate);
+
+            if (list.innerHTML === '') {
+                list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:30px;color:#999;">Chưa có đơn hàng nào được giao hoàn tất trong thời gian đã chọn.</td></tr>';
+            }
+
+            let topProduct = 'Không có';
+            let maxSales = 0;
+            for (const [prod, qty] of Object.entries(productSales)) {
+                if (qty > maxSales) {
+                    maxSales = qty;
+                    topProduct = `${prod} (${qty} cái)`;
+                }
+            }
+
+            // Calculate filtered orders count
+            const filteredOrders = allOrders.filter(o => {
+                const orderDate = new Date(o.createdAt);
+                if (timeFilter === '7days') {
+                    const diffDays = Math.ceil(Math.abs(now - orderDate) / (1000 * 60 * 60 * 24));
+                    return diffDays <= 7;
+                } else if (timeFilter === '30days') {
+                    const diffDays = Math.ceil(Math.abs(now - orderDate) / (1000 * 60 * 60 * 24));
+                    return diffDays <= 30;
+                } else if (timeFilter === 'thisMonth') {
+                    return orderDate.getMonth() === now.getMonth() && orderDate.getFullYear() === now.getFullYear();
+                } else if (timeFilter === 'lastMonth') {
+                    const prevMonth = now.getMonth() === 0 ? 11 : now.getMonth() - 1;
+                    const prevYear = now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+                    return orderDate.getMonth() === prevMonth && orderDate.getFullYear() === prevYear;
+                }
+                return true;
+            });
+
+            document.getElementById('stat-total-revenue').innerText = totalRevenue.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('stat-total-orders').innerText = filteredOrders.length + ' đơn';
+            document.getElementById('stat-top-product').innerText = topProduct;
         }
 
         function renderRevenueChart(dataMap) {
@@ -822,6 +1380,69 @@
             }
         }
 
+        // --- 3b. QUẢN LÝ TỒN KHO ---
+        async function loadInventory() {
+            const list = document.getElementById('inventory-list');
+            try {
+                const res = await fetch('/api/products');
+                const data = await res.json();
+                if (data.success) {
+                    list.innerHTML = '';
+                    data.products.forEach(p => {
+                        const alertStockClass = p.stock <= 5 ? 'style="color:red;font-weight:bold;"' : '';
+                        list.innerHTML += `
+                            <tr>
+                                <td><img src="${p.image}" style="width:50px;height:50px;object-fit:cover;border-radius:6px;"></td>
+                                <td><b>${p.name}</b></td>
+                                <td style="text-transform: capitalize;">${p.category}</td>
+                                <td>${p.price.toLocaleString('vi-VN')}đ</td>
+                                <td id="stock-val-${p._id}" ${alertStockClass}>${p.stock} sản phẩm</td>
+                                <td>
+                                    <input type="number" id="stock-input-${p._id}" value="${p.stock}" style="width:70px;padding:5px;border-radius:4px;border:1px solid #ccc;margin-right:8px;">
+                                    <button class="btn-action" onclick="updateStock('${p._id}')">Cập nhật</button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (e) {
+                list.innerHTML = '<tr><td colspan="6" style="text-align:center;padding:30px;color:red;">Không thể nạp dữ liệu tồn kho!</td></tr>';
+            }
+        }
+
+        async function updateStock(productId) {
+            const input = document.getElementById(`stock-input-${productId}`);
+            const newStock = Number(input.value);
+            if (newStock < 0) {
+                showToast("Số lượng tồn kho không được nhỏ hơn 0!", "warning");
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/products/${productId}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ stock: newStock })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật tồn kho sản phẩm thành công!", "success");
+                    document.getElementById(`stock-val-${productId}`).innerText = `${newStock} sản phẩm`;
+                    if (newStock <= 5) {
+                        document.getElementById(`stock-val-${productId}`).style.color = 'red';
+                        document.getElementById(`stock-val-${productId}`).style.fontWeight = 'bold';
+                    } else {
+                        document.getElementById(`stock-val-${productId}`).style.color = 'inherit';
+                        document.getElementById(`stock-val-${productId}`).style.fontWeight = 'normal';
+                    }
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Cập nhật kho thất bại!", "error");
+            }
+        }
+
         // --- 4. QUẢN LÝ MÃ GIẢM GIÁ ---
         async function loadPromotions() {
             const list = document.getElementById('promos-list');
@@ -876,10 +1497,424 @@
             }
         }
 
+        // ==========================================================================
+        // SYSTEM SETTINGS PANEL
+        // ==========================================================================
+        async function loadSettingsPanel() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                if (data.success && data.settings) {
+                    const settings = data.settings;
+                    document.getElementById('setting-logoText').value = settings.logoText || '';
+                    document.getElementById('setting-logoSubtext').value = settings.logoSubtext || '';
+                    document.getElementById('setting-logoIcon').value = settings.logoIcon || '';
+                    document.getElementById('setting-address').value = settings.address || '';
+                    document.getElementById('setting-owner').value = settings.owner || '';
+                    document.getElementById('setting-email').value = settings.email || '';
+                    document.getElementById('setting-hotline').value = settings.hotline || '';
+                    document.getElementById('setting-workingHours').value = settings.workingHours || '';
+                    document.getElementById('setting-payments').value = Array.isArray(settings.payments) ? settings.payments.join(', ') : settings.payments || '';
+                    document.getElementById('setting-fanpageName').value = settings.fanpageName || '';
+                    document.getElementById('setting-fanpageLikes').value = settings.fanpageLikes || '';
+                    document.getElementById('setting-fanpageLink').value = settings.fanpageLink || '';
+                    document.getElementById('setting-mapUrl').value = settings.mapUrl || '';
+                }
+            } catch (err) {
+                console.error("Lỗi nạp cài đặt hệ thống:", err);
+                showToast("Không thể nạp cấu hình hệ thống!", "error");
+            }
+        }
+
+        async function saveSystemSettings(event) {
+            event.preventDefault();
+            const logoText = document.getElementById('setting-logoText').value.trim();
+            const logoSubtext = document.getElementById('setting-logoSubtext').value.trim();
+            const logoIcon = document.getElementById('setting-logoIcon').value.trim();
+            const address = document.getElementById('setting-address').value.trim();
+            const owner = document.getElementById('setting-owner').value.trim();
+            const email = document.getElementById('setting-email').value.trim();
+            const hotline = document.getElementById('setting-hotline').value.trim();
+            const workingHours = document.getElementById('setting-workingHours').value.trim();
+            const payments = document.getElementById('setting-payments').value.trim();
+            const fanpageName = document.getElementById('setting-fanpageName').value.trim();
+            const fanpageLikes = document.getElementById('setting-fanpageLikes').value.trim();
+            const fanpageLink = document.getElementById('setting-fanpageLink').value.trim();
+            const mapUrl = document.getElementById('setting-mapUrl').value.trim();
+
+            try {
+                const res = await fetch('/api/settings', {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        logoText,
+                        logoSubtext,
+                        logoIcon,
+                        address,
+                        owner,
+                        email,
+                        hotline,
+                        workingHours,
+                        payments,
+                        fanpageName,
+                        fanpageLikes,
+                        fanpageLink,
+                        mapUrl
+                    })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Lưu cấu hình hệ thống thành công! Logo & Footer sẽ tự động thay đổi.", "success");
+                    if (typeof loadSystemSettings === 'function') {
+                        loadSystemSettings(); // refresh locally
+                    }
+                } else {
+                    showToast(data.message || "Lưu cấu hình thất bại!", "error");
+                }
+            } catch (err) {
+                showToast("Lỗi kết nối máy chủ!", "error");
+            }
+        }
+
+        // ==========================================================================
+        // MESSAGES CENTER PANEL
+        // ==========================================================================
+        function switchMessageSubTab(subTabName) {
+            // Update sub-tab buttons
+            const buttons = document.querySelectorAll('.sub-tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            const activeBtn = document.getElementById(`sub-tab-${subTabName}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Update sub-panels
+            const subPanels = document.querySelectorAll('.sub-panel');
+            subPanels.forEach(p => p.classList.remove('active'));
+            const activePanel = document.getElementById(`sub-panel-${subTabName}`);
+            if (activePanel) activePanel.classList.add('active');
+
+            // Clear chat refresh intervals
+            if (chatInterval) {
+                clearInterval(chatInterval);
+                chatInterval = null;
+            }
+
+            // Load sub-panel data
+            if (subTabName === 'chat') {
+                loadActiveChatsList();
+                chatInterval = setInterval(loadActiveChatsList, 4000);
+            } else if (subTabName === 'consultations') {
+                loadConsultations();
+            } else if (subTabName === 'feedbacks') {
+                loadFeedbacks();
+            } else if (subTabName === 'contacts') {
+                loadContacts();
+            }
+        }
+
+        // --- 1. Online Support Chat ---
+        async function loadActiveChatsList() {
+            const container = document.getElementById('chat-users-container');
+            if (!container) return;
+            try {
+                const res = await fetch('/api/chat/active-chats');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.activeChats.length === 0) {
+                        container.innerHTML = '<div style="text-align:center;color:#999;padding:30px;font-style:italic;">Chưa có cuộc chat CSKH nào.</div>';
+                        return;
+                    }
+                    let listHtml = '';
+                    data.activeChats.forEach(chat => {
+                        const isActive = selectedCustomerId === chat.customer.id ? 'active' : '';
+                        const dateObj = new Date(chat.timestamp);
+                        const timeStr = dateObj.toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit' });
+                        const unreadHtml = chat.unreadCount > 0 ? `<span class="unread-badge">${chat.unreadCount}</span>` : '';
+                        
+                        listHtml += `
+                            <div class="chat-user-item ${isActive}" onclick="selectChatCustomer('${chat.customer.id}', '${chat.customer.name}')">
+                                <div class="chat-user-avatar">${chat.customer.name.charAt(0).toUpperCase()}</div>
+                                <div class="chat-user-info">
+                                    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+                                        <h4 style="margin:0; font-size:13.5px; font-weight:600; color:#1c1e21; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 140px;">${chat.customer.name}</h4>
+                                        <span style="font-size:10px; color:#8a8d91; flex-shrink:0;">${timeStr}</span>
+                                    </div>
+                                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                                        <p style="margin:0; font-size:12px; color:#65676b; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width: 160px;">${chat.lastMessage}</p>
+                                        ${unreadHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    });
+                    container.innerHTML = listHtml;
+                }
+            } catch (err) {
+                console.error("Lỗi danh sách chat:", err);
+            }
+        }
+
+        function selectChatCustomer(customerId, customerName) {
+            selectedCustomerId = customerId;
+            selectedCustomerName = customerName;
+            
+            const headerContainer = document.getElementById('active-chat-username');
+            headerContainer.innerHTML = `
+                <div class="chat-user-avatar" style="width: 36px; height: 36px; font-size: 14px; background: linear-gradient(135deg, #27ae60, #1b5e20);">${customerName.charAt(0).toUpperCase()}</div>
+                <div style="display: flex; flex-direction: column; gap: 2px; text-align: left;">
+                    <span style="font-weight: 700; color: #050505; font-size: 15px;">${customerName}</span>
+                    <span style="font-size: 11px; color: #27ae60; font-weight: normal; display: flex; align-items: center; gap: 4px; line-height: 1;">● Hoạt động</span>
+                </div>
+            `;
+            
+            // Unlock input
+            document.getElementById('chat-input').removeAttribute('disabled');
+            document.getElementById('chat-send-btn').removeAttribute('disabled');
+
+            const items = document.querySelectorAll('.chat-user-item');
+            items.forEach(it => it.classList.remove('active'));
+            loadActiveChatsList();
+
+            loadActiveChatMessages();
+            if (chatInterval) clearInterval(chatInterval);
+            chatInterval = setInterval(loadActiveChatMessages, 3000);
+        }
+
+        async function loadActiveChatMessages() {
+            if (!selectedCustomerId) return;
+            const container = document.getElementById('chat-messages-container');
+            if (!container) return;
+            const atBottom = container.scrollHeight - container.scrollTop === container.clientHeight;
+            try {
+                const res = await fetch(`/api/chat/history/${selectedCustomerId}`);
+                const data = await res.json();
+                if (data.success) {
+                    let chatHtml = '';
+                    if (data.chatHistory.length === 0) {
+                        chatHtml = '<div style="text-align:center;color:#999;padding-top:100px;">Bắt đầu trò chuyện để hỗ trợ khách hàng.</div>';
+                    } else {
+                        data.chatHistory.forEach(msg => {
+                            const isOutgoing = msg.senderId === currentUser._id || msg.senderRole === 'admin';
+                            const msgClass = isOutgoing ? 'outgoing' : 'incoming';
+                            chatHtml += `
+                                <div class="chat-msg-item ${msgClass}">
+                                    ${msg.content}
+                                </div>
+                            `;
+                        });
+                    }
+                    container.innerHTML = chatHtml;
+                    if (atBottom || container.scrollTop === 0) {
+                        container.scrollTop = container.scrollHeight;
+                    }
+                }
+            } catch (err) {
+                console.error("Lỗi tải tin nhắn:", err);
+            }
+        }
+
+        async function sendAdminChatMessage() {
+            const input = document.getElementById('chat-input');
+            const content = input.value.trim();
+            if (!content || !selectedCustomerId) return;
+
+            try {
+                const res = await fetch('/api/chat/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ content, receiverId: selectedCustomerId })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    input.value = '';
+                    loadActiveChatMessages();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi gửi tin nhắn!", "error");
+            }
+        }
+
+        // --- 2. Consultations (Yêu cầu tư vấn) ---
+        async function loadConsultations() {
+            const list = document.getElementById('consultations-list');
+            if (!list) return;
+            try {
+                const res = await fetch('/api/chat/admin/consultations');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.consultations.length === 0) {
+                        list.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;">Chưa nhận được yêu cầu khảo sát tư vấn nào.</td></tr>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.consultations.forEach(c => {
+                        const dateStr = new Date(c.createdAt).toLocaleString('vi-VN');
+                        const meta = c.metadata || {};
+                        const name = meta.contactName || c.senderName || 'Khách vãng lai';
+                        const phone = meta.contactPhone || 'Không có';
+                        const email = meta.contactEmail || 'Không có';
+                        
+                        list.innerHTML += `
+                            <tr>
+                                <td><b>${name}</b><br><span style="font-size:11px;color:#666;">SĐT: ${phone}</span><br><span style="font-size:11px;color:#666;">Email: ${email}</span></td>
+                                <td>${meta.skinType || 'Chưa rõ'}</td>
+                                <td><span style="color:#d35400;font-weight:600;">${meta.skinConcern || 'Không'}</span></td>
+                                <td>${meta.skinGoals || 'Không'}</td>
+                                <td><span style="color:#27ae60;font-weight:bold;">${meta.budget || 'Không'}</span></td>
+                                <td><b>Sản phẩm đang dùng:</b> ${meta.currentProducts || 'Không'}<br><b>Dị ứng:</b> ${meta.allergies || 'Không'}<br><b>Ghi chú:</b> ${c.content || 'Không'}</td>
+                                <td>${dateStr}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                list.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:red;">Lỗi kết nối máy chủ!</td></tr>';
+            }
+        }
+
+        // --- 3. Feedbacks (Phản hồi ý kiến) ---
+        async function loadFeedbacks() {
+            const list = document.getElementById('feedbacks-list');
+            if (!list) return;
+            try {
+                const res = await fetch('/api/feedbacks');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.feedbacks.length === 0) {
+                        list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;">Không có ý kiến phản hồi nào.</td></tr>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.feedbacks.forEach(fb => {
+                        const dateStr = new Date(fb.createdAt).toLocaleDateString('vi-VN');
+                        const starsStr = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+                        const prodName = fb.productId ? fb.productId.name : 'Phản hồi Website';
+                        
+                        let replyHtml = '';
+                        if (fb.status === 'replied') {
+                            replyHtml = `<span style="color:#27ae60;font-size:12px;">Đã trả lời:</span><br><span style="font-style:italic;color:#666;">${fb.reply}</span>`;
+                        } else {
+                            replyHtml = `<textarea id="reply-input-${fb._id}" placeholder="Nhập nội dung trả lời..." style="width:100%;height:60px;padding:8px;border-radius:4px;border:1px solid #ccc;"></textarea>`;
+                        }
+
+                        let actionHtml = '';
+                        if (fb.status !== 'replied') {
+                            actionHtml = `<button class="btn-action" onclick="submitReply('${fb._id}')">Gửi trả lời</button>`;
+                        } else {
+                            actionHtml = '<span style="color:#999;font-style:italic;">Hoàn thành</span>';
+                        }
+
+                        const isApproved = fb.status === 'approved' || fb.status === 'replied';
+                        const approveText = isApproved ? 'Ẩn phản hồi' : 'Duyệt hiển thị';
+                        const newStatus = isApproved ? 'hidden' : 'approved';
+                        const approveBtnColor = isApproved ? '#7f8c8d' : '#2980b9';
+                        const approveBtnHtml = `
+                            <button class="btn-action" style="background:${approveBtnColor};margin-top:5px;" onclick="updateFeedbackStatus('${fb._id}', '${newStatus}')">${approveText}</button>
+                        `;
+
+                        list.innerHTML += `
+                            <tr>
+                                <td><b>${fb.name}</b><br><span style="font-size:11px;color:#777;">${fb.email}</span><br><span style="font-size:11px;color:#aaa;">${dateStr}</span></td>
+                                <td style="color:#ffd45a;font-size:16px;">${starsStr}</td>
+                                <td><b>Sản phẩm:</b> ${prodName}<br><b>Ý kiến:</b> ${fb.content}</td>
+                                <td>${replyHtml}</td>
+                                <td>${actionHtml}<br>${approveBtnHtml}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:red;">Lỗi kết nối máy chủ!</td></tr>';
+            }
+        }
+
+        async function submitReply(feedbackId) {
+            const textarea = document.getElementById(`reply-input-${feedbackId}`);
+            const reply = textarea.value.trim();
+            if (!reply) {
+                showToast("Vui lòng nhập câu trả lời trước khi gửi!", "warning");
+                return;
+            }
+
+            try {
+                const res = await fetch(`/api/feedbacks/${feedbackId}/reply`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ reply })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Đã gửi trả lời phản hồi khách hàng thành công!", "success");
+                    loadFeedbacks();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi gửi phản hồi!", "error");
+            }
+        }
+
+        async function updateFeedbackStatus(feedbackId, newStatus) {
+            try {
+                const res = await fetch(`/api/feedbacks/${feedbackId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ status: newStatus })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    showToast("Cập nhật trạng thái hiển thị phản hồi thành công!", "success");
+                    loadFeedbacks();
+                } else {
+                    showToast(data.message, "error");
+                }
+            } catch (err) {
+                showToast("Lỗi kết nối!", "error");
+            }
+        }
+
+        // --- 4. Contacts (Liên hệ & Góc ý) ---
+        async function loadContacts() {
+            const list = document.getElementById('contacts-list');
+            if (!list) return;
+            try {
+                const res = await fetch('/api/chat/admin/contacts');
+                const data = await res.json();
+                if (data.success) {
+                    if (data.contacts.length === 0) {
+                        list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;">Không có thư liên hệ/góp ý nào.</td></tr>';
+                        return;
+                    }
+                    list.innerHTML = '';
+                    data.contacts.forEach(c => {
+                        const dateStr = new Date(c.createdAt).toLocaleString('vi-VN');
+                        const meta = c.metadata || {};
+                        const name = meta.contactName || c.senderName || 'Khách vãng lai';
+                        const email = meta.contactEmail || 'Không có';
+                        const phone = meta.contactPhone || 'Không có';
+
+                        list.innerHTML += `
+                            <tr>
+                                <td><b>${name}</b></td>
+                                <td>${email}</td>
+                                <td>${phone}</td>
+                                <td>${c.content}</td>
+                                <td>${dateStr}</td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) {
+                list.innerHTML = '<tr><td colspan="5" style="text-align:center;padding:20px;color:red;">Lỗi nạp thư liên hệ!</td></tr>';
+            }
+        }
+
         async function handleLogout() {
             const res = await fetch('/api/auth/logout', { method: 'POST' });
             const data = await res.json();
             if (data.success) {
+                localStorage.removeItem('currentUser');
                 showToastOnNextPage("Đăng xuất thành công!", "success");
                 window.location.href = '/index.html';
             }
@@ -890,7 +1925,7 @@
     <nav class="mobile-bottom-nav">
         <ul>
             <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
-            <li><a href="/products.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+            <li><a href="/tat-ca.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
             <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
             <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
         </ul>

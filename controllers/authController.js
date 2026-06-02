@@ -1,5 +1,8 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const multer = require('multer');
+const path = require('path');
+const fs = require('fs');
 
 // Tạo token JWT
 const generateToken = (id) => {
@@ -31,9 +34,12 @@ exports.register = async (req, res) => {
 
         // Tạo token và lưu vào cookie
         const token = generateToken(user._id);
+        res.clearCookie('token', { path: '/api/auth' });
+        res.clearCookie('token', { path: '/api/auth/' });
         res.cookie('token', token, {
             httpOnly: true,
-            maxAge: 30 * 24 * 60 * 60 * 1000 // 30 ngày
+            maxAge: 30 * 24 * 60 * 60 * 1000, // 30 ngày
+            path: '/'
         });
 
         res.status(201).json({
@@ -81,9 +87,12 @@ exports.login = async (req, res) => {
 
         // Tạo token và lưu vào cookie
         const token = generateToken(user._id);
+        res.clearCookie('token', { path: '/api/auth' });
+        res.clearCookie('token', { path: '/api/auth/' });
         res.cookie('token', token, {
             httpOnly: true,
-            maxAge: 30 * 24 * 60 * 60 * 1000 // 30 ngày
+            maxAge: 30 * 24 * 60 * 60 * 1000, // 30 ngày
+            path: '/'
         });
 
         res.status(200).json({
@@ -105,7 +114,9 @@ exports.login = async (req, res) => {
 
 // Đăng xuất
 exports.logout = (req, res) => {
-    res.clearCookie('token');
+    res.clearCookie('token', { path: '/' });
+    res.clearCookie('token', { path: '/api/auth' });
+    res.clearCookie('token', { path: '/api/auth/' });
     res.status(200).json({ success: true, message: 'Đăng xuất thành công' });
 };
 
@@ -216,6 +227,79 @@ exports.updateUserStatus = async (req, res) => {
             success: true,
             message: `Tài khoản đã được cập nhật thành công sang trạng thái #${status.toUpperCase()}`,
             user
+        });
+    } catch (error) {
+        res.status(500).json({ success: false, message: error.message });
+    }
+};
+
+// Cấu hình lưu trữ avatar
+const avatarStorage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        const dest = path.join(__dirname, '../public/img/avatars/');
+        if (!fs.existsSync(dest)) {
+            fs.mkdirSync(dest, { recursive: true });
+        }
+        cb(null, dest);
+    },
+    filename: function (req, file, cb) {
+        cb(null, 'avatar-' + Date.now() + path.extname(file.originalname));
+    }
+});
+
+const avatarFileFilter = (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) {
+        cb(null, true);
+    } else {
+        cb(new Error('Chỉ chấp nhận file hình ảnh!'), false);
+    }
+};
+
+exports.uploadAvatar = multer({
+    storage: avatarStorage,
+    fileFilter: avatarFileFilter,
+    limits: { fileSize: 2 * 1024 * 1024 } // 2MB
+});
+
+exports.updateProfile = async (req, res) => {
+    try {
+        const { name, phone, address } = req.body;
+        const user = await User.findById(req.user._id);
+
+        if (!user) {
+            return res.status(404).json({ success: false, message: 'Không tìm thấy người dùng' });
+        }
+
+        user.name = name || user.name;
+        user.phone = phone !== undefined ? phone : user.phone;
+        user.address = address !== undefined ? address : user.address;
+
+        if (req.file) {
+            // Xóa avatar cũ nếu có và không phải là avatar mặc định
+            if (user.avatar && user.avatar.startsWith('/img/avatars/') && !user.avatar.includes('placeholder')) {
+                const oldPath = path.join(__dirname, '../public', user.avatar);
+                if (fs.existsSync(oldPath)) {
+                    fs.unlinkSync(oldPath);
+                }
+            }
+            user.avatar = `/img/avatars/${req.file.filename}`;
+        }
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: 'Cập nhật thông tin hồ sơ thành công!',
+            user: {
+                id: user._id,
+                _id: user._id,
+                name: user.name,
+                email: user.email,
+                phone: user.phone,
+                address: user.address,
+                role: user.role,
+                avatar: user.avatar
+            }
         });
     } catch (error) {
         res.status(500).json({ success: false, message: error.message });

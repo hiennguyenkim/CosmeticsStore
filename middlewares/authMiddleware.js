@@ -30,7 +30,9 @@ const authMiddleware = async (req, res, next) => {
         }
         
         if (user.status === 'blocked') {
-            res.clearCookie('token');
+            res.clearCookie('token', { path: '/' });
+            res.clearCookie('token', { path: '/api/auth' });
+            res.clearCookie('token', { path: '/api/auth/' });
             if (req.originalUrl.startsWith('/api/')) {
                 return res.status(403).json({ success: false, message: 'Tài khoản của bạn đã bị khóa' });
             } else {
@@ -41,7 +43,10 @@ const authMiddleware = async (req, res, next) => {
         req.user = user;
         next();
     } catch (error) {
-        res.clearCookie('token');
+        console.error('[authMiddleware] Token verification failed:', error);
+        res.clearCookie('token', { path: '/' });
+        res.clearCookie('token', { path: '/api/auth' });
+        res.clearCookie('token', { path: '/api/auth/' });
         if (req.originalUrl.startsWith('/api/')) {
             return res.status(401).json({ success: false, message: 'Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.' });
         } else {

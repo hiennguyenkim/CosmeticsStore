@@ -31,6 +31,10 @@ const userSchema = new mongoose.Schema({
         enum: ['user', 'staff', 'admin'],
         default: 'user'
     },
+    avatar: {
+        type: String,
+        default: ''
+    },
     status: {
         type: String,
         enum: ['active', 'blocked'],

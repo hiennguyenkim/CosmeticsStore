@@ -9,6 +9,7 @@ router.post('/login', authController.login);
 router.post('/logout', authController.logout);
 router.post('/forgot-password', authController.forgotPassword);
 router.get('/me', authMiddleware, authController.getMe);
+router.put('/profile', authMiddleware, authController.uploadAvatar.single('avatar'), authController.updateProfile);
 
 // Các route quản trị người dùng (chỉ dành cho Admin)
 router.get('/users', authMiddleware, roleMiddleware(['admin']), authController.getAllUsers);
