@@ -82,11 +82,60 @@ function renderCheckoutSummary() {
   }
 
   document.getElementById('checkout-total').textContent = formatPrice(total);
+  updateQR();
+}
+
+function updateQR() {
+  const paymentMethodEl = document.querySelector('input[name="paymentMethod"]:checked');
+  if (!paymentMethodEl) return;
+  
+  const paymentMethod = paymentMethodEl.value;
+  const detailsBlock = document.getElementById('bank-transfer-details');
+  if (!detailsBlock) return;
+
+  if (paymentMethod === 'bank_transfer') {
+    detailsBlock.style.display = 'block';
+    
+    // Calculate total
+    const subtotal = cartData ? cartData.items.reduce((sum, item) => sum + item.subtotal, 0) : 0;
+    const shipping = 30000;
+    const total = Math.max(0, subtotal - appliedDiscount + shipping);
+    
+    // Update amount text
+    document.getElementById('qr-amount-text').textContent = formatPrice(total);
+    
+    // Get phone number
+    const phone = document.getElementById('phone').value.trim() || '[Số điện thoại]';
+    document.getElementById('qr-desc-text').textContent = `LAXANH ${phone}`;
+    
+    // Generate VietQR URL
+    // MB Bank template compact2, account 1903333338888
+    const cleanPhone = phone.replace(/[^0-9]/g, '');
+    const addInfo = encodeURIComponent(`LAXANH ${cleanPhone || 'CHUYENKHOAN'}`);
+    const qrUrl = `https://img.vietqr.io/image/MB-1903333338888-compact2.png?amount=${total}&addInfo=${addInfo}&accountName=CONG%20TY%20TNHH%20MY%20PHAM%20LA%20XANH`;
+    
+    document.getElementById('checkout-qr-img').src = qrUrl;
+  } else {
+    detailsBlock.style.display = 'none';
+  }
 }
 
 function setupCheckoutForm() {
   const form = document.getElementById('checkout-form');
   if (!form) return;
+
+  // Add listeners for dynamic QR updates
+  document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+    radio.addEventListener('change', updateQR);
+  });
+  
+  const phoneInput = document.getElementById('phone');
+  if (phoneInput) {
+    phoneInput.addEventListener('input', updateQR);
+  }
+
+  // Initial update
+  updateQR();
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -126,7 +175,7 @@ function setupCheckoutForm() {
         showToast('Đặt hàng thành công!', 'success');
         sessionStorage.removeItem('appliedCoupon');
         setTimeout(() => {
-          window.location.href = `/order-success?code=${data.order.orderCode}`;
+          window.location.href = `/order-success?code=${data.order.orderCode}&id=${data.order._id || data.orderId}`;
         }, 1000);
       } else {
         showToast(data.message || 'Đặt hàng thất bại. Vui lòng thử lại.', 'error');

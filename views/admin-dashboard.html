@@ -701,7 +701,11 @@
                             </div>
                             <div class="chat-input-area">
                                 <input type="text" id="chat-input" placeholder="Nhập tin nhắn hỗ trợ..." disabled onkeydown="if(event.key === 'Enter') sendAdminChatMessage()">
-                                <button id="chat-send-btn" disabled onclick="sendAdminChatMessage()">Gửi hỗ trợ</button>
+                                <button id="chat-send-btn" disabled onclick="sendAdminChatMessage()" title="Gửi tin nhắn hỗ trợ" aria-label="Gửi tin nhắn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="18" height="18" style="margin-left:2px;">
+                                        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                                    </svg>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -866,6 +870,7 @@
         </div>
     </footer>
 
+    <script src="/js/toast.js"></script>
     <script src="/js/main.js"></script>
     <script>
         let currentUser = null;
@@ -1931,6 +1936,7 @@
         </ul>
     </nav>
 
+    <script src="/js/toast.js"></script>
 <script src="/socket.io/socket.io.js"></script>
 </body>
 </html>

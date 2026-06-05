@@ -279,7 +279,7 @@ async function buyNowIndex(event, productId) {
             body: JSON.stringify({ productId, quantity: 1 }),
         });
         if (res.ok) {
-            window.location.href = '/checkout.html';
+            window.location.href = '/checkout';
         }
     } catch (e) { console.error(e); }
 }

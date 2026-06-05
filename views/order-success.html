@@ -5,69 +5,286 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Đặt Hàng Thành Công | Lá Xanh Cosmetics</title>
   <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/responsive.css">
+  <style>
+    .success-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: calc(100vh - 300px);
+      text-align: center;
+      padding: 40px 20px;
+    }
+    .success-card {
+      max-width: 580px;
+      width: 100%;
+      background: #fff;
+      padding: 50px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(39,174,96,0.10);
+      border: 1px solid #e8f5e9;
+      animation: slideUp 0.5s ease;
+    }
+    .success-icon { font-size: 64px; display: block; margin-bottom: 18px; }
+    .success-title { font-size: 28px; color: #27ae60; margin-bottom: 12px; font-weight: 800; }
+    .success-desc { color: #666; font-size: 15px; margin-bottom: 28px; line-height: 1.6; }
+    .order-code-box {
+      background: #f0fdf4;
+      border: 1.5px solid #c6f6d5;
+      padding: 18px 24px;
+      border-radius: 12px;
+      margin-bottom: 32px;
+    }
+    .order-code-label { display: block; font-size: 13px; color: #888; margin-bottom: 6px; }
+    .order-code-value { font-size: 22px; color: #27ae60; font-weight: 800; letter-spacing: 1px; }
+    .success-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-outline-green {
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: 2px solid #27ae60;
+      color: #27ae60;
+      font-weight: 700;
+      font-size: 14px;
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-outline-green:hover { background: #27ae60; color: #fff; }
+    .btn-solid-green {
+      padding: 12px 24px;
+      border-radius: 30px;
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      background: linear-gradient(135deg, #27ae60, #1b5e20);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-block;
+      box-shadow: 0 4px 12px rgba(39,174,96,0.25);
+    }
+    .btn-solid-green:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(39,174,96,0.35); }
+    .qr-success-section {
+      display: none;
+      background: #f9fdfa;
+      border: 1.5px dashed #27ae60;
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 32px;
+      animation: slideUp 0.4s ease;
+    }
+    .qr-success-title {
+      font-size: 16px;
+      color: #27ae60;
+      font-weight: 700;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+    .qr-success-grid {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 8px;
+      font-size: 14px;
+      text-align: left;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+    .qr-success-grid span { color: #666; }
+    .qr-success-grid strong { color: #111; font-weight: 600; }
+    .qr-success-img-box {
+      background: #fff;
+      padding: 15px;
+      border-radius: 8px;
+      border: 1px solid #e8f5e9;
+      display: inline-block;
+      text-align: center;
+    }
+    .qr-success-img {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      border-radius: 4px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- Navigation -->
-  <header>
-    <div class="nav-container">
-      <a href="/" class="logo">🍃 Lá Xanh Cosmetics</a>
-      <ul class="nav-links">
-        <li><a href="/">Trang chủ</a></li>
-        <li><a href="/products">Sản phẩm</a></li>
-        <li><a href="/about">Giới thiệu</a></li>
-        <li><a href="/contact">Liên hệ</a></li>
-      </ul>
-      <div class="nav-actions" id="auth-section"></div>
+  <!-- HEADER -->
+  <header class="header">
+    <a href="/index.html" class="logo">
+      <div class="logo-icon">🌿</div>
+      <div>
+        <h1>LÁ<span>XANH</span></h1>
+        <p>Mỹ phẩm Việt</p>
+      </div>
+    </a>
+    <div></div>
+    <div class="login-header-btn">
+      <span id="nav-username" style="font-weight: bold; margin-right: 15px; color: #27ae60;"></span>
+      <a href="/user-dashboard.html" id="dashboard-btn" style="display:none; margin-right: 10px; background: #27ae60; color: #fff; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-size: 13px;">Tài khoản</a>
+      <div class="cart-icon" onclick="window.location.href='/gio-hang.html'" style="margin-left: 10px;">
+        🛒 <span id="cart-count">0</span>
+      </div>
     </div>
   </header>
 
+  <!-- MENU -->
+  <nav class="menu">
+    <ul>
+      <li><a href="/index.html">Trang chủ</a></li>
+      <li><a href="/gioi-thieu.html">Giới thiệu</a></li>
+      <li><a href="/tat-ca.html">Danh mục sản phẩm</a></li>
+      <li><a href="/khuyen-mai.html">Khuyến mại</a></li>
+      <li><a href="/consultation.html">Tư vấn</a></li>
+      <li><a href="/phan-hoi.html">Ý kiến khách hàng</a></li>
+    </ul>
+  </nav>
+
   <!-- Success Block -->
-  <main style="display: flex; align-items: center; justify-content: center; min-height: calc(100vh - 220px); text-align: center;">
-    <div class="container" style="max-width: 600px; background: var(--bg-white); padding: 40px; border-radius: var(--radius-md); box-shadow: var(--shadow-sm); animation: slideUp 0.4s ease;">
-      <span style="font-size: 60px; display: block; margin-bottom: 15px;">🎉</span>
-      <h1 style="font-size: 26px; color: var(--success-color); margin-bottom: 12px;">Đặt Hàng Thành Công!</h1>
-      <p style="color: var(--text-muted); font-size: 15px; margin-bottom: 24px;">Cảm ơn bạn đã lựa chọn chăm sóc sắc đẹp cùng Lá Xanh. Đơn hàng của bạn đã được tiếp nhận và đang chờ hệ thống xử lý.</p>
-      
-      <div style="background-color: var(--bg-light); border: 1px solid var(--border-color); padding: 15px; border-radius: var(--radius-sm); margin-bottom: 30px;">
-        <span style="display: block; font-size: 13px; color: var(--text-muted);">Mã đơn hàng của bạn:</span>
-        <strong style="font-size: 20px; color: var(--primary-color);" id="order-code-display">LX-XXXXX</strong>
+  <main class="success-container">
+    <div class="success-card">
+      <span class="success-icon">🎉</span>
+      <h1 class="success-title">Đặt Hàng Thành Công!</h1>
+      <p class="success-desc">Cảm ơn bạn đã lựa chọn chăm sóc sắc đẹp cùng <strong>Lá Xanh Cosmetics</strong>.<br>Đơn hàng đã được tiếp nhận và đang chờ xử lý.</p>
+
+      <div class="order-code-box">
+        <span class="order-code-label">Mã đơn hàng của bạn</span>
+        <div class="order-code-value" id="order-code-display">LX-XXXXX</div>
       </div>
 
-      <div style="display: flex; gap: 15px; justify-content: center;">
-        <a href="/products" class="btn btn-outline" style="padding: 10px 20px; border-radius: 30px;">Tiếp tục mua sắm</a>
-        <a href="/user-dashboard" class="btn btn-primary" style="padding: 10px 20px; border-radius: 30px;">Xem Đơn Hàng</a>
+      <!-- QR code section for Bank Transfer -->
+      <div id="qr-success-block" class="qr-success-section">
+        <h3 class="qr-success-title">🏦 Thông tin chuyển khoản</h3>
+        <div class="qr-success-grid">
+          <span>Ngân hàng:</span>
+          <strong>MB Bank (Ngân hàng Quân Đội)</strong>
+          <span>Chủ tài khoản:</span>
+          <strong>CONG TY TNHH MY PHAM LA XANH</strong>
+          <span>Số tài khoản:</span>
+          <strong style="color: #27ae60; font-size: 15.5px;">1903333338888</strong>
+          <span>Số tiền:</span>
+          <strong id="qr-success-amount" style="color: #27ae60; font-size: 15.5px;">0đ</strong>
+          <span>Nội dung chuyển:</span>
+          <strong id="qr-success-desc" style="color: #c0392b; font-size: 15px;">LX-XXXXX</strong>
+        </div>
+        <div class="qr-success-img-box">
+          <p style="font-size: 13px; color: #555; margin-top: 0; margin-bottom: 8px; font-weight: 600;">
+            Quét mã QR để thực hiện chuyển khoản
+          </p>
+          <img id="qr-success-image" src="" alt="Mã QR Chuyển Khoản" class="qr-success-img">
+        </div>
+        <p style="font-size: 12px; color: #666; margin-top: 15px; margin-bottom: 0; line-height: 1.5; font-style: italic;">
+          Hệ thống sẽ cập nhật trạng thái đơn hàng sau khi nhận được chuyển khoản. Nếu cần hỗ trợ nhanh, quý khách vui lòng liên hệ hotline: 0336 332 232.
+        </p>
+      </div>
+
+      <div class="success-actions">
+        <a href="/tat-ca.html" class="btn-outline-green">🛍️ Tiếp tục mua sắm</a>
+        <a href="/user-dashboard.html" class="btn-solid-green">📦 Xem Đơn Hàng</a>
       </div>
     </div>
   </main>
 
-  <!-- Footer -->
-  <footer style="padding: 20px 0; background-color: #1a202c; color: #a0aec0; text-align: center; font-size: 14px;">
-    <p>&copy; 2026 Lá Xanh Cosmetics. Tất cả quyền được bảo lưu.</p>
+  <!-- FOOTER -->
+  <footer class="footer" style="margin-top: 50px;">
+    <section>
+      <h3>Thông tin cửa hàng</h3>
+      <p>📍 31 Dich Vọng Hậu, Cầu Giấy, TP.HN</p>
+      <p>✉️ laxanhcosmetics@gmail.com</p>
+      <p>🕘 08:00 - 22:00 mỗi ngày</p>
+    </section>
+    <section>
+      <h3>Hotline</h3>
+      <p class="hotline">0336 332 232</p>
+      <p>Hỗ trợ khách hàng 24/7</p>
+    </section>
+    <section>
+      <h3>Hình thức thanh toán</h3>
+      <div class="payments">
+        <span>COD</span>
+        <span>Chuyển khoản</span>
+        <span>Momo</span>
+        <span>ZaloPay</span>
+      </div>
+    </section>
+    <section>
+      <h3>Fanpage</h3>
+      <div class="fanpage">
+        <strong>Lá Xanh Cosmetics</strong>
+        <p>250K lượt thích</p>
+      </div>
+    </section>
   </footer>
+  <div class="copyright">Lá Xanh Cosmetics. All rights reserved.</div>
 
   <script src="/js/toast.js"></script>
   <script src="/js/main.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       const params = new URLSearchParams(window.location.search);
       const code = params.get('code');
+      const orderId = params.get('id');
+      
       if (code) {
         document.getElementById('order-code-display').textContent = code;
+      }
+
+      // Hiển thị trạng thái user vẫn đăng nhập
+      try {
+        const res = await fetch('/api/auth/me');
+        const data = await res.json();
+        if (data.success && data.user) {
+          document.getElementById('nav-username').textContent = data.user.name;
+          document.getElementById('dashboard-btn').style.display = 'inline-block';
+        }
+      } catch(e) {}
+
+      updateCartCount();
+
+      // Tải chi tiết đơn hàng và hiển thị mã QR nếu là thanh toán chuyển khoản
+      if (orderId) {
+        try {
+          const res = await fetch(`/api/orders/${orderId}`);
+          if (res.ok) {
+            const order = await res.json();
+            if (order && order.paymentMethod === 'bank_transfer') {
+              const qrBlock = document.getElementById('qr-success-block');
+              if (qrBlock) {
+                qrBlock.style.display = 'block';
+                
+                const formatPrice = (value) => {
+                  return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' })
+                    .format(value)
+                    .replace(/\s?₫/g, 'đ');
+                };
+
+                document.getElementById('qr-success-amount').textContent = formatPrice(order.totalAmount);
+                document.getElementById('qr-success-desc').textContent = order.orderCode;
+                
+                const addInfo = encodeURIComponent(order.orderCode);
+                const qrUrl = `https://img.vietqr.io/image/MB-1903333338888-compact2.png?amount=${order.totalAmount}&addInfo=${addInfo}&accountName=CONG%20TY%20TNHH%20MY%20PHAM%20LA%20XANH`;
+                document.getElementById('qr-success-image').src = qrUrl;
+              }
+            }
+          }
+        } catch (err) {
+          console.error('Lỗi khi tải thông tin đơn hàng để tạo QR:', err);
+        }
       }
     });
   </script>
 
-    <!-- Mobile Bottom Nav -->
-    <nav class="mobile-bottom-nav">
-        <ul>
-            <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
-            <li><a href="/tat-ca.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
-            <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
-            <li><a href="/login.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
-        </ul>
-    </nav>
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-bottom-nav">
+    <ul>
+      <li><a href="/index.html"><span class="nav-icon">🏠</span>Trang chủ</a></li>
+      <li><a href="/tat-ca.html"><span class="nav-icon">🌿</span>Sản phẩm</a></li>
+      <li><a href="/gio-hang.html"><span class="nav-icon">🛒</span>Giỏ hàng</a></li>
+      <li><a href="/user-dashboard.html"><span class="nav-icon">👤</span>Tài khoản</a></li>
+    </ul>
+  </nav>
 
 <script src="/socket.io/socket.io.js"></script>
 </body>

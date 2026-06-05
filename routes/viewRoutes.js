@@ -24,6 +24,7 @@ router.get('/register', serveView('register.html'));
 router.get('/register.html', serveView('register.html'));
 router.get('/cart', serveView('cart.html'));
 router.get('/checkout', authMiddleware, serveView('checkout.html'));
+router.get('/checkout.html', authMiddleware, (req, res) => res.redirect('/checkout'));
 router.get('/order-success', serveView('order-success.html'));
 router.get('/products', (req, res) => res.redirect('/tat-ca.html'));
 router.get('/products.html', (req, res) => res.redirect('/tat-ca.html'));

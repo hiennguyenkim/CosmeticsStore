@@ -53,25 +53,25 @@ function renderCart() {
     const maxStock = item.stock || (item.productId && item.productId.stock) || 99;
     
     return `
-      <div class="cart-item" style="display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--border-color);">
-        <img src="${mainImg}" alt="${item.name}" style="width: 80px; height: 80px; object-fit: cover; border-radius: var(--radius-sm);">
+      <div class="cart-item">
+        <img class="cart-item-img" src="${mainImg}" alt="${item.name}">
         
-        <div style="flex: 1; margin-left: 20px;">
-          <h4 style="font-size: 16px; margin-bottom: 4px;">${item.name}</h4>
-          <span style="color: var(--primary-color); font-weight: bold;">${formatPrice(item.price)}</span>
+        <div class="cart-item-details">
+          <h4 class="cart-item-name">${item.name}</h4>
+          <span class="cart-item-price">${formatPrice(item.price)}</span>
         </div>
         
-        <div class="qty-input-wrapper" style="margin-right: 30px;">
+        <div class="qty-input-wrapper">
           <button class="qty-btn" onclick="adjustQty('${productId}', ${item.quantity - 1})">-</button>
           <input type="text" class="qty-input" value="${item.quantity}" readonly>
           <button class="qty-btn" onclick="adjustQty('${productId}', ${item.quantity + 1}, ${maxStock})">+</button>
         </div>
         
-        <div style="width: 120px; font-weight: bold; text-align: right;">
+        <div class="cart-item-subtotal">
           ${formatPrice(item.subtotal)}
         </div>
         
-        <button onclick="removeCartItem('${productId}')" style="margin-left: 25px; color: var(--danger-color); font-size: 18px;">
+        <button class="cart-item-remove-btn" onclick="removeCartItem('${productId}')" title="Xóa sản phẩm">
           🗑️
         </button>
       </div>
